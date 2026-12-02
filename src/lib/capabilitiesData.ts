@@ -118,7 +118,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
   // 1.2 Web Design & Development
   "website-development": {
     slug: "website-development",
-    bgImage: "/assets/images/web_showcase_bg.jpg",
+    bgImage: "/assets/images/capabilities/web-development-hero-code-bg.jpg",
     badge: "WEBSITE DEVELOPMENT",
     title: "Websites engineered to",
     highlightText: "convert, not just impress",
@@ -156,13 +156,13 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         title: "Websites built for performance & speed",
         description: "High-speed corporate sites and campaign landing pages engineered with sub-second Edge delivery, Core Web Vitals optimization, and clean semantic code.",
-        image: "/assets/images/capabilities/seo-audit-report-core-web-vitals.png",
+        image: "/assets/images/capabilities/web-performance-core-web-vitals.jpg",
         imagePosition: "left",
       },
       {
         title: "Web applications & customer dashboards",
         description: "Interactive web applications built on React and Next.js, featuring real-time data visualization, user authentication, and smooth micro-animations.",
-        image: "/assets/images/capabilities/saas-dark-dashboard-laptop.png",
+        image: "/assets/images/capabilities/web-customer-analytics-dashboard.jpg",
         imagePosition: "right",
       },
       {
@@ -174,7 +174,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         title: "Multilingual & RTL-ready builds",
         description: "Full bidirectional right-to-left (RTL) layout support and multi-currency internationalization built directly into the site architecture.",
-        image: "/assets/images/capabilities/multilingual-rtl-laptop-showcase.png",
+        image: "/assets/images/capabilities/web-multilingual-rtl-showcase.jpg",
         imagePosition: "right",
       },
     ],
@@ -182,7 +182,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       badge: "PRODUCTION WEB PLATFORMS",
       title: "Fast, Accessible Websites That Convert",
       description: "From corporate sites to complex web applications, we build responsive, SEO-ready experiences that load fast on real-world connections.",
-      image: "/assets/images/capabilities/dual-screen-code-dashboard.png",
+      image: "/assets/images/capabilities/web-fast-accessible-showcase.jpg",
     },
     finalCtaText: "Let's build a website that converts →",
   },
