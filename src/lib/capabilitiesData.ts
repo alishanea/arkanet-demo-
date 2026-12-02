@@ -334,7 +334,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
   // 1.5 E-Commerce & Shopify Development
   "ecommerce-shopify-development": {
     slug: "ecommerce-shopify-development",
-    bgImage: "/assets/images/capabilities/crypto-trader-neon-charts.png",
+    bgImage: "/assets/images/capabilities/ecom-shopify-hero-bg.png",
     badge: "E-COMMERCE & SHOPIFY DEVELOPMENT",
     title: "Storefronts engineered",
     highlightText: "to generate revenue",
@@ -372,25 +372,25 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         title: "Custom Shopify Liquid & Headless storefronts",
         description: "Tailored Shopify Plus themes and Next.js Hydrogen storefronts designed for extreme speed and high mobile conversion rates.",
-        image: "/assets/images/capabilities/shopify-headless-storefront-hero.png",
+        image: "/assets/images/capabilities/ecom-shopify-arkanet-mockup.png",
         imagePosition: "left",
       },
       {
         title: "Product catalogue & inventory architecture",
         description: "Scalable variant structures, complex matrix bundling, dynamic pricing rules, and real-time multi-warehouse stock management.",
-        image: "/assets/images/capabilities/ecommerce-catalog-matrix-inventory.jpg",
+        image: "/assets/images/capabilities/ecom-inventory-management-hud.png",
         imagePosition: "right",
       },
       {
         title: "Regional payment gateways & BNPL setup",
         description: "Seamless integration of Stripe, Razorpay, Telr, Network International, plus Buy-Now-Pay-Later (Tabby, Tamara).",
-        image: "https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=1600&auto=format&fit=crop",
+        image: "/assets/images/capabilities/ecom-regional-payment-gateways-bnpl.png",
         imagePosition: "left",
       },
       {
         title: "Platform migration with zero SEO loss",
         description: "Expert migration from WooCommerce or legacy engines to Shopify Plus with full SEO redirect mapping and zero downtime.",
-        image: "/assets/images/capabilities/platform-seo-migration-analytics.png",
+        image: "/assets/images/capabilities/ecom-platform-migration-icons.png",
         imagePosition: "right",
       },
     ],
@@ -398,7 +398,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       badge: "E-COMMERCE ENGINE",
       title: "Storefronts Engineered to Convert & Scale",
       description: "Commerce platforms covering catalogue architecture, checkout performance, payment gateways, and post-purchase flows.",
-      image: "/assets/images/capabilities/ecommerce-storefront-laptop-showcase.jpg",
+      image: "/assets/images/capabilities/ecom-revenue-analytics-showcase.png",
     },
     finalCtaText: "Let's engineer your e-commerce store →",
   },
