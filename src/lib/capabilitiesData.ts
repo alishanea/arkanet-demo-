@@ -228,19 +228,19 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         title: "iOS and Android cross-platform builds",
         description: "High-performance React Native and Flutter applications delivering native look, feel, and 60fps responsiveness across both Apple App Store and Google Play.",
-        image: "/assets/images/capabilities/mobile-food-feed-ui.png",
+        image: "/assets/images/capabilities/mobile-app-cross-platform-builds.png",
         imagePosition: "left",
       },
       {
         title: "Offline-first sync & background tasks",
         description: "Built for real-world connectivity. Local data caching, background syncing, and offline queueing so field teams and mobile users never lose data.",
-        image: "https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?q=80&w=1600&auto=format&fit=crop",
+        image: "/assets/images/capabilities/mobile-app-offline-first-sync.png",
         imagePosition: "right",
       },
       {
         title: "Push notifications & in-app payments",
         description: "Engaging push notification triggers, deep linking, biometric login, and secure payment gateway integrations built as standard features.",
-        image: "/assets/images/capabilities/mobile-banking-app.png",
+        image: "/assets/images/capabilities/mobile-app-push-notifications-payments.png",
         imagePosition: "left",
       },
       {
@@ -254,7 +254,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       badge: "MOBILE ENGINE",
       title: "One Codebase, Two App Stores, Zero Compromise",
       description: "Cross-platform and native mobile apps with offline capability, push notifications, and payments handled as standard.",
-      image: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=1600&auto=format&fit=crop",
+      image: "/assets/images/capabilities/mobile-app-one-codebase-showcase.png",
     },
     finalCtaText: "Let's build your mobile app →",
   },
@@ -312,13 +312,13 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         title: "White-label & custom domains",
         description: "Custom domain mapping, SSL provisioning, and custom branding allowing your enterprise customers to white-label your SaaS.",
-        image: "/assets/images/capabilities/white-label-cloud-domain-ssl.png",
+        image: "/assets/images/capabilities/saas-whitelabel-custom-domains.png",
         imagePosition: "left",
       },
       {
         title: "Admin consoles & onboarding flows",
         description: "Internal admin control panels, tenant management tools, and friction-free onboarding workflows that increase activation.",
-        image: "/assets/images/capabilities/enterprise-holographic-flow.png",
+        image: "/assets/images/capabilities/saas-keypad-purple-grid.png",
         imagePosition: "right",
       },
     ],
