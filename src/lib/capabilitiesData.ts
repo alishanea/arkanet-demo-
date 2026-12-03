@@ -312,7 +312,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         title: "White-label & custom domains",
         description: "Custom domain mapping, SSL provisioning, and custom branding allowing your enterprise customers to white-label your SaaS.",
-        image: "/assets/images/capabilities/saas-whitelabel-custom-domains.png",
+        image: "/assets/images/capabilities/saas-whitelabel-custom-domains.jpg",
         imagePosition: "left",
       },
       {
@@ -390,7 +390,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         title: "Platform migration with zero SEO loss",
         description: "Expert migration from WooCommerce or legacy engines to Shopify Plus with full SEO redirect mapping and zero downtime.",
-        image: "/assets/images/capabilities/ecom-platform-migration-icons.png",
+        image: "/assets/images/capabilities/ecom-platform-migration-icons.jpg",
         imagePosition: "right",
       },
     ],
