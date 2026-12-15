@@ -117,7 +117,7 @@ const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, i
       pricingType: access === "included" ? "free" : "premium",
       access,
       comingSoon,
-      platforms,
+      platforms: platforms ?? ["Web app"],
       category,
       description,
       logo: `/assets/images/products/extensions/${slug}.webp`,
