@@ -8,6 +8,7 @@ ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
 import { PRODUCTS_DATA, type ProductItem, type ProductType } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
 import { ProductDetailModal } from "./ProductDetailModal";
+import { ExtensionIcon } from "./ExtensionIcon";
 import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
 const PRODUCT_FILTERS = [
@@ -23,6 +24,14 @@ const FILTERS_WITH_COUNTS = PRODUCT_FILTERS.map((filter) => ({
     ? PRODUCTS_DATA.filter((product) => product.type !== "extension").length
     : PRODUCTS_DATA.filter((product) => product.type === filter.id).length,
 }));
+
+const PRODUCTS_PINNED_TO_BOTTOM = new Set([
+  "haulix",
+  "arkanet-hotel-suite",
+  "fin-book",
+  "solgen",
+  "arkanet-creative-studio",
+]);
 
 export function ProductsCatalog() {
   const [activeCategory, setActiveCategory] = useState<"all" | ProductType>("all");
@@ -48,7 +57,11 @@ export function ProductsCatalog() {
     });
   }, [activeCategory, searchQuery]);
 
-  const standalone = filteredProducts.filter((product) => product.type !== "extension");
+  const standaloneProducts = filteredProducts.filter((product) => product.type !== "extension");
+  const standalone = [
+    ...standaloneProducts.filter((product) => !PRODUCTS_PINNED_TO_BOTTOM.has(product.id)),
+    ...standaloneProducts.filter((product) => PRODUCTS_PINNED_TO_BOTTOM.has(product.id)),
+  ];
   const extensionGroups = new Map<string, ProductItem[]>();
   for (const product of filteredProducts) {
     if (product.type !== "extension") continue;
@@ -157,13 +170,7 @@ export function ProductsCatalog() {
                       key={product.id}
                       className="relative flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4"
                     >
-                      {product.logo ? (
-                        <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} loading="lazy" className="mt-0.5 h-12 w-12 shrink-0 object-contain" />
-                      ) : (
-                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#202B61]">
-                          <Puzzle aria-hidden="true" className="h-4 w-4" />
-                        </span>
-                      )}
+                      <ExtensionIcon name={product.name} className="mt-0.5 h-10 w-10" />
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="font-heading text-sm font-bold text-[#202B61]">
