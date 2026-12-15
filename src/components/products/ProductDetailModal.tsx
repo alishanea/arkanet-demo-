@@ -1,5 +1,6 @@
 "use client";
 
+import { ExtensionIcon } from "./ExtensionIcon";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
