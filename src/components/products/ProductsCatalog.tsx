@@ -140,7 +140,7 @@ export function ProductsCatalog() {
                     {product.logo && (
                       <img src={product.logo} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md border border-slate-200 bg-white object-contain p-0.5" />
                     )}
-                    <h3 className="font-heading font-extrabold text-[#202B61]">{product.name}</h3>
+                    <h3 className="m-0 font-heading font-extrabold text-[#202B61]">{product.name}</h3>
                   </div>
                   <p className="line-clamp-3 text-sm text-slate-700">{product.description}</p>
                   <button
