@@ -65,7 +65,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4 sm:p-5">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white">
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center ${isExtension ? "" : "rounded-md border border-slate-200 bg-white p-1"}`}>
               {product.logo
                 ? <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} className="h-full w-full object-contain" />
                 : <Puzzle aria-hidden="true" className="h-5 w-5" />}
@@ -113,7 +113,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 </div>
                 <div className="space-y-1.5">
                   <h4 className="font-heading text-sm font-bold">Why use it?</h4>
-                  <p className="text-sm leading-relaxed text-slate-700">{getExtensionCategoryInfo(product.category).summary}</p>
+                  <p className="text-sm leading-relaxed text-slate-700">{product.why}</p>
                 </div>
               </>
             ) : (

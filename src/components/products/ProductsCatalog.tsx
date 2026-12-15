@@ -159,7 +159,7 @@ export function ProductsCatalog() {
                       className="relative flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4"
                     >
                       {product.logo ? (
-                        <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} loading="lazy" className="mt-0.5 h-12 w-12 shrink-0 rounded-md border border-slate-200 bg-white object-contain" />
+                        <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} loading="lazy" className="mt-0.5 h-12 w-12 shrink-0 object-contain" />
                       ) : (
                         <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#202B61]">
                           <Puzzle aria-hidden="true" className="h-4 w-4" />

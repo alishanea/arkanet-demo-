@@ -17,6 +17,7 @@ export interface ProductItem {
   platforms?: ("PC app" | "Mobile app" | "Web app")[];
   tagline?: string;
   description: string;
+  why?: string;
   worksWith?: string[];
   developer?: {
     name: string;
