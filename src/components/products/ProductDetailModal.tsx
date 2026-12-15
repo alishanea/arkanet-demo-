@@ -4,7 +4,7 @@ import { ExtensionIcon } from "./ExtensionIcon";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Download, ExternalLink, Puzzle, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Download, ExternalLink, MessageCircle, Puzzle, X } from "lucide-react";
 import type { ProductItem } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
 import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
@@ -28,7 +28,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
   const currentImage = images[activeImageIdx] ?? images[0];
   const isProstackExtension = product.type === "extension" && product.worksWith?.includes("Prostack") && product.access;
   const isExtension = product.type === "extension";
-  const showContact = product.access === "contact";
+  const enquiry = encodeURIComponent(`Hi Arkanet, I'm interested in ${product.name}. Could you share more details and explain how to get started?`);
   const availability = product.comingSoon ? "Coming soon" : undefined;
 
   useEffect(() => {
@@ -186,9 +186,15 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               Explore Prostack <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           )}
-          {showContact && (
-            <a href={`mailto:sales@arkanet.ae?subject=${encodeURIComponent(`${product.name} inquiry`)}`} className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
-              Talk to Arkanet <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          {!isExtension && (
+            <a
+              href={`https://wa.me/919074104372?text=${enquiry}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Enquire about ${product.name} on WhatsApp`}
+              className="inline-flex items-center gap-2 rounded bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
+            >
+              <MessageCircle aria-hidden="true" className="h-4 w-4" /> Enquire on WhatsApp
             </a>
           )}
           {product.liveUrl && (
