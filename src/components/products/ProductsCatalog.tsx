@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
-  ArrowRight, ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
+ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
 } from "lucide-react";
 import { PRODUCTS_DATA, type ProductItem, type ProductType } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
@@ -100,32 +100,6 @@ export function ProductsCatalog() {
             )}
           </div>
         </div>
-
-        {(activeCategory === "all" || activeCategory === "extension") && (
-          <aside className="flex flex-col gap-4 rounded-lg border border-indigo-100 bg-gradient-to-r from-indigo-50 to-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-            <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#202B61] text-white">
-                <Puzzle aria-hidden="true" className="h-4 w-4" />
-              </span>
-              <div>
-                <div className="font-heading text-sm font-bold text-[#202B61]">Prostack extension access</div>
-                <p className="mt-1 max-w-3xl text-sm text-slate-700">
-                  Extensions marked <strong>Free with Prostack</strong> require an active Prostack subscription.
-                  Paid add-ons and third-party provider charges are separate.
-                </p>
-              </div>
-            </div>
-            {activeCategory === "all" && (
-              <button
-                type="button"
-                onClick={() => setActiveCategory("extension")}
-                className="inline-flex w-fit shrink-0 items-center gap-2 rounded border border-indigo-200 bg-white px-3.5 py-2 text-xs font-bold text-[#202B61] hover:border-[#202B61]"
-              >
-                Browse extensions <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </button>
-            )}
-          </aside>
-        )}
 
         {standalone.length > 0 && (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
