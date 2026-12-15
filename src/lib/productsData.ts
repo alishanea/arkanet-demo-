@@ -55,8 +55,9 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/prostack-logo-navy.png",
-    previewImage: "/assets/images/products/prostack-card.jpg",
+    previewImage: "/assets/images/products/prostack-showcase.webp",
     screenshots: [
+      "/assets/images/products/prostack-showcase.webp",
       "/assets/images/products/prostack-1-landing.jpg",
       "/assets/images/products/prostack-2-dashboard.png",
       "/assets/images/products/prostack-3-add-site.png",
@@ -138,10 +139,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     },
     logo: "/assets/images/arkanet-icon.png",
     previewImage: "/assets/images/products/neuraldesk-showcase.webp",
-    screenshots: [
-      "/assets/images/products/neuraldesk-showcase.webp",
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop",
-    ],
+    screenshots: ["/assets/images/products/neuraldesk-showcase.webp"],
     features: [
       "Semantic hybrid vector search across multi-format documents (PDF, Excel, SQL)",
       "Instant citations linking every answer to exact highlighted source paragraphs",

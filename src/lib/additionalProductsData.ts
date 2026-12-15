@@ -281,7 +281,8 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Creative tools for product imagery",
     description: "A desktop studio for generating visuals, placing products into compositions and preparing assets with Cut and Trace tools.",
     logo: "/assets/images/products/creative-studio-logo.svg",
-    previewImage: "/assets/images/products/creative-studio.webp",
+    previewImage: "/assets/images/products/creative-studio-showcase.webp",
+    screenshots: ["/assets/images/products/creative-studio-showcase.webp"],
     features: ["Generate visuals", "Place products in compositions", "Cut and trace artwork"],
   },
 ];
