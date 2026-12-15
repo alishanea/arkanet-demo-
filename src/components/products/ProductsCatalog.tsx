@@ -11,6 +11,22 @@ import { ProductDetailModal } from "./ProductDetailModal";
 import { ExtensionIcon } from "./ExtensionIcon";
 import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
+const PRODUCT_SUMMARIES: Record<string, string> = {
+  prostack: "Website and online store builder",
+  orbit: "Team chat and task manager",
+  "neuraldesk-ai": "AI search for company documents",
+  "arkcloud-gateway": "Access control for cloud apps",
+  "devstream-cicd": "Automated software deployment",
+  "arkmetrics-studio": "Sales and app analytics dashboard",
+  "ark-validator-cli": "Website performance and SEO checker",
+  "gitaudit-scanner": "Secret scanner for Git repositories",
+  haulix: "Fleet and trip accounting app",
+  "arkanet-hotel-suite": "Hotel booking and billing software",
+  "fin-book": "Gold loan and finance software",
+  solgen: "Solar price and quote calculator",
+  "arkanet-creative-studio": "Product image creator and editor",
+};
+
 const PRODUCT_FILTERS = [
   { id: "all", title: "All Products", icon: Layers },
   { id: "software", title: "Software", icon: Boxes },
@@ -142,7 +158,7 @@ export function ProductsCatalog() {
                     )}
                     <h3 className="m-0 font-heading font-extrabold text-[#202B61]">{product.name}</h3>
                   </div>
-                  <p className="line-clamp-3 text-sm text-slate-700">{product.description}</p>
+                  <p className="text-sm text-slate-700">{PRODUCT_SUMMARIES[product.id] ?? product.tagline ?? product.description}</p>
                   <button
                     type="button"
                     aria-label={`View details for ${product.name}`}
