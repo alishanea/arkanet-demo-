@@ -28,9 +28,15 @@ export function ProductAccessBadge({ product, dark = false }: { product: Product
 }
 
 export function ProductPlatformTags({ product, dark = false }: { product: ProductItem; dark?: boolean }) {
-  const tags = product.type === "software"
-    ? ["Software", ...(product.platforms ?? [])]
-    : product.platforms ?? [];
+  const tags = product.type === "extension"
+    ? [product.platforms?.includes("Mobile app") && !product.platforms.includes("Web app") && !product.platforms.includes("PC app")
+      ? "Mobile"
+      : product.platforms?.includes("PC app") && !product.platforms.includes("Web app") && !product.platforms.includes("Mobile app")
+        ? "Laptop"
+        : "Laptop & mobile"]
+    : product.type === "software"
+      ? ["Software", ...(product.platforms ?? [])]
+      : product.platforms ?? [];
 
   return tags.map((tag) => (
     <span key={tag} className={`rounded px-2 py-0.5 text-[11px] font-semibold ${dark ? "bg-slate-700 text-slate-100" : "bg-slate-100 text-slate-700"}`}>
