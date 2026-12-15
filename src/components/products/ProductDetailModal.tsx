@@ -4,7 +4,7 @@ import { ExtensionIcon } from "./ExtensionIcon";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Download, ExternalLink, MessageCircle, Puzzle, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Download, MessageCircle, Puzzle, X } from "lucide-react";
 import type { ProductItem } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
 import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
@@ -197,19 +197,9 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               <MessageCircle aria-hidden="true" className="h-4 w-4" /> Enquire on WhatsApp
             </a>
           )}
-          {product.liveUrl && (
-            <a href={product.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded border border-indigo-200 bg-white px-4 py-2 text-xs font-bold">
-              Test Live Demo <ExternalLink aria-hidden="true" className="h-4 w-4" />
-            </a>
-          )}
           {product.downloadUrl && (
             <a href={product.downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
               Download <Download aria-hidden="true" className="h-4 w-4" />
-            </a>
-          )}
-          {product.pricingType === "premium" && product.purchaseUrl && (
-            <a href={product.purchaseUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
-              Buy &amp; Deploy <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           )}
         </div>
