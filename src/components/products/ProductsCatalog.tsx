@@ -150,7 +150,6 @@ export function ProductsCatalog() {
               <div className="space-y-3" key={category}>
                 <div className="border-b border-slate-200 pb-2">
                   <h3 className="font-heading font-bold text-[#202B61]">{getExtensionCategoryInfo(category).title}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{getExtensionCategoryInfo(category).summary}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                   {products.map((product) => (
