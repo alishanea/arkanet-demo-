@@ -183,6 +183,28 @@ const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, i
 
 const standaloneProducts: ProductItem[] = [
   {
+    id: "haulix",
+    name: "Haulix",
+    type: "app",
+    pricingType: "inquiry",
+    access: "contact",
+    category: "Fleet & Logistics",
+    platforms: ["Web app", "Mobile app"],
+    tagline: "Trip, fleet and settlement management",
+    description: "Coordinate drivers, trips, sales, expenses and settlements in one fleet operations platform. Haulix includes a mobile-friendly, offline-ready driver workflow and reporting for office teams.",
+    logo: "/assets/images/products/haulix-showcase.webp",
+    previewImage: "/assets/images/products/haulix-showcase.webp",
+    screenshots: ["/assets/images/products/haulix-showcase.webp"],
+    features: [
+      "Capture trip, sales and expense details from the field",
+      "Review fleet activity and driver ledgers with filters and reports",
+      "Track settlements, vehicle costs and maintenance reminders",
+      "Use an offline-ready progressive web app across phone and desktop",
+    ],
+    liveUrl: "https://www.haulix.co/",
+    techStack: ["Progressive Web App", "Offline-ready data capture", "Role-based access"],
+  },
+  {
     id: "arkanet-hotel-suite",
     name: "Arkanet Hotel Suite",
     type: "software",
@@ -193,7 +215,8 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Hotel booking, billing and accounting",
     description: "Run bookings, front-desk operations, GST billing and accounting in an offline-first hotel suite. Sync your devices and back up data through your own Google Drive.",
     logo: "/assets/images/products/hotel-suite-icon.webp",
-    previewImage: "/assets/images/products/hotel-suite-cover.webp",
+    previewImage: "/assets/images/products/hotel-suite-showcase.webp",
+    screenshots: ["/assets/images/products/hotel-suite-showcase.webp"],
     features: [
       "Room calendars, check-in and check-out, and guest history",
       "GST invoices, receipts, expenses and accounting reports",
@@ -213,8 +236,9 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Offline software for the finance counter",
     description: "Manage gold loans, foreign exchange, money transfers and insurance from a single offline counter application, with receipts, accounts and profit reports.",
     logo: "/assets/images/products/fin-book-icon.webp",
-    previewImage: "/assets/images/products/fin-book-dashboard.webp",
+    previewImage: "/assets/images/products/fin-book-showcase.webp",
     screenshots: [
+      "/assets/images/products/fin-book-showcase.webp",
       "/assets/images/products/fin-book-dashboard.webp",
       "/assets/images/products/fin-book-loans.webp",
     ],
@@ -236,7 +260,8 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Solar proposal generator for installers",
     description: "Create branded solar quotations with system specifications, commercial terms and an electricity bill comparison. Work offline on site and share proposals as PDFs.",
     logo: "/assets/images/products/solgen-icon.webp",
-    previewImage: "/assets/images/products/solgen-quotation.webp",
+    previewImage: "/assets/images/products/solgen-showcase.webp",
+    screenshots: ["/assets/images/products/solgen-showcase.webp"],
     features: [
       "Branded multipage proposals with technical and commercial sections",
       "Electricity bill comparisons based on the customer’s usage",
