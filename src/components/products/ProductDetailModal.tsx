@@ -71,11 +71,13 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
             <div>
               <h3 id="product-detail-title" className="font-heading text-lg font-extrabold">{product.name}</h3>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <ProductAccessBadge product={product} />
-                <ProductPlatformTags product={product} />
-                {availability && <span className="text-xs font-semibold text-slate-600">{availability}</span>}
-              </div>
+              {!isExtension && (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <ProductAccessBadge product={product} />
+                  <ProductPlatformTags product={product} />
+                  {availability && <span className="text-xs font-semibold text-slate-600">{availability}</span>}
+                </div>
+              )}
             </div>
           </div>
           <button
