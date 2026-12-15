@@ -59,6 +59,7 @@ const extensionBenefits: Record<string, string> = {
   "Store Concierge": "Help shoppers find relevant products and answers without waiting for a staff reply.",
   "Odoo Connector": "Avoid duplicate order, product, and stock updates between Prostack and Odoo.",
   "Orbit Task Capture": "Turn a reported website issue into an actionable Orbit task with its context attached.",
+  "Liquid Theme DevTools": "Find theme structure and rendering issues faster while developing Prostack or Shopify storefronts.",
 };
 
 const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> = [

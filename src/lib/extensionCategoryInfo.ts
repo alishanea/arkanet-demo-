@@ -39,6 +39,10 @@ export const EXTENSION_CATEGORY_INFO: Record<string, { title: string; summary: s
     title: "Operations",
     summary: "Capture site issues with context so your team can resolve them quickly.",
   },
+  "Developer Tools": {
+    title: "Developer Tools",
+    summary: "Inspect storefront themes and troubleshoot development changes more efficiently.",
+  },
 };
 
 export function getExtensionCategoryInfo(category: string) {
