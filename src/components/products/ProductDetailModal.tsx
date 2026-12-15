@@ -1,12 +1,12 @@
 "use client";
 
-import { ExtensionIcon } from "./ExtensionIcon";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Download, MessageCircle, Puzzle, X } from "lucide-react";
 import type { ProductItem } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
+import { ExtensionIcon } from "./ExtensionIcon";
 import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
 interface ProductDetailModalProps {

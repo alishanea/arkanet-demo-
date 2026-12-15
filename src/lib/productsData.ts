@@ -95,7 +95,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       name: "Arkanet Enterprise Pod",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
     },
-    logo: "/assets/images/products/extensions/orbit-task-capture.webp",
+    logo: "/assets/images/products/extensions/refined/orbit-task-capture.png",
     previewImage: "/assets/images/products/orbit-showcase.webp",
     screenshots: [
       "/assets/images/products/orbit-showcase.webp",

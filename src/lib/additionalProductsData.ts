@@ -64,7 +64,7 @@ const extensionBenefits: Record<string, string> = {
 
 const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> = [
   {
-    category: "Selling",
+    category: "Store & Commerce",
     items: [
       { name: "Mobile Store App", description: "Give shoppers an iOS and Android app for your Prostack store.", access: "paid", platforms: ["Mobile app"] },
       { name: "Marketplace", description: "Let multiple vendors sell through one storefront and checkout, with orders split by vendor.", access: "paid" },
@@ -171,7 +171,7 @@ const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, i
       pricingType: access === "included" ? "free" : "premium",
       access,
       comingSoon,
-      platforms: platforms ?? ["Web app"],
+      platforms,
       category,
       description,
       why: extensionBenefits[name],
