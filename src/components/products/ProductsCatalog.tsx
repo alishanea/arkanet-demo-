@@ -1,275 +1,217 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight,
-  Search,
-  X,
-  Star,
-  CreditCard,
-  Bookmark,
-  ExternalLink,
-  Layers,
-  Gift,
-  Crown,
+ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
 } from "lucide-react";
-import { PRODUCTS_DATA, ProductItem } from "@/lib/productsData";
-import { ProductDetailModal } from "@/components/products/ProductDetailModal";
+import { PRODUCTS_DATA, type ProductItem, type ProductType } from "@/lib/productsData";
+import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
+import { ProductDetailModal } from "./ProductDetailModal";
+import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
-type PricingCategory = "all" | "free" | "premium";
+const PRODUCT_FILTERS = [
+  { id: "all", title: "All Products", icon: Layers },
+  { id: "software", title: "Software", icon: Boxes },
+  { id: "app", title: "Apps", icon: LayoutGrid },
+  { id: "extension", title: "Extensions", icon: Puzzle },
+] as const;
 
-export const ProductsCatalog: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<PricingCategory>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+const FILTERS_WITH_COUNTS = PRODUCT_FILTERS.map((filter) => ({
+  ...filter,
+  count: filter.id === "all"
+    ? PRODUCTS_DATA.filter((product) => product.type !== "extension").length
+    : PRODUCTS_DATA.filter((product) => product.type === filter.id).length,
+}));
+
+export function ProductsCatalog() {
+  const [activeCategory, setActiveCategory] = useState<"all" | ProductType>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
 
-  // 3 Beautified Tabs with icons, badges and active accent themes
-  const TABS = [
-    {
-      id: "all" as PricingCategory,
-      title: "All Products",
-      badge: "FULL SUITE",
-      subtitle: "Browse all Arkanet products & platforms",
-      count: PRODUCTS_DATA.length,
-      icon: Layers,
-      accentColor: "sky",
-    },
-    {
-      id: "free" as PricingCategory,
-      title: "Free Products",
-      badge: "OPEN ACCESS",
-      subtitle: "Applications available at no cost",
-      count: PRODUCTS_DATA.filter((p) => p.pricingType === "free").length,
-      icon: Gift,
-      accentColor: "emerald",
-    },
-    {
-      id: "premium" as PricingCategory,
-      title: "Premium Products",
-      badge: "PAID / ENTERPRISE",
-      subtitle: "Paid apps with subscription or one-time options",
-      count: PRODUCTS_DATA.filter((p) => p.pricingType === "premium").length,
-      icon: Crown,
-      accentColor: "amber",
-    },
-  ];
-
-  // Filter products by tab & search query
   const filteredProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
     return PRODUCTS_DATA.filter((product) => {
-      // 1. Pricing Type Filter
-      if (activeCategory === "free" && product.pricingType !== "free") return false;
-      if (activeCategory === "premium" && product.pricingType !== "premium") return false;
-
-      // 2. Search query filter
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesName = product.name.toLowerCase().includes(q);
-        const matchesDesc = product.description.toLowerCase().includes(q);
-        const matchesTagline = product.tagline.toLowerCase().includes(q);
-        const matchesCategory = product.category.toLowerCase().includes(q);
-        const matchesFeature = product.features.some((f) => f.toLowerCase().includes(q));
-        if (!matchesName && !matchesDesc && !matchesTagline && !matchesCategory && !matchesFeature) {
-          return false;
-        }
-      }
-
-      return true;
+      if (activeCategory === "all" && product.type === "extension") return false;
+      if (activeCategory !== "all" && product.type !== activeCategory) return false;
+      return !query || [
+        product.name,
+        product.type,
+        product.description,
+        product.tagline ?? "",
+        product.category,
+        ...(product.features ?? []),
+        ...(product.worksWith ?? []),
+        ...(product.platforms ?? []),
+      ].some((value) => value.toLowerCase().includes(query));
     });
   }, [activeCategory, searchQuery]);
 
-  return (
-    <section id="products-catalog" className="w-full pt-2 sm:pt-4 pb-12 sm:pb-16 px-4 sm:px-8 lg:px-12 bg-white text-left font-sans select-none">
-      <div className="max-w-[1440px] w-full mx-auto space-y-5 sm:space-y-6">
+  const standalone = filteredProducts.filter((product) => product.type !== "extension");
+  const extensionGroups = new Map<string, ProductItem[]>();
+  for (const product of filteredProducts) {
+    if (product.type !== "extension") continue;
+    const group = extensionGroups.get(product.category) ?? [];
+    group.push(product);
+    extensionGroups.set(product.category, group);
+  }
 
-        {/* ── 2 CLEAN HORIZONTAL LINES (ABOVE AND BELOW) INSTEAD OF BOX CONTAINER ── */}
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 py-3.5 sm:py-4 border-t border-b border-slate-200/90 transition-all">
-          {/* Clean Segmented Dock */}
-          <div className="inline-flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
-            {TABS.map((tab) => {
-              const isActive = activeCategory === tab.id;
-              const IconComponent = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-heading font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? "bg-[#202B61] text-white shadow-xs"
-                      : "text-[#202B61]/85 hover:text-[#202B61] hover:bg-slate-100/70"
+  return (
+    <section id="products-catalog" className="w-full bg-white text-left font-sans">
+      <div className="mx-auto w-full max-w-[1440px] space-y-6 sm:space-y-8">
+        <div className="flex flex-col justify-between gap-3 border-y border-slate-200 py-3.5 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Product type">
+            {FILTERS_WITH_COUNTS.map(({ id, title, count, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={activeCategory === id}
+                onClick={() => setActiveCategory(id)}
+                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${activeCategory === id
+                  ? "bg-[#202B61] text-white"
+                  : "text-[#202B61] hover:bg-slate-100"
                   }`}
-                >
-                  <IconComponent className={`w-3.5 sm:w-4 h-3.5 sm:h-4 ${
-                    isActive
-                      ? "text-white"
-                      : tab.accentColor === "emerald"
-                      ? "text-emerald-600"
-                      : tab.accentColor === "amber"
-                      ? "text-amber-600"
-                      : "text-[#202B61]"
-                  }`} />
-                  <span>{tab.title}</span>
-                  <span
-                    className={`text-[11px] font-mono font-medium ${
-                      isActive ? "text-white/70" : "text-slate-400"
-                    }`}
-                  >
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
+              >
+                <Icon aria-hidden="true" className="h-4 w-4" />
+                {title}
+                <span className="text-xs tabular-nums opacity-70">{count}</span>
+              </button>
+            ))}
           </div>
 
-          {/* Minimalist Floating Search Input */}
-          <div className="relative w-full sm:w-72 lg:w-80 shrink-0">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="relative w-full shrink-0 lg:w-80">
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search the product catalog"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products, tools & stacks..."
-              className="w-full bg-slate-50/60 hover:bg-white focus:bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#202B61] focus:ring-2 focus:ring-[#202B61]/10 text-xs sm:text-sm text-[#202B61] placeholder-slate-400 rounded-full pl-9 pr-8 py-2 transition-all outline-none"
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search the catalog"
+              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-sm text-[#202B61] outline-none placeholder:text-slate-500 focus:border-[#202B61] [&::-webkit-search-cancel-button]:appearance-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#202B61] p-1 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-slate-500 hover:bg-slate-200"
                 aria-label="Clear search"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="h-4 w-4" />
               </button>
             )}
           </div>
         </div>
 
-        {/* ── 3-COLUMN PRODUCT CARDS (RADIUS < 5) ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-1 sm:pt-2">
-          {filteredProducts.map((product) => {
-            const isFree = product.pricingType === "free";
-            return (
-              <div
+        {standalone.length > 0 && (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {standalone.map((product) => (
+              <article
                 key={product.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedProduct(product)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedProduct(product);
-                  }
-                }}
-                className="group flex flex-col justify-between rounded-[4px] bg-white border border-slate-200/90 hover:border-[#202B61] hover:shadow-[0_12px_32px_rgba(32,43,97,0.08)] transition-all duration-200 text-left cursor-pointer overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#202B61]"
+                className="group relative flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:border-indigo-200 hover:shadow-md"
               >
-                {/* Image Banner Container with Clean Aspect Ratio */}
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 border-b border-slate-200/80">
-                  <img
-                    src={product.previewImage}
-                    alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20 pointer-events-none" />
-
-                  {/* Price Badge on Top Right */}
-                  <div className="absolute top-2.5 right-2.5 bg-white/95 backdrop-blur-xs border border-slate-200/90 text-[#202B61] font-heading font-bold text-[11px] px-2.5 py-1 rounded-[4px] shadow-xs flex items-center gap-1.5">
-                    <CreditCard className="w-3 h-3 text-[#202B61]" />
-                    <span>{product.priceBadgeText}</span>
-                  </div>
-
-                  {/* Bookmark Button on Bottom Right */}
-                  <div className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-[4px] bg-white/90 backdrop-blur-xs border border-slate-200/80 shadow-xs flex items-center justify-center text-slate-400 group-hover:text-[#202B61] transition-colors">
-                    <Bookmark className="w-3.5 h-3.5" />
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-200 bg-slate-100">
+                  {product.previewImage && (
+                    <img src={product.previewImage} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                  )}
+                  <div className="absolute right-3 top-3">
+                    <ProductAccessBadge product={product} />
                   </div>
                 </div>
-
-                {/* Card Content */}
-                <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between">
-                  <div className="space-y-2.5">
-                    {/* Tags / Badges */}
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {product.tags.slice(0, 2).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-0.5 rounded-[4px] text-[10px] font-extrabold uppercase tracking-wide bg-slate-100 text-[#202B61] border border-slate-200/60"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      <span className="px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-wide bg-blue-50 text-blue-700 border border-blue-100">
-                        {product.category}
-                      </span>
-                    </div>
-
-                    {/* Product Title & Rating */}
-                    <div className="flex items-start justify-between gap-2 pt-0.5">
-                      <h3 className="font-heading font-extrabold text-base sm:text-lg text-[#202B61] leading-snug group-hover:text-[#202B61] transition-colors truncate">
-                        {product.name}
-                      </h3>
-                      <div className="flex items-center gap-1 text-amber-500 font-bold text-xs shrink-0 pt-0.5">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 stroke-amber-400" />
-                        <span>{product.rating.toFixed(1)}</span>
-                      </div>
-                    </div>
-
-                    {/* Short Description (1-2 lines) */}
-                    <p className="font-sans text-xs text-[#202B61]/70 line-clamp-2 leading-relaxed">
-                      {product.description}
-                    </p>
+                <div className="flex flex-1 flex-col gap-3 p-5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-[#202B61]">{product.category}</span>
+                    <ProductPlatformTags product={product} />
                   </div>
-
-                  {/* Single Clean "View details" Action Button (Radius < 5) */}
+                  <div className="flex items-center gap-3">
+                    {product.logo && (
+                      <img src={product.logo} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md border border-slate-200 bg-white object-contain p-0.5" />
+                    )}
+                    <h3 className="font-heading font-extrabold text-[#202B61]">{product.name}</h3>
+                  </div>
+                  <p className="line-clamp-3 text-sm text-slate-700">{product.description}</p>
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedProduct(product);
-                    }}
-                    className="w-full mt-4 py-2.5 rounded-[4px] border border-slate-200 hover:border-[#202B61] hover:bg-slate-50 text-xs font-bold text-[#202B61] text-center transition-all duration-150 shadow-2xs cursor-pointer group-hover:border-[#202B61]"
+                    aria-label={`View details for ${product.name}`}
+                    onClick={() => setSelectedProduct(product)}
+                    className="mt-auto inline-flex w-fit items-center gap-2 pt-2 text-xs font-bold text-[#202B61] before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-[#202B61]"
                   >
-                    View details
+                    View details <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </button>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Empty State when no products match filters or search */}
-        {filteredProducts.length === 0 && (
-          <div className="text-center py-16 px-4 rounded-[4px] border border-dashed border-slate-200 bg-slate-50/50 space-y-3">
-            <p className="font-heading font-bold text-base text-[#202B61]">
-              No products found
-            </p>
-            <p className="font-sans text-xs text-[#202B61]/70 max-w-sm mx-auto">
-              No applications or developer tools match &ldquo;{searchQuery}&rdquo;. Try clearing your search query or selecting another category.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setActiveCategory("all");
-              }}
-              className="px-4 py-2 rounded-[4px] bg-[#202B61] text-white font-heading font-bold text-xs hover:bg-[#202B61] transition-colors cursor-pointer"
-            >
-              Reset Filters
-            </button>
+              </article>
+            ))}
           </div>
         )}
 
+        {extensionGroups.size > 0 && (
+          <div className="space-y-6">
+            {[...extensionGroups].map(([category, products]) => (
+              <div className="space-y-3" key={category}>
+                <div className="border-b border-slate-200 pb-2">
+                  <h3 className="font-heading font-bold text-[#202B61]">{getExtensionCategoryInfo(category).title}</h3>
+                  <p className="mt-1 text-sm text-slate-600">{getExtensionCategoryInfo(category).summary}</p>
+                </div>
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {products.map((product) => (
+                    <article
+                      key={product.id}
+                      className="relative flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4"
+                    >
+                      {product.logo ? (
+                        <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} loading="lazy" className="mt-0.5 h-12 w-12 shrink-0 rounded-md border border-slate-200 bg-white object-contain" />
+                      ) : (
+                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#202B61]">
+                          <Puzzle aria-hidden="true" className="h-4 w-4" />
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="font-heading text-sm font-bold text-[#202B61]">
+                            <button
+                              type="button"
+                              aria-label={`View details for ${product.name}`}
+                              onClick={() => setSelectedProduct(product)}
+                              className="text-left before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-[#202B61]"
+                            >
+                              {product.name}
+                            </button>
+                          </h4>
+                          <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400" />
+                        </div>
+                        <p className="line-clamp-2 text-sm text-slate-700">{product.description}</p>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <ProductAccessBadge product={product} />
+                          <ProductPlatformTags product={product} />
+                          {product.comingSoon && <span className="text-xs font-semibold text-[#202B61]">Coming soon</span>}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {filteredProducts.length === 0 && (
+          <div className="space-y-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+            <p className="font-heading font-bold text-[#202B61]">No products found</p>
+            {searchQuery.trim() && <p className="text-sm text-slate-700">No products match “{searchQuery.trim()}” in this category.</p>}
+            <button
+              type="button"
+              onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
+              className="rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white"
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* ── 4. FULL PRODUCT DETAILS MODAL (SCREENSHOTS GALLERY + SPECS + LIVE DEMO + DOWNLOAD/PURCHASE) ── */}
       <AnimatePresence>
-        {selectedProduct && (
-          <ProductDetailModal
-            product={selectedProduct}
-            onClose={() => setSelectedProduct(null)}
-          />
-        )}
+        {selectedProduct && <ProductDetailModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />}
       </AnimatePresence>
     </section>
   );
-};
+}

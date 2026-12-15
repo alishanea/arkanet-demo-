@@ -20,6 +20,7 @@ import {
   Layers,
   ShoppingBag,
   Cloud,
+  ContactRound,
   Globe,
   PhoneCall,
   Boxes,
@@ -152,6 +153,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
     { label: "UI/UX & Graphic Design", href: "/capabilities/graphic-design", icon: Palette, color: "text-[#202B61]", glow: "rgba(32,43,97,0.12)" },
     { label: "Digital Marketing", href: "/capabilities/digital-marketing", icon: TrendingUp, color: "text-[#202B61]", glow: "rgba(32,43,97,0.12)" },
     { label: "Business Process Automation", href: "/capabilities/business-automation", icon: Cpu, color: "text-[#202B61]", glow: "rgba(32,43,97,0.12)" },
+    { label: "CRM", href: "/capabilities/crm", icon: ContactRound, color: "text-[#202B61]", glow: "rgba(32,43,97,0.12)" },
     { label: "WhatsApp Commerce", href: "/capabilities/whatsapp-social-commerce-automation", icon: MessageCircle, color: "text-[#202B61]", glow: "rgba(32,43,97,0.12)" },
     { label: "ERP & Business Systems", href: "/capabilities/erp-business-management", icon: Boxes, color: "text-[#202B61]", glow: "rgba(32,43,97,0.12)" },
   ];

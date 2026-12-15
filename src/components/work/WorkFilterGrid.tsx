@@ -31,19 +31,11 @@ export const WorkFilterGrid: React.FC = () => {
         liveUrl: selectedProject.liveUrl || PROJECT_DETAILS_MAP[selectedProject.id]?.liveUrl,
         detail: PROJECT_DETAILS_MAP[selectedProject.id] || {
           client: selectedProject.title,
-          year: selectedProject.year || "2026",
+          year: selectedProject.year,
           services: selectedProject.services || [],
           overview: selectedProject.description,
-          challenge:
-            "Architecting high-scale digital infrastructure that maintains sub-second responsiveness under peak global demand.",
-          solution:
-            "Implemented custom modular components, automated CI/CD pipelines, and robust cloud telemetry.",
-          impact: [
-            "Over 99.9% Production uptime",
-            "Sub-second initial page load speeds",
-            "Seamless enterprise integration",
-          ],
-          techStack: selectedProject.services || ["Next.js", "TypeScript", "Tailwind CSS"],
+          impact: [],
+          techStack: [],
         },
       }
     : null;
@@ -165,9 +157,7 @@ export const WorkFilterGrid: React.FC = () => {
                         <span className="font-semibold text-[#202B61] text-[11px] uppercase tracking-wider">
                           {project.category}
                         </span>
-                        <span className="text-slate-400 font-medium text-[11px] sm:text-xs">
-                          {project.year || "2025"}
-                        </span>
+                        {project.year && <span className="text-slate-400 font-medium text-[11px] sm:text-xs">{project.year}</span>}
                       </div>
 
                       {/* Title & Arrow */}
@@ -241,7 +231,7 @@ export const WorkFilterGrid: React.FC = () => {
                         <span className="font-semibold text-[#202B61] text-[11px] uppercase tracking-wider">
                           {project.category}
                         </span>
-                        <span className="font-medium text-[11px]">{project.year || "2025"}</span>
+                        {project.year && <span className="font-medium text-[11px]">{project.year}</span>}
                       </div>
 
                       <h3 className="font-heading font-bold text-base sm:text-lg text-[#202B61] group-hover:text-[#202B61] transition-colors leading-snug">
@@ -281,6 +271,7 @@ export const WorkFilterGrid: React.FC = () => {
           onClose={() => setSelectedProject(null)}
           project={selectedProjectDetails}
           allProjects={WORK_PROJECTS}
+          onSelectProject={(project) => setSelectedProject(WORK_PROJECTS.find(({ id }) => id === project.id) ?? null)}
         />
       )}
     </section>

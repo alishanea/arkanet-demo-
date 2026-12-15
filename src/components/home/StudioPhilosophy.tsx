@@ -22,16 +22,16 @@ export const StudioPhilosophy: React.FC<StudioPhilosophyProps> = () => {
           {/* Left Column */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-5 text-left">
             <h2 className="section-h2 text-balance">
-              Next Generation Platforms, Built to Scale
+              Support that continues after launch
             </h2>
 
             {/* Paragraph Copy: Unified font size, solid brand navy color, balanced line wrapping */}
             <div className="max-w-xl space-y-3.5 font-sans text-sm sm:text-[15px] lg:text-base text-[#202B61]/85 leading-[1.65] font-normal text-pretty">
               <p>
-                Backed by 15+ years of technology and engineering experience, Arkanet Technologies is a premier digital innovation firm dedicated to building next-generation software platforms. We specialize in transforming complex technological challenges into scalable, future-ready solutions for enterprises and ambitious brands&nbsp;worldwide.
+                Digital products need care as customer needs and business priorities change. We help teams maintain their platforms, improve features, and plan what comes next.
               </p>
               <p>
-                Operating at the intersection of emerging technology and business strategy, our core expertise spans Artificial Intelligence, Blockchain, AR/VR, IoT, and robust cloud infrastructure across hospitality, IT, eCommerce, and government&nbsp;sectors.
+                You stay connected to the people who know your system, with clear ownership from planning through ongoing support.
               </p>
             </div>
 

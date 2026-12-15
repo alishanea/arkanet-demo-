@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { X, ArrowRight, ExternalLink } from "lucide-react";
+import type { ProjectDetail } from "@/lib/workData";
 
 function MagneticCloseButton({ onClick }: { onClick: () => void }) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -65,18 +66,7 @@ export interface WorkProjectDetail {
   image?: string;
   gallery?: string[];
   liveUrl?: string;
-  detail?: {
-    client: string;
-    year: string;
-    services: string[];
-    overview: string;
-    challenge: string;
-    solution: string;
-    impact: string[];
-    techStack: string[];
-    gallery?: string[];
-    liveUrl?: string;
-  };
+  detail?: ProjectDetail;
 }
 
 export interface WorkDetailModalProps {
@@ -200,9 +190,7 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
                     <span className="font-semibold text-xs text-[#202B61] bg-[#202B61]/5 border border-[#202B61]/15 px-3 py-1 rounded-md">
                       {currentProject.category}
                     </span>
-                    <span className="text-slate-400 font-medium text-xs font-sans">
-                      {details.year}
-                    </span>
+                    {details.year && <span className="text-slate-400 font-medium text-xs font-sans">{details.year}</span>}
                   </div>
 
                   {/* Title */}
@@ -250,37 +238,38 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
                 </div>
 
                 {/* ── 3. OVERVIEW & CHALLENGE CARD ── */}
-                <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 lg:p-12 shadow-2xs space-y-8">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-                    <div className="space-y-3">
-                      <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">
-                        Project Overview
-                      </h3>
-                      <p className="font-sans text-sm sm:text-base text-[#202B61]/85 leading-relaxed font-normal">
-                        {details.overview}
-                      </p>
+                {(details.challenge || details.solution || details.overview !== currentProject.description) && (
+                  <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 lg:p-12 shadow-2xs space-y-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                      <div className="space-y-3">
+                        <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">
+                          Project Overview
+                        </h3>
+                        <p className="font-sans text-sm sm:text-base text-[#202B61]/85 leading-relaxed font-normal">
+                          {details.overview}
+                        </p>
+                      </div>
+
+                      {details.challenge && (
+                        <div className="space-y-3">
+                          <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">The Challenge</h3>
+                          <p className="font-sans text-sm sm:text-base text-[#202B61]/85 leading-relaxed font-normal">{details.challenge}</p>
+                        </div>
+                      )}
                     </div>
 
-                    <div className="space-y-3">
-                      <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">
-                        The Challenge
-                      </h3>
-                      <p className="font-sans text-sm sm:text-base text-[#202B61]/85 leading-relaxed font-normal">
-                        {details.challenge}
-                      </p>
-                    </div>
+                    {details.solution && (
+                      <div className="space-y-3 pt-6 border-t border-slate-100">
+                        <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">
+                          Engineering Strategy &amp; Solution
+                        </h3>
+                        <p className="font-sans text-sm sm:text-base text-[#202B61]/85 leading-relaxed font-normal max-w-4xl">
+                          {details.solution}
+                        </p>
+                      </div>
+                    )}
                   </div>
-
-                  {/* Engineering Strategy & Solution */}
-                  <div className="space-y-3 pt-6 border-t border-slate-100">
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">
-                      Engineering Strategy &amp; Solution
-                    </h3>
-                    <p className="font-sans text-sm sm:text-base text-[#202B61]/85 leading-relaxed font-normal max-w-4xl">
-                      {details.solution}
-                    </p>
-                  </div>
-                </div>
+                )}
 
                 {/* ── FLAGSHIP LIVE GALLERY / SHOWCASE VIEWS ── */}
                 {(() => {
@@ -337,63 +326,67 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
                 })()}
 
                 {/* ── 4. KEY BUSINESS IMPACT CARD ── */}
-                <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 lg:p-12 shadow-2xs space-y-8">
-                  <div>
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">
-                      Key Business Impact
-                    </h3>
-                  </div>
+                {details.impact.length > 0 && (
+                  <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 lg:p-12 shadow-2xs space-y-8">
+                    <div>
+                      <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61]">
+                        Key Business Impact
+                      </h3>
+                    </div>
 
-                  {/* Metrics Divider Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
-                    {details.impact.map((item, idx) => {
-                      const parts = item.match(/^([\$\+]?[\d\.\,\%\/\★]+[a-zA-Z\+]?)\s+(.*)$/);
-                      const stat = parts ? parts[1] : null;
-                      const label = parts ? parts[2] : item;
+                    {/* Metrics Divider Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
+                      {details.impact.map((item, idx) => {
+                        const parts = item.match(/^([\$\+]?[\d\.\,\%\/\★]+[a-zA-Z\+]?)\s+(.*)$/);
+                        const stat = parts ? parts[1] : null;
+                        const label = parts ? parts[2] : item;
 
-                      return (
-                        <div
-                          key={idx}
-                          className={`flex flex-col md:px-8 first:md:pl-0 ${
-                            idx !== 0 ? "md:border-l md:border-slate-100" : ""
-                          }`}
-                        >
-                          {stat ? (
-                            <>
-                              <div className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#202B61] tracking-tight leading-none mb-3">
-                                {stat}
-                              </div>
-                              <p className="font-sans text-xs sm:text-sm text-[#202B61]/85 leading-relaxed">
-                                {label}
+                        return (
+                          <div
+                            key={idx}
+                            className={`flex flex-col md:px-8 first:md:pl-0 ${
+                              idx !== 0 ? "md:border-l md:border-slate-100" : ""
+                            }`}
+                          >
+                            {stat ? (
+                              <>
+                                <div className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#202B61] tracking-tight leading-none mb-3">
+                                  {stat}
+                                </div>
+                                <p className="font-sans text-xs sm:text-sm text-[#202B61]/85 leading-relaxed">
+                                  {label}
+                                </p>
+                              </>
+                            ) : (
+                              <p className="font-sans text-sm font-semibold text-[#202B61] leading-relaxed">
+                                {item}
                               </p>
-                            </>
-                          ) : (
-                            <p className="font-sans text-sm font-semibold text-[#202B61] leading-relaxed">
-                              {item}
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* ── 5. TECH STACK CARD ── */}
-                <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 shadow-2xs space-y-4">
-                  <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-[#202B61]/70">
-                    Tech Stack &amp; Architecture
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {details.techStack.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="bg-[#f8fafc] text-[#202B61]/85 text-xs sm:text-sm font-medium font-sans px-3.5 py-1.5 rounded-lg border border-slate-200/80 hover:border-[#202B61] transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                {details.techStack.length > 0 && (
+                  <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 shadow-2xs space-y-4">
+                    <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-[#202B61]/70">
+                      Tech Stack &amp; Architecture
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {details.techStack.map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="bg-[#f8fafc] text-[#202B61]/85 text-xs sm:text-sm font-medium font-sans px-3.5 py-1.5 rounded-lg border border-slate-200/80 hover:border-[#202B61] transition-colors"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* ── 6. NEXT PROJECT FOOTER BUTTON ── */}
                 {nextProject && (

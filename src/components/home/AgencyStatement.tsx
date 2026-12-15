@@ -113,7 +113,7 @@ export const AgencyStatement: React.FC<AgencyStatementProps> = ({ onOpenBooking 
             The Digital Innovation Company
           </h2>
           <p className="font-sans text-sm sm:text-[15px] lg:text-base text-slate-200 leading-[1.65] font-normal max-w-4xl text-pretty">
-            Blending AI, Blockchain, IoT, AR/VR, and 3D metaverse solutions. Backed by 15+ years of technology and engineering experience, Arkanet Technologies specializes in transforming complex technological challenges into scalable, future-ready software platforms for enterprises and ambitious brands&nbsp;worldwide.
+            We bring strategy, design, engineering, and ongoing support together to solve practical business problems. Each engagement starts with the work your team needs to improve, then shapes the right digital product around it.
           </p>
         </div>
 

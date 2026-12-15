@@ -14,10 +14,10 @@ export function AboutHero() {
 
         {/* Large, faint Arkanet mark blended into the light */}
         <img
-          src="/assets/images/arkanet-logo-transparent.png"
+          src="/assets/images/arkanet-mark.svg"
           alt=""
           aria-hidden="true"
-          className="absolute right-[4vw] top-1/2 -translate-y-1/2 w-[34vw] max-w-[580px] opacity-[0.07] blur-[1px]"
+          className="absolute inset-y-0 right-[2vw] h-full w-[92vw] object-contain object-right opacity-[0.07] sm:w-[72vw] lg:w-auto lg:max-w-[70vw]"
         />
 
         {/* Left: dotted map linking Dubai and Kerala */}
@@ -57,7 +57,7 @@ export function AboutHero() {
           </h1>
 
           <p className="hero-sub font-medium text-[#202B61] leading-[1.65] max-w-2xl sm:max-w-3xl text-center mx-auto text-pretty">
-            With 15+ years of technology and enterprise engineering experience, Arkanet Technologies blends AI, Blockchain, IoT, AR/VR, and cloud infrastructure to architect next-generation digital platforms for enterprises and ambitious brands worldwide.
+            We work with ambitious teams to plan, build, and support digital systems that improve customer experiences and day-to-day operations.
           </p>
         </div>
       </div>

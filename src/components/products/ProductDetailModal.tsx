@@ -1,403 +1,210 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  CheckCircle2,
-  ArrowUpRight,
-  ExternalLink,
-  Download,
-  Star,
-  ShieldCheck,
-  Zap,
-  Globe,
-  Layers,
-  FlaskConical,
-  ShoppingCart,
-  CreditCard,
-} from "lucide-react";
-import { ProductItem } from "@/lib/productsData";
+import { motion } from "framer-motion";
+import { ArrowUpRight, CheckCircle2, Download, ExternalLink, Puzzle, X } from "lucide-react";
+import type { ProductItem } from "@/lib/productsData";
+import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
+import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
 interface ProductDetailModalProps {
-  product: ProductItem | null;
+  product: ProductItem;
   onClose: () => void;
-  onOpenContact?: () => void;
 }
 
-export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
-  product,
-  onClose,
-  onOpenContact,
-}) => {
+const accessDetails = {
+  included: "This extension is free with an active Prostack subscription.",
+  paid: "This is a paid Prostack add-on, separate from the subscription.",
+  provider: "Third-party provider charges apply. Check the provider’s terms for billing details.",
+};
+
+export function ProductDetailModal({ product, onClose }: ProductDetailModalProps) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const images = product.screenshots?.length
+    ? product.screenshots
+    : product.previewImage ? [product.previewImage] : [];
+  const currentImage = images[activeImageIdx] ?? images[0];
+  const isProstackExtension = product.type === "extension" && product.worksWith?.includes("Prostack") && product.access;
+  const isExtension = product.type === "extension";
+  const showContact = product.access === "contact";
+  const availability = product.comingSoon ? "Coming soon" : undefined;
 
   useEffect(() => {
-    setActiveImageIdx(0);
-    if (product) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [product]);
-
-  // Close on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [onClose]);
 
-  if (!product) return null;
-
-  const images = product.screenshots?.length ? product.screenshots : [product.previewImage];
-  const safeImageIdx = activeImageIdx >= images.length ? 0 : activeImageIdx;
-  const currentImage = images[safeImageIdx] || product.previewImage || "/assets/images/prostack-preview-hd.jpg";
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 font-sans"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      {/* Backdrop */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       <motion.div
+        aria-hidden="true"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
         onClick={onClose}
-        className="fixed inset-0 bg-[#202B61]/60 backdrop-blur-sm cursor-pointer z-40"
+        className="absolute inset-0 bg-[#202B61]/60 backdrop-blur-sm"
       />
 
-      {/* Modal Window */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 15 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 15 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[92dvh] bg-white rounded-[4px] border border-slate-200/90 shadow-2xl z-50 overflow-hidden flex flex-col text-left text-[#202B61]/85"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-detail-title"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 12 }}
+        className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left text-[#202B61] shadow-2xl"
       >
-          {/* Header Bar */}
-          <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200/80 bg-slate-50/80 shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[4px] bg-white border border-slate-200/90 flex items-center justify-center p-1.5 sm:p-2 shadow-2xs shrink-0">
-                <img
-                  src={product.logo}
-                  alt={product.name}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <h3 className="font-heading font-black text-base sm:text-xl text-[#202B61] leading-tight truncate">
-                    {product.name}
-                  </h3>
-                  <span className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-[4px] ${product.pricingType === "free"
-                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                    : "bg-[#202B61]/10 text-[#202B61] border border-[#202B61]/20"
-                    }`}>
-                    {product.pricingType === "free" ? "Free Product" : `Paid (${product.priceBadgeText})`}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5 sm:gap-2 pt-0.5 text-[11px] sm:text-xs text-[#202B61]/70 truncate">
-                  <span className="font-semibold text-[#202B61]/85 truncate">{product.category}</span>
-                  <span>•</span>
-                  <div className="flex items-center text-amber-500 font-bold shrink-0">
-                    <Star className="w-3 sm:w-3.5 h-3 sm:h-3.5 fill-amber-400 stroke-amber-400 mr-0.5" />
-                    <span>{product.rating}</span>
-                  </div>
-                </div>
-              </div>
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white">
+              {product.logo
+                ? <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} className="h-full w-full object-contain" />
+                : <Puzzle aria-hidden="true" className="h-5 w-5" />}
             </div>
+            <div>
+              <h3 id="product-detail-title" className="font-heading text-lg font-extrabold">{product.name}</h3>
+              {!isExtension && <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <ProductAccessBadge product={product} />
+                <ProductPlatformTags product={product} />
+                {availability && <span className="text-xs font-semibold text-slate-600">{availability}</span>}
+              </div>}
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label="Close modal"
+            autoFocus
+            onClick={onClose}
+            className="shrink-0 rounded p-2 text-slate-600 hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-[#202B61]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-1.5 sm:p-2 rounded-[4px] text-slate-400 hover:text-[#202B61] hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0 ml-2"
-              aria-label="Close modal"
-            >
-              <X className="w-5 h-5" />
-            </button>
+        <div className="space-y-5 overflow-y-auto p-4 sm:space-y-6 sm:p-6">
+          {isExtension && <div className="flex flex-wrap items-center gap-1.5">
+            <span className="rounded bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-[#202B61]">{getExtensionCategoryInfo(product.category).title}</span>
+            <ProductAccessBadge product={product} />
+            <ProductPlatformTags product={product} />
+            {availability && <span className="text-xs font-semibold text-slate-600">{availability}</span>}
+          </div>}
+
+          {isExtension && product.access && product.access !== "contact" && (
+            <p className="rounded-md border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm text-[#202B61]">
+              {accessDetails[product.access]}
+            </p>
+          )}
+
+          <div className="space-y-4">
+            {isExtension ? (
+              <>
+                <div className="space-y-1.5">
+                  <h4 className="font-heading text-sm font-bold">What it does</h4>
+                  <p className="text-sm leading-relaxed text-slate-700">{product.description}</p>
+                </div>
+                <div className="space-y-1.5">
+                  <h4 className="font-heading text-sm font-bold">Why use it?</h4>
+                  <p className="text-sm leading-relaxed text-slate-700">{getExtensionCategoryInfo(product.category).summary}</p>
+                </div>
+              </>
+            ) : (
+              <div className="space-y-2">
+                {product.tagline && <h4 className="font-heading font-bold">{product.tagline}</h4>}
+                <p className="text-sm leading-relaxed text-slate-700">{product.description}</p>
+              </div>
+            )}
+            {product.worksWith?.length ? (
+              <p className="text-sm text-slate-700"><strong>Works with</strong> {product.worksWith.join(", ")}</p>
+            ) : null}
           </div>
 
-          {/* Body Content */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-7 space-y-5 sm:space-y-6">
-
-            {/* Screenshots Gallery */}
-            <div className="space-y-3">
-              <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden bg-slate-900 border border-slate-200 shadow-md">
-                <Image
-                  src={currentImage}
-                  alt={`${product.name} screenshot ${safeImageIdx + 1}`}
-                  fill
-                  className="object-cover object-top"
-                  priority
-                />
+          {!isExtension && currentImage && (
+            <div className="space-y-2">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                <Image src={currentImage} alt={`${product.name} preview ${activeImageIdx + 1}`} fill sizes="(max-width: 768px) 95vw, 850px" className="object-contain" />
               </div>
-
-              {/* Thumbnails */}
               {images.length > 1 && (
-                <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                  {images.map((img, idx) => (
+                <div className="flex gap-2 overflow-x-auto pb-1">
+                  {images.map((src, index) => (
                     <button
-                      key={idx}
+                      key={src}
                       type="button"
-                      onClick={() => setActiveImageIdx(idx)}
-                      className={`relative w-20 sm:w-24 aspect-[16/9] rounded-[4px] overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${safeImageIdx === idx
-                        ? "border-[#202B61] ring-2 ring-[#202B61]/20 scale-102"
-                        : "border-slate-200 opacity-60 hover:opacity-100"
-                        }`}
+                      aria-label={`Show preview ${index + 1}`}
+                      aria-pressed={index === activeImageIdx}
+                      onClick={() => setActiveImageIdx(index)}
+                      className={`relative aspect-[16/10] w-20 shrink-0 overflow-hidden rounded border-2 ${index === activeImageIdx ? "border-[#202B61]" : "border-slate-200"}`}
                     >
-                      <Image
-                        src={img}
-                        alt="Thumbnail"
-                        fill
-                        className="object-cover"
-                      />
+                      <Image src={src} alt="" fill sizes="80px" className="object-cover" />
                     </button>
                   ))}
                 </div>
               )}
             </div>
+          )}
 
-            {/* ── DEDICATED TEST & BUY SECTIONS (AS REQUESTED: TEST DETAILS & BUY DETAILS) ── */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* 1. TEST TYPE DETAILS CARD */}
-              <div className="p-4 sm:p-5 rounded-[4px] bg-slate-50 border border-slate-200/90 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-[4px] bg-blue-100/70 border border-blue-200 flex items-center justify-center text-[#202B61]">
-                        <FlaskConical className="w-4 h-4" />
-                      </div>
-                      <span className="font-heading font-extrabold text-sm sm:text-base text-[#202B61]">
-                        Test Drive &amp; Live Demo
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-blue-50 text-blue-700 border border-blue-200">
-                      FREE TEST
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-[#202B61]/85 leading-relaxed font-sans">
-                    Experience {product.name} in a live interactive sandbox environment with full UI workflows before making any commitment.
-                  </p>
-
-                  <ul className="space-y-1.5 text-xs text-[#202B61]/85 font-sans pt-1">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                      <span>Instant cloud sandbox with zero installation</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                      <span>Pre-loaded with sample data &amp; interactive controls</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                      <span>No credit card or registration needed to test</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <a
-                  href={product.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#202B61] text-[#202B61] bg-white hover:bg-slate-100 font-heading font-bold text-xs sm:text-sm transition-all shadow-2xs text-center cursor-pointer"
-                >
-                  <span>Test Live Demo</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-
-              {/* 2. BUY TYPE DETAILS CARD */}
-              <div className="p-4 sm:p-5 rounded-[4px] bg-[#EBF2FE]/60 border border-[#D3E3FD] flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-[4px] bg-[#202B61] text-white flex items-center justify-center">
-                        <ShoppingCart className="w-4 h-4" />
-                      </div>
-                      <span className="font-heading font-extrabold text-sm sm:text-base text-[#202B61]">
-                        {product.pricingType === "free" ? "Free Download & License" : "Buy License & Deploy"}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      {product.pricingType === "free" ? "FREE PACKAGE" : "PRODUCTION"}
-                    </span>
-                  </div>
-
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-heading font-black text-xl text-[#202B61]">
-                      {product.priceBadgeText}
-                    </span>
-                    <span className="text-[11px] text-[#202B61]/70 font-medium">
-                      {product.freeTrial || "Production tier"}
-                    </span>
-                  </div>
-
-                  <ul className="space-y-1.5 text-xs text-[#202B61]/85 font-sans pt-1">
-                    {product.pricingType === "free" ? (
-                      <>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>100% Free for personal and commercial projects</span>
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>Direct download package &amp; npm / brew CLI access</span>
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>Open-source repository &amp; community support</span>
-                        </li>
-                      </>
-                    ) : (
-                      <>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>Commercial production license &amp; API keys</span>
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>99.99% Uptime SLA with 24/7 priority engineer support</span>
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>14-day risk-free money-back guarantee</span>
-                        </li>
-                      </>
-                    )}
-                  </ul>
-                </div>
-
-                {product.pricingType === "free" ? (
-                  <a
-                    href={product.downloadUrl || product.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm transition-all shadow-xs text-center cursor-pointer"
-                  >
-                    <span>Download Free Package</span>
-                    <Download className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <a
-                    href={product.purchaseUrl || product.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#202B61] hover:bg-[#202B61] text-white font-heading font-bold text-xs sm:text-sm transition-all shadow-xs text-center cursor-pointer"
-                  >
-                    <span>Buy License &amp; Deploy</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-            </div>
-
-            {/* Detailed Overview */}
+          {!isExtension && product.features?.length ? (
             <div className="space-y-2">
-              <h4 className="font-heading font-extrabold text-base sm:text-lg text-[#202B61]">
-                {product.tagline}
-              </h4>
-              <p className="font-sans text-sm text-[#202B61]/85 leading-relaxed font-normal">
-                {product.description}
-              </p>
-            </div>
-
-            {/* Key Features & Architecture Checklist */}
-            <div className="space-y-3">
-              <h5 className="font-heading font-bold text-xs uppercase tracking-wider text-[#202B61]/70">
-                Key Features &amp; Capabilities
-              </h5>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#202B61]/85">
-                {product.features.map((feature, fIdx) => (
-                  <div key={fIdx} className="flex items-start gap-2.5 p-3 rounded-[4px] bg-slate-50 border border-slate-100">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="leading-snug">{feature}</span>
-                  </div>
+              <h4 className="font-heading text-sm font-bold">Features</h4>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {product.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2 rounded-md bg-slate-50 p-3 text-sm text-slate-700">
+                    <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                    {feature}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
+          ) : null}
 
-            {/* Tech Stack Chips */}
-            <div className="space-y-2 pt-1">
-              <h5 className="font-heading font-bold text-xs uppercase tracking-wider text-[#202B61]/70">
-                Technology Stack &amp; Compatibility
-              </h5>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {product.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 rounded-[4px] bg-slate-100 text-xs font-semibold text-[#202B61]/85 border border-slate-200"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+          {!isExtension && product.techStack?.length ? (
+            <div className="flex flex-wrap gap-1.5" aria-label="Technology and compatibility">
+              {product.techStack.map((tech) => (
+                <span key={tech} className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">{tech}</span>
+              ))}
             </div>
+          ) : null}
+        </div>
 
-          </div>
-
-          {/* Footer Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50">
-            <div className="flex items-center gap-2 text-xs text-[#202B61]/85">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span className="font-medium">Verified by Arkanet Architecture Review Board</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2 rounded-[4px] border border-slate-200 text-[#202B61]/85 font-bold text-xs hover:bg-slate-100 transition-colors cursor-pointer"
-              >
-                Close
-              </button>
-
-              <a
-                href={product.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] border border-[#202B61] text-[#202B61] bg-white hover:bg-slate-100 font-bold text-xs shadow-2xs transition-colors"
-              >
-                <span>Test Live Demo</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-
-              {product.pricingType === "free" ? (
-                <a
-                  href={product.downloadUrl || product.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[4px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors"
-                >
-                  <span>Download Free</span>
-                  <Download className="w-3.5 h-3.5" />
-                </a>
-              ) : (
-                <a
-                  href={product.purchaseUrl || product.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[4px] bg-[#202B61] hover:bg-[#202B61] text-white font-bold text-xs shadow-xs transition-colors"
-                >
-                  <span>Buy &amp; Deploy</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              )}
-            </div>
-          </div>
-        </motion.div>
-      </div>
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 p-4">
+          <button type="button" onClick={onClose} className="rounded border border-slate-200 bg-white px-4 py-2 text-xs font-bold hover:bg-slate-100">
+            Close
+          </button>
+          {isProstackExtension && (
+            <a href="https://prostack.arkanet.ae/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
+              Explore Prostack <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+          )}
+          {showContact && (
+            <a href={`mailto:sales@arkanet.ae?subject=${encodeURIComponent(`${product.name} inquiry`)}`} className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
+              Talk to Arkanet <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+          )}
+          {product.liveUrl && (
+            <a href={product.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded border border-indigo-200 bg-white px-4 py-2 text-xs font-bold">
+              Test Live Demo <ExternalLink aria-hidden="true" className="h-4 w-4" />
+            </a>
+          )}
+          {product.downloadUrl && (
+            <a href={product.downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
+              Download <Download aria-hidden="true" className="h-4 w-4" />
+            </a>
+          )}
+          {product.pricingType === "premium" && product.purchaseUrl && (
+            <a href={product.purchaseUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
+              Buy &amp; Deploy <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </motion.div>
+    </div>
   );
-};
+}

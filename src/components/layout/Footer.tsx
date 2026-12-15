@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({
               </Link>
               
               <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-sm">
-                A Dubai-based digital innovation company blending AI, Cloud, IoT, and high-performance software engineering with our dedicated development center in Kerala, India. Backed by 15+ years of enterprise engineering excellence.
+                A technology company based in Dubai, with an engineering center in Kerala, India.
               </p>
 
               {/* Simple Prostack Button */}
@@ -88,6 +88,11 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <Link href="/capabilities/cloud-devops-hosting" className="hover:text-white transition-colors">
                     Cloud &amp; DevOps Engineering
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/capabilities/crm" className="hover:text-white transition-colors">
+                    CRM
                   </Link>
                 </li>
                 <li>

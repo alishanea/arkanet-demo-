@@ -1,6 +1,7 @@
 export interface OfficeLocation {
   city: string;
   country: string;
+  badge: string;
   entity: string;
   address: string;
   poBox: string | null;
@@ -15,6 +16,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
   {
     city: "Dubai",
     country: "United Arab Emirates",
+    badge: "Global Headquarters",
     entity: "Arkanet Technologies LLC (Global Headquarters)",
     address: "Suite 308, Capital Golden Tower, Business Bay, Dubai, UAE",
     poBox: "P.O. Box: 393317",
@@ -27,8 +29,9 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
   {
     city: "Kerala",
     country: "India",
+    badge: "India Development Center",
     entity: "Arkanet Technologies (India Development Center)",
-    address: "Room No: 227K, Benny complex, Kelakam, Kannur. Kerala 670674, India",
+    address: "Room No. 227K, Benny Complex, Kelakam, Kannur, Kerala 670674, India",
     poBox: null,
     phone: "+91 90741 04372",
     phoneHref: "tel:+919074104372",

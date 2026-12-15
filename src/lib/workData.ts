@@ -14,11 +14,11 @@ export interface WorkProject {
 
 export interface ProjectDetail {
   client: string;
-  year: string;
+  year?: string;
   services: string[];
   overview: string;
-  challenge: string;
-  solution: string;
+  challenge?: string;
+  solution?: string;
   impact: string[];
   techStack: string[];
   gallery?: string[];
@@ -84,7 +84,7 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
       "/assets/images/works/elixir-bestsellers.png",
       "/assets/images/works/elixir-curation.png",
     ],
-    liveUrl: "https://www.elixirbeauty.com/?srsltid=AYCX9vJt79xLSRhIDFqkx_cpvEVMb0Kcp-2lh2IRvVhLiVQAvbi8fwh_",
+    liveUrl: "https://www.elixirbeauty.com/",
   },
   "ai-mobility-platform": {
     client: "Dubai Smart Mobility Initiative",
@@ -362,12 +362,68 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
+    id: "cbox-entertainment",
+    category: "Mobile Apps & Portals",
+    title: "C-Box",
+    description: "An entertainment platform with sections for trending titles, new releases, and top-rated content.",
+    image: "/assets/images/works/project-cbox.webp",
+    services: ["Entertainment Platform", "Content Discovery"],
+    liveUrl: "https://cboxapp.com/",
+  },
+  {
+    id: "elixir-luxury-perfumery",
+    category: "Websites",
+    title: "Elixir Beauty — Luxury Artistic Fragrances",
+    description: "Dubai's premier luxury fragrance boutique digital flagship ('Where Scent Meets Art'), showcasing curated artistic flacons (Roja Parfums, Amouage, Nishane, Rosendo Mateu), personalized gift-wrapping, UAE instant delivery, and seamless Tabby / Apple Pay checkout.",
+    image: "/assets/images/works/project-elixir.webp",
+    outerImage: "/assets/images/works/project-elixir.webp",
+    innerImage: "/assets/images/works/elixir-showcase.png",
+    gallery: [
+      "/assets/images/works/elixir-campaign-hero.png",
+      "/assets/images/works/elixir-hero.png",
+      "/assets/images/works/elixir-showcase.png",
+      "/assets/images/works/elixir-collection.png",
+      "/assets/images/works/elixir-bestsellers.png",
+      "/assets/images/works/elixir-curation.png",
+    ],
+    year: "2025",
+    services: ["Luxury E-Commerce", "Niche Fragrance Discovery", "UAE Delivery & Tabby", "Shopify Plus / Next.js"],
+    liveUrl: "https://www.elixirbeauty.com/",
+  },
+  {
+    id: "zaria-collections",
+    category: "Websites",
+    title: "Zaria Collections",
+    description: "A branded launch page for Zaria Collections, built around its monochrome identity.",
+    image: "/assets/images/works/project-zaria.webp",
+    services: ["Brand Website", "Storefront Launch"],
+    liveUrl: "https://zaria.ae/",
+  },
+  {
+    id: "pipette-baby-uae",
+    category: "Websites",
+    title: "Pipette Baby UAE",
+    description: "The UAE storefront for Pipette’s fragrance-free skincare for babies and children.",
+    image: "/assets/images/works/project-pipette.webp",
+    services: ["UAE Storefront", "Baby & Kids Skincare"],
+    liveUrl: "https://www.pipettebaby.ae/",
+  },
+  {
+    id: "ramon-bejar",
+    category: "Websites",
+    title: "Ramón Béjar",
+    description: "The Barcelona perfumer’s online boutique for niche fragrances, including limited, numbered extraits de parfum.",
+    image: "/assets/images/works/project-ramon.webp",
+    services: ["Fragrance Storefront", "Collection Discovery"],
+    liveUrl: "https://ramonbejar.com/",
+  },
+  {
     id: "sillage-luxury-perfumery",
     category: "Websites",
     title: "SIGNATURE by Sillage d'Orient",
     description: "High-elegance French Haute Parfumerie digital flagship engineered for luxury fragrance discovery, featuring bespoke olfactory collections, seamless GCC & international checkout, and sub-second edge performance.",
-    image: "/assets/images/works/sillage-campaign-hero.png",
-    outerImage: "/assets/images/works/sillage-campaign-hero.png",
+    image: "/assets/images/works/project-sillage.webp",
+    outerImage: "/assets/images/works/project-sillage.webp",
     innerImage: "/assets/images/works/sillage-showcase.png",
     gallery: [
       "/assets/images/works/sillage-campaign-hero.png",
@@ -380,24 +436,31 @@ export const WORK_PROJECTS: WorkProject[] = [
     liveUrl: "https://sillagedorient.com/",
   },
   {
-    id: "elixir-luxury-perfumery",
+    id: "the-woods-collection",
     category: "Websites",
-    title: "Elixir Beauty — Luxury Artistic Fragrances",
-    description: "Dubai's premier luxury fragrance boutique digital flagship ('Where Scent Meets Art'), showcasing curated artistic flacons (Roja Parfums, Amouage, Nishane, Rosendo Mateu), personalized gift-wrapping, UAE instant delivery, and seamless Tabby / Apple Pay checkout.",
-    image: "/assets/images/works/elixir-campaign-hero.png",
-    outerImage: "/assets/images/works/elixir-campaign-hero.png",
-    innerImage: "/assets/images/works/elixir-showcase.png",
-    gallery: [
-      "/assets/images/works/elixir-campaign-hero.png",
-      "/assets/images/works/elixir-hero.png",
-      "/assets/images/works/elixir-showcase.png",
-      "/assets/images/works/elixir-collection.png",
-      "/assets/images/works/elixir-bestsellers.png",
-      "/assets/images/works/elixir-curation.png",
-    ],
-    year: "2025",
-    services: ["Luxury E-Commerce", "Niche Fragrance Discovery", "UAE Delivery & Tabby", "Shopify Plus / Next.js"],
-    liveUrl: "https://www.elixirbeauty.com/?srsltid=AYCX9vJt79xLSRhIDFqkx_cpvEVMb0Kcp-2lh2IRvVhLiVQAvbi8fwh_",
+    title: "The Woods Collection",
+    description: "A fragrance website presenting The Woods Collection’s nature-inspired perfumes and featured collections.",
+    image: "/assets/images/works/project-woods.webp",
+    services: ["Fragrance Website", "Brand Storytelling"],
+    liveUrl: "https://thewoodscollections.com/",
+  },
+  {
+    id: "artisto-perfumes",
+    category: "Websites",
+    title: "Artisto Perfumes",
+    description: "An online fragrance boutique with new arrivals, luxury perfumes, and dedicated collection pages.",
+    image: "/assets/images/works/project-artisto.webp",
+    services: ["Fragrance Storefront", "Collection Discovery"],
+    liveUrl: "https://artistoperfumes.com/",
+  },
+  {
+    id: "extravaganza-beaute",
+    category: "Websites",
+    title: "Extravaganza Beauté",
+    description: "A brand portfolio for the Paris-founded fragrance house, showcasing its niche beauty and perfume partners.",
+    image: "/assets/images/works/project-extravaganza.webp",
+    services: ["Brand Portfolio", "Luxury Fragrance"],
+    liveUrl: "https://extravaganzabeaute.com/",
   },
   {
     id: "ai-mobility-platform",

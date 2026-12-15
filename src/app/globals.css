@@ -362,6 +362,7 @@ main > section:first-of-type {
   padding-top: var(--hero-py) !important;
   padding-bottom: var(--hero-py) !important;
 }
+main > section#products-catalog { padding-top: 0 !important; }
 /* Full-bleed bands (logo marquees) keep edge-to-edge content */
 main section.full-bleed { padding-left: 0 !important; padding-right: 0 !important; padding-top: calc(var(--section-py) * 0.5) !important; padding-bottom: calc(var(--section-py) * 0.5) !important; }
 
