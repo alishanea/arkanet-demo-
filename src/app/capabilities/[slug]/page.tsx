@@ -28,6 +28,18 @@ export default function CapabilityDetailPage() {
 
   const metrics = PRACTICE_METRICS[slug] || DEFAULT_METRICS;
   const techChips = PRACTICE_TECH[slug] || DEFAULT_TECH;
+  const isCrm = slug === "crm";
+  const heroSubtitleLayout = data.slug === "website-development"
+    ? "max-w-[34ch]"
+    : `max-w-2xl lg:max-w-3xl ${isCrm ? "" : "line-clamp-2"}`;
+  const crmInquiryUrl = "mailto:sales@arkanet.ae?subject=CRM%20project%20inquiry";
+  const openCapabilityInquiry = () => {
+    if (isCrm) {
+      window.location.href = crmInquiryUrl;
+    } else {
+      openContact();
+    }
+  };
 
   return (
     <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white overflow-x-hidden font-sans">
@@ -75,18 +87,19 @@ export default function CapabilityDetailPage() {
               </h1>
 
               {data.subtitle && (
-                <p className="hero-sub font-sans font-medium text-[#202B61] leading-relaxed max-w-2xl lg:max-w-3xl line-clamp-2">
+                <p className={`hero-sub font-sans font-medium text-[#202B61] leading-relaxed ${heroSubtitleLayout}`}>
                   {data.subtitle}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Quick Capability Practice Switcher: Left aligned, full container width so all 9 buttons fit without clipping */}
+          {/* Quick Capability Practice Switcher */}
           <div className="pt-4 sm:pt-5 lg:pt-6 overflow-x-auto no-scrollbar w-full max-w-full">
             <div className="flex items-center flex-nowrap gap-1.5 sm:gap-2 xl:gap-2.5 w-max">
               {[
                 { name: "Web & SaaS", slug: "website-development" },
+                { name: "CRM", slug: "crm" },
                 { name: "Mobile Apps", slug: "mobile-app-development" },
                 { name: "Applied AI", slug: "applied-ai-ml" },
                 { name: "Cloud & DevOps", slug: "cloud-devops-hosting" },
@@ -101,6 +114,7 @@ export default function CapabilityDetailPage() {
                   <Link
                     key={cap.slug}
                     href={`/capabilities/${cap.slug}`}
+                    aria-current={isActive ? "page" : undefined}
                     className={`shrink-0 whitespace-nowrap px-2.5 sm:px-2.5 xl:px-3 py-1.5 rounded-[4px] shadow-none text-[11px] sm:text-[11.5px] xl:text-xs font-semibold uppercase tracking-wide transition-all duration-200 ${
                       isActive
                         ? "bg-[#202B61] text-white border border-[#202B61]"
@@ -168,10 +182,10 @@ export default function CapabilityDetailPage() {
           <div className="w-full border-b border-slate-200/80 pb-6 sm:pb-8">
             <div className="max-w-3xl space-y-3">
               <h2 className="section-h2">
-                Architecture &amp; Core Execution
+                {data.featureSectionHeadline || "Architecture & Core Execution"}
               </h2>
               <p className="section-desc max-w-2xl">
-                Engineered modules and production workflows tailored for high availability, security, and seamless user experiences.
+                {data.featureSectionSubtitle || "Engineered modules and production workflows tailored for high availability, security, and seamless user experiences."}
               </p>
             </div>
           </div>
@@ -185,67 +199,59 @@ export default function CapabilityDetailPage() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-none transition-all duration-300 text-left"
+                  className="grid items-center overflow-hidden rounded-[4px] border border-slate-200/90 bg-white text-left lg:grid-cols-2"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    
-                    {/* Text Column (Span 6) - Alternates left or right */}
-                    <div className={`lg:col-span-6 space-y-4 ${isImageRight ? "lg:order-1" : "lg:order-2"}`}>
-                      {/* Metric / Index Badge */}
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-heading font-black text-xs sm:text-sm text-[#202B61]/50 tracking-wider">
-                          #{rowNum}
-                        </span>
-                        <span className="h-3 w-[1px] bg-slate-200" />
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#202B61]/70">
-                          {data.title}
-                        </span>
-                      </div>
-
-                      <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#202B61] tracking-tight leading-snug">
-                        {row.title}
-                      </h3>
-
-                      <p className="font-sans text-sm sm:text-base text-[#202B61]/80 font-normal leading-relaxed">
-                        {row.description}
-                      </p>
-
-                      {/* Bottom Row: Tech Chips on left & Simple Arrow on right */}
-                      <div className="pt-2 flex items-center justify-between gap-3">
-                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                          {techChips.slice(0, 3).map((tech, tIdx) => (
-                            <span
-                              key={tIdx}
-                              className="font-sans text-[10px] sm:text-[11px] font-medium text-[#202B61]/80 bg-slate-100/90 px-2.5 py-1 rounded-md"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Simple Arrow (No circle, aligned to the right) */}
-                        <button
-                          type="button"
-                          onClick={openContact}
-                          aria-label="Consult on this architecture"
-                          className="text-[#202B61] hover:text-[#202B61]/70 transition-colors p-1 group cursor-pointer shrink-0"
-                        >
-                          <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </button>
-                      </div>
+                  <div className={`space-y-4 p-6 sm:p-8 lg:p-10 ${isImageRight ? "lg:pr-6" : "lg:order-2 lg:pl-6"}`}>
+                    {/* Metric / Index Badge */}
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-heading font-black text-xs sm:text-sm text-[#202B61]/50 tracking-wider">
+                        #{rowNum}
+                      </span>
+                      <span className="h-3 w-[1px] bg-slate-200" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#202B61]/70">
+                        {data.title}
+                      </span>
                     </div>
 
-                    {/* Image Column (Span 6) - Large Crisp Showcase Image */}
-                    <div className={`lg:col-span-6 ${isImageRight ? "lg:order-2" : "lg:order-1"}`}>
-                      <div className="relative aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-none bg-slate-100">
-                        <img
-                          src={row.image}
-                          alt={row.title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    </div>
+                    <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#202B61] tracking-tight leading-snug">
+                      {row.title}
+                    </h3>
 
+                    <p className="font-sans text-sm sm:text-base text-[#202B61]/80 font-normal leading-relaxed">
+                      {row.description}
+                    </p>
+
+                    {/* Bottom Row: Tech Chips on left & Simple Arrow on right */}
+                    <div className="pt-2 flex items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                        {techChips.slice(0, 3).map((tech, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="font-sans text-[10px] sm:text-[11px] font-medium text-[#202B61]/80 bg-slate-100/90 px-2.5 py-1 rounded-md"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Simple Arrow (No circle, aligned to the right) */}
+                      <button
+                        type="button"
+                        onClick={openCapabilityInquiry}
+                        aria-label={isCrm ? `Email about ${row.title}` : "Consult on this architecture"}
+                        className="text-[#202B61] hover:text-[#202B61]/70 transition-colors p-1 group cursor-pointer shrink-0"
+                      >
+                        <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className={`relative order-first self-stretch bg-slate-100 before:block before:aspect-[16/10] lg:before:aspect-[3/2] ${isImageRight ? "lg:order-none" : ""}`}>
+                    <img
+                      src={row.image}
+                      alt={row.title}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               );
@@ -283,55 +289,52 @@ export default function CapabilityDetailPage() {
       {/* ── SECTION 5: TECH SHOWCASE CARD WITH PRACTICE-SPECIFIC CHIPS ── */}
       <section className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 text-left bg-white border-t border-slate-200/80 font-sans">
         <div className="max-w-[1400px] mx-auto">
-          <div className="p-8 sm:p-12 lg:p-16 bg-white text-[#202B61] rounded-[4px] border border-slate-200/90 shadow-none">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center">
-              <div className="space-y-6">
-                <h3 className="font-heading font-bold text-3xl sm:text-4xl text-[#202B61] tracking-tight leading-tight">
-                  {data.techShowcase?.title || "Enterprise Architecture & Production Tooling"}
-                </h3>
+          <div className="grid items-center overflow-hidden rounded-[4px] border border-slate-200/90 bg-white text-[#202B61] md:grid-cols-2">
+            <div className="space-y-6 p-8 sm:p-12 md:pr-5 lg:p-16 lg:pr-7">
+              <h3 className="font-heading font-bold text-3xl sm:text-4xl text-[#202B61] tracking-tight leading-tight">
+                {data.techShowcase?.title || "Enterprise Architecture & Production Tooling"}
+              </h3>
 
-                <p className="font-sans text-sm sm:text-base text-[#202B61]/80 font-normal leading-relaxed max-w-xl">
-                  {data.techShowcase?.description || data.subtitle}
-                </p>
+              <p className="font-sans text-sm sm:text-base text-[#202B61]/80 font-normal leading-relaxed max-w-xl">
+                {data.techShowcase?.description || data.subtitle}
+              </p>
 
-                {/* Tech Chips with Hover Reaction & Radius < 5 */}
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {techChips.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1.5 rounded-[4px] shadow-none bg-white border border-slate-200 hover:border-slate-300 text-[#202B61]/80 hover:text-[#202B61] text-xs font-medium font-sans transition-colors"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    onClick={openContact}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-[#202B61] text-white hover:bg-[#202B61] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-none font-sans"
+              {/* Tech Chips with Hover Reaction & Radius < 5 */}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {techChips.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 rounded-[4px] shadow-none bg-white border border-slate-200 hover:border-slate-300 text-[#202B61]/80 hover:text-[#202B61] text-xs font-medium font-sans transition-colors"
                   >
-                    <span>Discuss Architecture</span>
-                    <ArrowUpRight className="w-4 h-4 text-white" />
-                  </button>
-                </div>
+                    {tech}
+                  </span>
+                ))}
               </div>
 
-              {/* Right Image */}
-              <div className="relative aspect-[16/10] rounded-[4px] overflow-hidden border border-slate-200 bg-slate-100 shadow-none">
-                <img
-                  src={data.techShowcase?.image || data.heroImages.center}
-                  alt={data.techShowcase?.title || "Tech Architecture"}
-                  className="w-full h-full object-cover"
-                />
+              <div className="pt-2">
+                <button
+                  onClick={openCapabilityInquiry}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-[#202B61] text-white hover:bg-[#202B61] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-none font-sans"
+                >
+                  <span>{isCrm ? data.finalCtaText : "Discuss Architecture"}</span>
+                  <ArrowUpRight className="w-4 h-4 text-white" />
+                </button>
               </div>
+            </div>
+
+            <div className="relative order-first self-stretch bg-slate-100 before:block before:aspect-[16/10] md:order-none">
+              <img
+                src={data.techShowcase?.image || data.heroImages.center}
+                alt={data.techShowcase?.title || "Tech Architecture"}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* ── SECTION 6: CLOSING CTA SECTION ── */}
-      <AboutCTA onOpenBooking={openContact} />
+      <AboutCTA onOpenBooking={openCapabilityInquiry} />
 
       {/* ── SECTION 7: FOOTER ── */}
       <Footer onOpenBooking={openContact} />

@@ -14,10 +14,10 @@ export function AboutHero() {
 
         {/* Large, faint Arkanet mark blended into the light */}
         <img
-          src="/assets/images/arkanet-logo-transparent.png"
+          src="/assets/images/arkanet-mark.svg"
           alt=""
           aria-hidden="true"
-          className="absolute right-[4vw] top-1/2 -translate-y-1/2 w-[34vw] max-w-[580px] opacity-[0.07] blur-[1px]"
+          className="absolute inset-y-0 right-[2vw] h-full w-[92vw] object-contain object-right opacity-[0.09] sm:w-[72vw] lg:w-auto lg:max-w-[70vw]"
         />
 
         {/* Left: dotted map linking Dubai and Kerala */}

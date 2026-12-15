@@ -12,6 +12,8 @@ export interface CapabilityDetail {
   subtitle: string;
   section2Headline: string;
   section2Subtitle: string;
+  featureSectionHeadline?: string;
+  featureSectionSubtitle?: string;
   heroImages: {
     left: string;
     center: string;
@@ -122,7 +124,7 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
     badge: "WEBSITE DEVELOPMENT",
     title: "Websites engineered to",
     highlightText: "convert, not just impress",
-    subtitle: "We design and build fast, mobile-first websites, static, dynamic, eCommerce, or portfolio, each crafted with precision and shaped around your customer's journey, not a template.",
+    subtitle: "Fast, mobile-first websites for businesses, shops, and portfolios.",
     section2Headline: "Built with purpose,\nnot just polish",
     section2Subtitle: "A site that performs is one built with a purpose behind every page, optimised for both search engines and real visitors, where layout, content, and code all serve the same goal: getting the right person to take the next step.",
     heroImages: {
@@ -1856,6 +1858,79 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       image: "/assets/images/capabilities/erp-business-management-5.jpg",
     },
     finalCtaText: "Let's build your ERP system →",
+  },
+
+  "crm": {
+    slug: "crm",
+    bgImage: "/assets/images/capabilities/crm-hero.webp",
+    badge: "CUSTOMER RELATIONSHIP MANAGEMENT",
+    title: "CRM that connects sales",
+    highlightText: "and customer service",
+    subtitle: "We implement, migrate, and integrate CRM software for sales and service teams, from the first inquiry through renewal.",
+    section2Headline: "Give every team the same customer history",
+    section2Subtitle: "We map how your teams handle leads, deals, and support requests, then configure the CRM around those handoffs. Start with the platform your team already uses or compare Salesforce, HubSpot, Dynamics 365, and Zoho CRM.",
+    featureSectionHeadline: "CRM implementation & integration services",
+    featureSectionSubtitle: "Launch a new CRM, improve an existing setup, or move platforms with a tested migration and rollout plan.",
+    heroImages: {
+      left: "/assets/images/capabilities/crm-hero.webp",
+      center: "/assets/images/capabilities/crm-hero.webp",
+      right: "/assets/images/capabilities/crm-hero.webp",
+    },
+    highlights: [
+      {
+        icon: "ContactRound",
+        title: "Shared customer records",
+        desc: "Link contacts, companies, deals, and service history, with ownership and access defined for each team.",
+      },
+      {
+        icon: "Workflow",
+        title: "Lead and service routing",
+        desc: "Assign inquiries by territory, product, or availability, with follow-up tasks and escalation rules.",
+      },
+      {
+        icon: "Sparkles",
+        title: "AI-assisted follow-up",
+        desc: "Where your platform supports it, use AI to prioritize leads, summarize activity, and draft replies for human review.",
+      },
+      {
+        icon: "ChartNoAxesCombined",
+        title: "Sales and service reporting",
+        desc: "Track conversion, forecast changes, and response times from dashboards that use agreed metric definitions.",
+      },
+    ],
+    featureRows: [
+      {
+        title: "CRM setup & sales pipeline design",
+        description: "Configure accounts, contacts, deals, and ownership around your sales process. Define what qualifies a lead, when a deal advances, and which activity feeds the forecast, then validate it with the people who use the CRM every day.",
+        image: "/assets/images/capabilities/crm-pipeline.webp",
+        imagePosition: "left",
+      },
+      {
+        title: "Lead routing & workflow automation",
+        description: "Capture leads from forms, email, and WhatsApp where supported. Apply routing and qualification rules, create follow-up tasks, and notify the right person when an inquiry needs attention.",
+        image: "/assets/images/capabilities/crm-automation.webp",
+        imagePosition: "right",
+      },
+      {
+        title: "Customer service & account handoffs",
+        description: "Bring conversations, tickets, and account activity together. Set up shared queues, service-level targets, and escalation rules so teams can see who owns each request and what has already happened.",
+        image: "/assets/images/capabilities/crm-service.webp",
+        imagePosition: "left",
+      },
+      {
+        title: "Data migration & system integrations",
+        description: "Clean and deduplicate records, map fields, and verify a trial import before cutover. Connect the CRM to ERP, billing, and other tools with clear ownership of each record, sync monitoring, and controlled access.",
+        image: "/assets/images/capabilities/crm-migration.webp",
+        imagePosition: "right",
+      },
+    ],
+    techShowcase: {
+      badge: "CRM PLATFORMS & ANALYTICS",
+      title: "See what’s moving across sales and service",
+      description: "Build dashboards for pipeline movement, forecast accuracy, response times, and team adoption. We validate reports against your source data and train managers and frontline teams to use them after launch.",
+      image: "/assets/images/capabilities/crm-reporting.webp",
+    },
+    finalCtaText: "Discuss your CRM project",
   },
 
   // 4.5 HR, Attendance & Access Control

@@ -14,11 +14,11 @@ export interface WorkProject {
 
 export interface ProjectDetail {
   client: string;
-  year: string;
+  year?: string;
   services: string[];
   overview: string;
-  challenge: string;
-  solution: string;
+  challenge?: string;
+  solution?: string;
   impact: string[];
   techStack: string[];
   gallery?: string[];
@@ -84,7 +84,7 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
       "/assets/images/works/elixir-bestsellers.png",
       "/assets/images/works/elixir-curation.png",
     ],
-    liveUrl: "https://www.elixirbeauty.com/?srsltid=AYCX9vJt79xLSRhIDFqkx_cpvEVMb0Kcp-2lh2IRvVhLiVQAvbi8fwh_",
+    liveUrl: "https://www.elixirbeauty.com/",
   },
   "zaria-fabric-house": {
     client: "Zaria Fashion FZE (Dubai | UAE)",
@@ -598,7 +598,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     ],
     year: "2025",
     services: ["Luxury E-Commerce", "Niche Fragrance Discovery", "UAE Delivery & Tabby", "Shopify Plus / Next.js"],
-    liveUrl: "https://www.elixirbeauty.com/?srsltid=AYCX9vJt79xLSRhIDFqkx_cpvEVMb0Kcp-2lh2IRvVhLiVQAvbi8fwh_",
+    liveUrl: "https://www.elixirbeauty.com/",
   },
   {
     id: "zaria-fabric-house",

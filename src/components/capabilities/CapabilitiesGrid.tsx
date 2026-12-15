@@ -7,6 +7,7 @@ import {
   Smartphone,
   Cpu,
   Cloud,
+  ContactRound,
   Layout,
   ShoppingBag,
   Zap,
@@ -98,6 +99,14 @@ const PRACTICES: CapabilityPractice[] = [
     highlight: "SAP / NetSuite / Custom Middleware",
     icon: Database,
   },
+  {
+    slug: "crm",
+    title: "CRM",
+    category: "Sales & Customer Service",
+    description: "CRM implementation, migration, and integration for sales and service teams, from lead routing to customer support and reporting.",
+    highlight: "Salesforce / HubSpot / Dynamics 365 / Zoho CRM",
+    icon: ContactRound,
+  },
 ];
 
 export const CapabilitiesGrid: React.FC = () => {
@@ -108,7 +117,7 @@ export const CapabilitiesGrid: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2.5 max-w-2xl text-left">
             <h2 className="section-h2">
-              Our 9 Core Engineering Disciplines
+              Our Engineering Disciplines
             </h2>
             <p className="section-desc max-w-2xl">
               From foundational cloud architecture to applied neural models, each practice is led by senior staff engineers who build production systems that scale.
@@ -116,8 +125,7 @@ export const CapabilitiesGrid: React.FC = () => {
           </div>
         </div>
 
-        {/* 3x3 Grid of Symmetrical Clean Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-6 lg:gap-7 items-stretch w-full pt-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7 xl:grid-cols-12 xl:[&>*]:col-span-4 xl:[&>*:nth-child(n+7)]:col-span-3 items-stretch w-full pt-2">
           {PRACTICES.map((practice) => {
             const Icon = practice.icon;
             return (

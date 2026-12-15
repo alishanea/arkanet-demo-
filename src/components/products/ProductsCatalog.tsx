@@ -1,440 +1,239 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight,
-  Search,
-  X,
-  Layers,
-  Cpu,
-  LayoutGrid,
-  Puzzle,
-  FileText,
-  PenTool,
-  BookOpen,
-  Users,
-  ShoppingCart,
-  Award,
-  Star,
-  Gift,
-  KeyRound,
-  ShieldAlert,
-  Lock,
-  Cloud,
-  ShieldCheck,
-  Globe,
-  MailWarning,
-  ScanSearch,
-  MapPin,
-  Truck,
-  PackageCheck,
-  Zap,
-  Send,
-  Box,
-  MessageSquare,
-  Mail,
-  MessageCircle,
-  Banknote,
-  CreditCard,
-  Wallet,
-  QrCode,
-  Sparkles,
-  Image as ImageIcon,
-  Languages,
-  Bot,
-  Database,
-  Smartphone,
-  Store,
-  Calendar,
-  Heart,
-  Camera,
-  ShoppingBag,
-  Orbit,
-  Code2,
+  ArrowRight, ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
 } from "lucide-react";
-import { PRODUCTS_DATA, ProductItem, ProductKind } from "@/lib/productsData";
-import { ProductDetailModal } from "@/components/products/ProductDetailModal";
+import { PRODUCTS_DATA, type ProductItem, type ProductType } from "@/lib/productsData";
+import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
+import { ProductDetailModal } from "./ProductDetailModal";
 
-type CatalogTab = "all" | ProductKind;
+const PRODUCT_FILTERS = [
+  { id: "all", title: "All Products", icon: Layers },
+  { id: "software", title: "Software", icon: Boxes },
+  { id: "app", title: "Apps", icon: LayoutGrid },
+  { id: "extension", title: "Extensions", icon: Puzzle },
+] as const;
 
-const EXTENSION_ICON_MAP: Record<
-  string,
-  { icon: React.ComponentType<{ className?: string }>; bg: string }
-> = {
-  "liquid-devtools": { icon: Code2, bg: "bg-indigo-600" },
-  "ext-services-projects": { icon: FileText, bg: "bg-teal-600" },
-  "ext-website-editor": { icon: PenTool, bg: "bg-sky-600" },
-  "ext-guides": { icon: BookOpen, bg: "bg-[#202B61]" },
-  "ext-members": { icon: Users, bg: "bg-indigo-600" },
-  "ext-abandoned-cart": { icon: ShoppingCart, bg: "bg-amber-500" },
-  "ext-loyalty-points": { icon: Award, bg: "bg-purple-600" },
-  "ext-product-reviews": { icon: Star, bg: "bg-amber-500" },
-  "ext-promotions-gifts": { icon: Gift, bg: "bg-rose-500" },
-  "ext-connected-signin": { icon: KeyRound, bg: "bg-blue-600" },
-  "ext-akismet": { icon: ShieldAlert, bg: "bg-sky-600" },
-  "ext-breached-password": { icon: Lock, bg: "bg-[#202B61]" },
-  "ext-cloudflare": { icon: Cloud, bg: "bg-orange-500" },
-  "ext-cloudflare-turnstile": { icon: ShieldCheck, bg: "bg-orange-600" },
-  "ext-google-web-risk": { icon: Globe, bg: "bg-blue-600" },
-  "ext-hibp": { icon: MailWarning, bg: "bg-sky-600" },
-  "ext-virustotal": { icon: ScanSearch, bg: "bg-indigo-600" },
-  "ext-address-lookup": { icon: MapPin, bg: "bg-emerald-600" },
-  "ext-aramex": { icon: Truck, bg: "bg-red-600" },
-  "ext-order-tracking": { icon: PackageCheck, bg: "bg-sky-600" },
-  "ext-quiqup": { icon: Zap, bg: "bg-orange-500" },
-  "ext-shiprocket": { icon: Send, bg: "bg-purple-600" },
-  "ext-smsa-express": { icon: Box, bg: "bg-red-600" },
-  "ext-sms": { icon: MessageSquare, bg: "bg-rose-500" },
-  "ext-email-sending": { icon: Mail, bg: "bg-[#202B61]" },
-  "ext-whatsapp": { icon: MessageCircle, bg: "bg-emerald-500" },
-  "ext-cod": { icon: Banknote, bg: "bg-emerald-600" },
-  "ext-network-intl": { icon: CreditCard, bg: "bg-blue-600" },
-  "ext-razorpay": { icon: Wallet, bg: "bg-indigo-600" },
-  "ext-stripe": { icon: CreditCard, bg: "bg-violet-600" },
-  "ext-tabby": { icon: Wallet, bg: "bg-emerald-500" },
-  "ext-tamara": { icon: Wallet, bg: "bg-amber-500" },
-  "ext-tap-payments": { icon: CreditCard, bg: "bg-[#202B61]" },
-  "ext-telr": { icon: CreditCard, bg: "bg-sky-600" },
-  "ext-upi-qr": { icon: QrCode, bg: "bg-emerald-600" },
-  "ext-assistant": { icon: Sparkles, bg: "bg-indigo-600" },
-  "ext-photoroom": { icon: ImageIcon, bg: "bg-pink-600" },
-  "ext-ai-writer": { icon: Languages, bg: "bg-[#202B61]" },
-  "ext-store-concierge": { icon: Bot, bg: "bg-[#202B61]" },
-  "ext-odoo-connector": { icon: Database, bg: "bg-purple-700" },
-  "ext-mobile-app": { icon: Smartphone, bg: "bg-teal-600" },
-  "ext-invitation-cards": { icon: QrCode, bg: "bg-rose-600" },
-  "ext-plan-it-yourself": { icon: Calendar, bg: "bg-pink-600" },
-  "ext-occasion-page": { icon: Globe, bg: "bg-purple-600" },
-  "ext-circles": { icon: Users, bg: "bg-[#202B61]" },
-  "ext-memories-wall": { icon: Camera, bg: "bg-rose-600" },
-  "ext-occasions": { icon: Heart, bg: "bg-purple-600" },
-  "ext-gift-lists": { icon: Gift, bg: "bg-pink-600" },
-  "ext-commerce": { icon: ShoppingBag, bg: "bg-blue-600" },
-  "ext-marketplace": { icon: Store, bg: "bg-indigo-600" },
-  "ext-orbit-ops": { icon: Orbit, bg: "bg-amber-500" },
-};
+const FILTERS_WITH_COUNTS = PRODUCT_FILTERS.map((filter) => ({
+  ...filter,
+  count: filter.id === "all"
+    ? PRODUCTS_DATA.length
+    : PRODUCTS_DATA.filter((product) => product.type === filter.id).length,
+}));
 
-export const ProductsCatalog: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<CatalogTab>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+export function ProductsCatalog() {
+  const [activeCategory, setActiveCategory] = useState<"all" | ProductType>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
 
-  const softwareCount = useMemo(
-    () => PRODUCTS_DATA.filter((p) => (p.productType || "software") === "software").length,
-    []
-  );
-  const appsCount = useMemo(
-    () => PRODUCTS_DATA.filter((p) => p.productType === "app").length,
-    []
-  );
-  const extensionsCount = useMemo(
-    () => PRODUCTS_DATA.filter((p) => p.productType === "extension").length,
-    []
-  );
-
-  const TABS = [
-    {
-      id: "all" as CatalogTab,
-      title: "All Products",
-      count: softwareCount + appsCount,
-      icon: Layers,
-    },
-    {
-      id: "software" as CatalogTab,
-      title: "Software",
-      count: softwareCount,
-      icon: Cpu,
-    },
-    {
-      id: "app" as CatalogTab,
-      title: "Apps",
-      count: appsCount,
-      icon: LayoutGrid,
-    },
-    {
-      id: "extension" as CatalogTab,
-      title: "Extensions",
-      count: extensionsCount,
-      icon: Puzzle,
-    },
-  ];
-
   const filteredProducts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const query = searchQuery.trim().toLowerCase();
 
     return PRODUCTS_DATA.filter((product) => {
-      const kind = product.productType || "software";
-
-      // Exclude extensions from "All Products" unless searching
-      if (activeTab === "all") {
-        if (!q && kind === "extension") return false;
-      } else if (kind !== activeTab) {
-        return false;
-      }
-
-      if (q) {
-        const matchesName = product.name.toLowerCase().includes(q);
-        const matchesDesc = product.description.toLowerCase().includes(q);
-        const matchesTagline = product.tagline.toLowerCase().includes(q);
-        const matchesCategory = product.category.toLowerCase().includes(q);
-        const matchesExtGroup = product.extensionCategory?.toLowerCase().includes(q) ?? false;
-        const matchesTags = product.tags.some((t) => t.toLowerCase().includes(q));
-        const matchesFeature = product.features.some((f) => f.toLowerCase().includes(q));
-        if (
-          !matchesName &&
-          !matchesDesc &&
-          !matchesTagline &&
-          !matchesCategory &&
-          !matchesExtGroup &&
-          !matchesTags &&
-          !matchesFeature
-        ) {
-          return false;
-        }
-      }
-
-      return true;
+      if (activeCategory !== "all" && product.type !== activeCategory) return false;
+      return !query || [
+        product.name,
+        product.type,
+        product.description,
+        product.tagline ?? "",
+        product.category,
+        ...(product.features ?? []),
+        ...(product.worksWith ?? []),
+        ...(product.platforms ?? []),
+      ].some((value) => value.toLowerCase().includes(query));
     });
-  }, [activeTab, searchQuery]);
+  }, [activeCategory, searchQuery]);
+
+  const standalone = filteredProducts.filter((product) => product.type !== "extension");
+  const extensionGroups = new Map<string, ProductItem[]>();
+  for (const product of filteredProducts) {
+    if (product.type !== "extension") continue;
+    const group = extensionGroups.get(product.category) ?? [];
+    group.push(product);
+    extensionGroups.set(product.category, group);
+  }
 
   return (
-    <div
-      id="products-catalog"
-      className="gutter-x w-full pt-3 sm:pt-4 pb-12 sm:pb-16 bg-white text-left font-sans select-none"
-    >
-      <div className="max-w-[1440px] w-full mx-auto space-y-5 sm:space-y-6">
-        {/* ── TOP FILTER BAR ── */}
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 py-3.5 sm:py-4 border-t border-b border-slate-200/90">
-          <div className="inline-flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              const IconComponent = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-heading font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap ${isActive
-                      ? "bg-[#202B61] text-white"
-                      : "text-[#202B61]/85 hover:text-[#202B61] hover:bg-slate-100/70"
-                    }`}
-                >
-                  <IconComponent
-                    className={`w-3.5 sm:w-4 h-3.5 sm:h-4 ${isActive ? "text-white" : "text-[#202B61]/75"
-                      }`}
-                  />
-                  <span>{tab.title}</span>
-                  <span
-                    className={`text-[11px] font-mono font-medium ${isActive ? "text-white/75" : "text-slate-400"
-                      }`}
-                  >
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
+    <section id="products-catalog" className="w-full bg-white text-left font-sans">
+      <div className="mx-auto w-full max-w-[1440px] space-y-6 sm:space-y-8">
+        <div className="flex flex-col justify-between gap-3 border-y border-slate-200 py-3.5 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Product type">
+            {FILTERS_WITH_COUNTS.map(({ id, title, count, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={activeCategory === id}
+                onClick={() => setActiveCategory(id)}
+                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${activeCategory === id
+                  ? "bg-[#202B61] text-white"
+                  : "text-[#202B61] hover:bg-slate-100"
+                  }`}
+              >
+                <Icon aria-hidden="true" className="h-4 w-4" />
+                {title}
+                <span className="text-xs tabular-nums opacity-70">{count}</span>
+              </button>
+            ))}
           </div>
 
-          {/* Search Input */}
-          <div className="relative w-full sm:w-72 lg:w-80 shrink-0">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="relative w-full shrink-0 lg:w-80">
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search the product catalog"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search the catalog"
-              className="w-full bg-slate-50/60 hover:bg-white focus:bg-white border border-slate-200/80 hover:border-slate-300 focus:border-[#202B61] text-xs sm:text-sm text-[#202B61] placeholder-slate-400 rounded-full pl-9 pr-8 py-2 transition-colors outline-none"
+              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-sm text-[#202B61] outline-none placeholder:text-slate-500 focus:border-[#202B61] [&::-webkit-search-cancel-button]:appearance-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#202B61] p-1 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-slate-500 hover:bg-slate-200"
                 aria-label="Clear search"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="h-4 w-4" />
               </button>
             )}
           </div>
         </div>
 
-        {/* ── 3-COLUMN PRODUCT CARDS ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 pt-1">
-          {filteredProducts.map((product) => {
-            const isExtension = product.productType === "extension";
-            const badgeText =
-              product.accessLabel ||
-              (product.pricingType === "free" ? "Free" : "Paid");
-
-            // Simple, clean round-icon card for Extensions (no image banner)
-            if (isExtension) {
-              const meta = EXTENSION_ICON_MAP[product.id] || {
-                icon: Puzzle,
-                bg: "bg-[#202B61]",
-              };
-              const ExtIcon = meta.icon;
-
-              return (
-                <div
-                  key={product.id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setSelectedProduct(product)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setSelectedProduct(product);
-                    }
-                  }}
-                  className="group flex flex-col justify-between rounded-lg bg-slate-50/60 hover:bg-white border border-slate-200/90 hover:border-[#202B61] transition-colors duration-200 p-4 sm:p-5 text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#202B61]"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        {/* Solid colored round circle containing crisp white icon */}
-                        <div
-                          className={`w-9 h-9 rounded-full ${meta.bg} flex items-center justify-center shrink-0`}
-                        >
-                          <ExtIcon className="w-4 h-4 text-white" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="font-heading font-bold text-[15px] text-[#202B61] leading-snug truncate">
-                            {product.name}
-                          </div>
-                          <p className="font-sans text-[11px] text-[#202B61]/60 truncate">
-                            {product.extensionCategory || product.category}
-                          </p>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`shrink-0 px-2 py-0.5 rounded-[4px] text-[10px] font-heading font-semibold border ${badgeText === "Paid"
-                            ? "bg-amber-50 text-amber-800 border-amber-200/80"
-                            : "bg-emerald-50 text-emerald-700 border-emerald-200/80"
-                          }`}
-                      >
-                        {badgeText}
-                      </span>
-                    </div>
-
-                    <p className="font-sans text-xs text-[#202B61]/75 line-clamp-2 leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 mt-2 border-t border-slate-200/60 flex items-center justify-between text-xs font-heading font-semibold text-[#202B61]">
-                    <span>View details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </div>
-              );
-            }
-
-            // Software & Apps Card Layout
-            const displayTags = product.tags.slice(0, 3);
-            return (
-              <div
-                key={product.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelectedProduct(product)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedProduct(product);
-                  }
-                }}
-                className="group flex flex-col justify-between rounded-lg bg-white border border-slate-200/90 hover:border-[#202B61] transition-colors duration-200 text-left cursor-pointer overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#202B61]"
+        {(activeCategory === "all" || activeCategory === "extension") && (
+          <aside className="flex flex-col gap-4 rounded-lg border border-indigo-100 bg-gradient-to-r from-indigo-50 to-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+            <div className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#202B61] text-white">
+                <Puzzle aria-hidden="true" className="h-4 w-4" />
+              </span>
+              <div>
+                <div className="font-heading text-sm font-bold text-[#202B61]">Prostack extension access</div>
+                <p className="mt-1 max-w-3xl text-sm text-slate-700">
+                  Extensions marked <strong>Free with Prostack</strong> require an active Prostack subscription.
+                  Paid add-ons and third-party provider charges are separate.
+                </p>
+              </div>
+            </div>
+            {activeCategory === "all" && (
+              <button
+                type="button"
+                onClick={() => setActiveCategory("extension")}
+                className="inline-flex w-fit shrink-0 items-center gap-2 rounded border border-indigo-200 bg-white px-3.5 py-2 text-xs font-bold text-[#202B61] hover:border-[#202B61]"
               >
-                {/* Top Preview Image */}
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#121836] border-b border-slate-200/80">
-                  <img
-                    src={product.previewImage}
-                    alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/15 pointer-events-none" />
+                Browse extensions <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </button>
+            )}
+          </aside>
+        )}
 
-                  <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-xs border border-slate-200/90 text-[#202B61] font-heading font-semibold text-[11px] px-2.5 py-0.5 rounded-[4px]">
-                    {badgeText}
+        {standalone.length > 0 && (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {standalone.map((product) => (
+              <article
+                key={product.id}
+                className="group relative flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:border-indigo-200 hover:shadow-md"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-200 bg-slate-100">
+                  {product.previewImage && (
+                    <img src={product.previewImage} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+                  )}
+                  <div className="absolute right-3 top-3">
+                    <ProductAccessBadge product={product} />
                   </div>
                 </div>
+                <div className="flex flex-1 flex-col gap-3 p-5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-[#202B61]">{product.category}</span>
+                    <ProductPlatformTags product={product} />
+                  </div>
+                  <div className="flex items-center gap-3">
+                    {product.logo && (
+                      <img src={product.logo} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md border border-slate-200 bg-white object-contain p-0.5" />
+                    )}
+                    <h3 className="font-heading font-extrabold text-[#202B61]">{product.name}</h3>
+                  </div>
+                  <p className="line-clamp-3 text-sm text-slate-700">{product.description}</p>
+                  <button
+                    type="button"
+                    aria-label={`View details for ${product.name}`}
+                    onClick={() => setSelectedProduct(product)}
+                    className="mt-auto inline-flex w-fit items-center gap-2 pt-2 text-xs font-bold text-[#202B61] before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-[#202B61]"
+                  >
+                    View details <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
-                {/* Card Content */}
-                <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between">
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {displayTags.map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2 py-0.5 rounded-[4px] text-[11px] font-medium bg-slate-100 text-[#202B61]/80 border border-slate-200/60"
-                        >
-                          {tag}
+        {extensionGroups.size > 0 && (
+          <div className="space-y-6 rounded-xl border border-[#343843] bg-[#23262c] p-4 text-slate-100 sm:p-6">
+            <h2 className="font-heading font-extrabold !text-white">Extensions</h2>
+            {[...extensionGroups].map(([category, products]) => (
+              <div className="space-y-3" key={category}>
+                <h3 className="border-b border-[#414650] pb-2 font-heading font-bold !text-slate-100">{category}</h3>
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {products.map((product) => (
+                    <article
+                      key={product.id}
+                      className="relative flex items-start gap-3 rounded-lg border border-[#383d46] bg-[#1c2024] p-4 transition hover:border-indigo-400 hover:bg-[#252931]"
+                    >
+                      {product.logo ? (
+                        <img src={product.logo} alt="" loading="lazy" className="mt-0.5 h-10 w-10 shrink-0 rounded-full object-contain" />
+                      ) : (
+                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-900 text-indigo-100">
+                          <Puzzle aria-hidden="true" className="h-4 w-4" />
                         </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-[4px] border border-slate-200/90 bg-white flex items-center justify-center overflow-hidden shrink-0 p-0.5">
-                        <img
-                          src={product.logo}
-                          alt=""
-                          className="w-full h-full object-contain"
-                        />
+                      )}
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="font-heading text-sm font-bold !text-slate-50">
+                            <button
+                              type="button"
+                              aria-label={`View details for ${product.name}`}
+                              onClick={() => setSelectedProduct(product)}
+                              className="text-left before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-indigo-300"
+                            >
+                              {product.name}
+                            </button>
+                          </h4>
+                          <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-300" />
+                        </div>
+                        <p className="line-clamp-2 text-sm !text-slate-300">{product.description}</p>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <ProductAccessBadge product={product} dark />
+                          <ProductPlatformTags product={product} dark />
+                          {product.comingSoon && <span className="text-xs font-semibold text-indigo-200">Coming soon</span>}
+                        </div>
                       </div>
-                      <h3 className="font-heading font-bold text-base sm:text-lg text-[#202B61] leading-snug truncate">
-                        {product.name}
-                      </h3>
-                    </div>
-
-                    <p className="font-sans text-[13px] text-[#202B61]/75 line-clamp-3 leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-2 flex items-center gap-1.5 text-xs font-heading font-semibold text-[#202B61]">
-                    <span>View details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
+                    </article>
+                  ))}
                 </div>
               </div>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
 
-        {/* Empty State */}
         {filteredProducts.length === 0 && (
-          <div className="text-center py-16 px-4 rounded-lg border border-dashed border-slate-200 bg-slate-50/50 space-y-3">
-            <p className="font-heading font-bold text-base text-[#202B61]">
-              No products found
-            </p>
-            <p className="font-sans text-xs text-[#202B61]/70 max-w-sm mx-auto">
-              No products or extensions match &ldquo;{searchQuery}&rdquo;. Try clearing your search or selecting another category.
-            </p>
+          <div className="space-y-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+            <p className="font-heading font-bold text-[#202B61]">No products found</p>
+            {searchQuery.trim() && <p className="text-sm text-slate-700">No products match “{searchQuery.trim()}” in this category.</p>}
             <button
               type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setActiveTab("all");
-              }}
-              className="px-4 py-2 rounded-[4px] bg-[#202B61] text-white font-heading font-bold text-xs cursor-pointer"
+              onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
+              className="rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white"
             >
-              Reset Filters
+              Reset filters
             </button>
           </div>
         )}
       </div>
 
-      {/* Product Detail Modal */}
       <AnimatePresence>
-        {selectedProduct && (
-          <ProductDetailModal
-            product={selectedProduct}
-            onClose={() => setSelectedProduct(null)}
-          />
-        )}
+        {selectedProduct && <ProductDetailModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />}
       </AnimatePresence>
-    </div>
+    </section>
   );
-};
+}

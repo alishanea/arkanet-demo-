@@ -1,4 +1,21 @@
 export const PRACTICE_METRICS: Record<string, Array<{ stat: string; label: string; desc: string }>> = {
+  "crm": [
+    {
+      stat: "Win rate",
+      label: "Sales pipeline performance",
+      desc: "Review stage conversion and closed-deal outcomes by team, source, or territory.",
+    },
+    {
+      stat: "Response time",
+      label: "Lead and support follow-up",
+      desc: "Measure time to first response and find queues where handoffs are delayed.",
+    },
+    {
+      stat: "Adoption",
+      label: "Team activity and data quality",
+      desc: "Track active CRM users and the completeness of records your reporting depends on.",
+    },
+  ],
   "graphic-design": [
     {
       stat: "100%",
@@ -105,6 +122,7 @@ export const DEFAULT_METRICS = [
 ];
 
 export const PRACTICE_TECH: Record<string, string[]> = {
+  "crm": ["Salesforce", "HubSpot", "Dynamics 365", "Zoho CRM", "WhatsApp Business", "Power BI", "REST APIs"],
   "graphic-design": [
     "Figma",
     "Design Tokens",

@@ -91,6 +91,11 @@ export const Footer: React.FC<FooterProps> = ({
                   </Link>
                 </li>
                 <li>
+                  <Link href="/capabilities/crm" className="hover:text-white transition-colors">
+                    CRM
+                  </Link>
+                </li>
+                <li>
                   <Link href="/products" className="hover:text-white transition-colors">
                     Products &amp; Tools
                   </Link>
