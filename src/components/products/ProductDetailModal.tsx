@@ -26,6 +26,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
   const currentImage = images[activeImageIdx] ?? images[0];
   const isProstackExtension = product.type === "extension" && product.worksWith?.includes("Prostack") && product.access;
   const showContact = product.access === "contact";
+  const isExtension = product.type === "extension";
   const availability = product.comingSoon ? "Coming soon" : undefined;
 
   useEffect(() => {
@@ -88,6 +89,26 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           </button>
         </div>
 
+        {isExtension ? (
+          <div className="space-y-5 overflow-y-auto p-5 sm:p-7">
+            <div className="flex flex-wrap gap-2">
+              <span className="rounded bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-[#202B61]">{product.category}</span>
+              <ProductAccessBadge product={product} />
+              <ProductPlatformTags product={product} />
+              {availability && <span className="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{availability}</span>}
+            </div>
+            {product.access && product.access !== "contact" && (
+              <p className="rounded-lg border border-indigo-100 bg-indigo-50 px-4 py-3 text-sm leading-relaxed text-[#202B61]">
+                {accessDetails[product.access]}
+              </p>
+            )}
+            {product.tagline && <h4 className="font-heading text-base font-bold">{product.tagline}</h4>}
+            <p className="max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">{product.description}</p>
+            {product.worksWith?.length ? (
+              <p className="text-sm text-slate-700"><strong>Works with</strong> {product.worksWith.join(", ")}</p>
+            ) : null}
+          </div>
+        ) : (
         <div className="space-y-5 overflow-y-auto p-4 sm:space-y-6 sm:p-6">
           {product.access && product.access !== "contact" && (
             <p className="rounded-md border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm text-[#202B61]">
@@ -149,6 +170,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
           ) : null}
         </div>
+        )}
 
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 p-4">
           <button type="button" onClick={onClose} className="rounded border border-slate-200 bg-white px-4 py-2 text-xs font-bold hover:bg-slate-100">
