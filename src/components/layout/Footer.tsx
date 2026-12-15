@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({
               </Link>
               
               <p className="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-sm">
-                A Dubai-based digital innovation company blending AI, Cloud, IoT, and high-performance software engineering with our dedicated development center in Kerala, India. Backed by 15+ years of enterprise engineering excellence.
+                We help businesses turn complex workflows into useful digital products.
               </p>
 
               {/* Simple Prostack Button */}
@@ -151,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </div>
                 <p className="leading-relaxed text-xs sm:text-sm text-slate-300">
                   Room No. 227K, Benny Complex,<br />
-                  Kelakam, Kannur Dt, Kerala 670674
+                  Kelakam, Kannur, Kerala 670674, India
                 </p>
                 <div className="space-y-0.5 pt-0.5">
                   <a href="tel:+919074104372" className="text-slate-300 hover:text-white block font-semibold transition-colors">

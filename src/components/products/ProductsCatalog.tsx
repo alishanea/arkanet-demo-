@@ -8,6 +8,7 @@ ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
 import { PRODUCTS_DATA, type ProductItem, type ProductType } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
 import { ProductDetailModal } from "./ProductDetailModal";
+import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
 const PRODUCT_FILTERS = [
   { id: "all", title: "All Products", icon: Layers },
@@ -19,7 +20,7 @@ const PRODUCT_FILTERS = [
 const FILTERS_WITH_COUNTS = PRODUCT_FILTERS.map((filter) => ({
   ...filter,
   count: filter.id === "all"
-    ? PRODUCTS_DATA.length
+    ? PRODUCTS_DATA.filter((product) => product.type !== "extension").length
     : PRODUCTS_DATA.filter((product) => product.type === filter.id).length,
 }));
 
@@ -32,6 +33,7 @@ export function ProductsCatalog() {
     const query = searchQuery.trim().toLowerCase();
 
     return PRODUCTS_DATA.filter((product) => {
+      if (activeCategory === "all" && product.type === "extension") return false;
       if (activeCategory !== "all" && product.type !== activeCategory) return false;
       return !query || [
         product.name,
@@ -143,43 +145,45 @@ export function ProductsCatalog() {
         )}
 
         {extensionGroups.size > 0 && (
-          <div className="space-y-6 rounded-xl border border-[#343843] bg-[#23262c] p-4 text-slate-100 sm:p-6">
-            <h2 className="font-heading font-extrabold !text-white">Extensions</h2>
+          <div className="space-y-6">
             {[...extensionGroups].map(([category, products]) => (
               <div className="space-y-3" key={category}>
-                <h3 className="border-b border-[#414650] pb-2 font-heading font-bold !text-slate-100">{category}</h3>
+                <div className="border-b border-slate-200 pb-2">
+                  <h3 className="font-heading font-bold text-[#202B61]">{getExtensionCategoryInfo(category).title}</h3>
+                  <p className="mt-1 text-sm text-slate-600">{getExtensionCategoryInfo(category).summary}</p>
+                </div>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                   {products.map((product) => (
                     <article
                       key={product.id}
-                      className="relative flex items-start gap-3 rounded-lg border border-[#383d46] bg-[#1c2024] p-4 transition hover:border-indigo-400 hover:bg-[#252931]"
+                      className="relative flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4"
                     >
                       {product.logo ? (
-                        <img src={product.logo} alt="" loading="lazy" className="mt-0.5 h-10 w-10 shrink-0 rounded-full object-contain" />
+                        <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} loading="lazy" className="mt-0.5 h-12 w-12 shrink-0 object-contain" />
                       ) : (
-                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-900 text-indigo-100">
+                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#202B61]">
                           <Puzzle aria-hidden="true" className="h-4 w-4" />
                         </span>
                       )}
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="font-heading text-sm font-bold !text-slate-50">
+                          <h4 className="font-heading text-sm font-bold text-[#202B61]">
                             <button
                               type="button"
                               aria-label={`View details for ${product.name}`}
                               onClick={() => setSelectedProduct(product)}
-                              className="text-left before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-indigo-300"
+                              className="text-left before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-[#202B61]"
                             >
                               {product.name}
                             </button>
                           </h4>
-                          <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-300" />
+                          <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400" />
                         </div>
-                        <p className="line-clamp-2 text-sm !text-slate-300">{product.description}</p>
+                        <p className="line-clamp-2 text-sm text-slate-700">{product.description}</p>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <ProductAccessBadge product={product} dark />
-                          <ProductPlatformTags product={product} dark />
-                          {product.comingSoon && <span className="text-xs font-semibold text-indigo-200">Coming soon</span>}
+                          <ProductAccessBadge product={product} />
+                          <ProductPlatformTags product={product} />
+                          {product.comingSoon && <span className="text-xs font-semibold text-[#202B61]">Coming soon</span>}
                         </div>
                       </div>
                     </article>

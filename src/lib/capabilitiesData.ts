@@ -1,7 +1,7 @@
 /**
  * CAPABILITIES_DATA - Comprehensive Services & Capabilities Catalog
  * Grounded in Arkanet Technologies Services & Capabilities Specification
- * (33 Services across 6 Practice Areas + Technology Stack)
+ * (34 services across 6 practice areas + technology stack)
  */
 
 export interface CapabilityDetail {

@@ -22,7 +22,7 @@ const STATS = [
   {
     number: "5+",
     label: "Industry Verticals",
-    detail: "Hospitality, IT, eCommerce, government and business services.",
+    detail: "Including hospitality, IT, e-commerce, government and business services.",
   },
 ];
 
@@ -40,19 +40,16 @@ export function AboutWhoWeAre() {
         {/* ── LEFT: story ── */}
         <div className="lg:col-span-6 space-y-4 sm:space-y-6">
           <h2 className="text-white !text-white">
-            A passionate team of tech enthusiasts, creatives, and problem solvers
+            A team for complex digital work
           </h2>
 
           <p className="text-white/80">
-            Arkanet Technologies is a Dubai-based digital innovation company. We combine close technology
-            governance with deep engineering to turn business vision into scalable systems, from bespoke
-            web and mobile platforms to applied AI.
+            From discovery through launch and ongoing support, our product, design, and engineering teams work with clients to turn business needs into dependable digital systems. Our Dubai office and Kerala engineering center support projects across the UAE and international markets.
           </p>
 
           <blockquote>
             <p className="text-white/80">
-              Our mission: empower businesses with digital solutions that drive measurable success, through
-              agile delivery, transparent sprint reporting and support that lasts beyond launch.
+              Our mission is to make technology useful in the day-to-day work of the businesses we serve, through reliable software, clear collaboration, and support beyond launch.
             </p>
           </blockquote>
         </div>

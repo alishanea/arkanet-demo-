@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { ContactFormModal } from "@/components/modals/ContactFormModal";
-import { AboutCTA } from "@/components/about/AboutCTA";
 import { ProductsCatalog } from "@/components/products/ProductsCatalog";
 
 export default function ProductsPage() {
@@ -17,8 +16,7 @@ export default function ProductsPage() {
       {/* ── ARKANET PRODUCTS & APP STORE CATALOG ── */}
       <ProductsCatalog />
 
-      {/* ── CLOSING CTA & FOOTER ── */}
-      <AboutCTA onOpenBooking={openContact} bgColor="bg-white" />
+      {/* ── FOOTER ── */}
       <Footer onOpenBooking={openContact} />
     </main>
   );

@@ -11,7 +11,7 @@ const STATS = [
   {
     number: "6 Domains",
     title: "Technology Domains",
-    desc: "Web, mobile, portals, cloud, AI systems",
+    desc: "Web, mobile, e-commerce, portals, cloud and AI systems",
   },
   {
     number: "<2 hrs",

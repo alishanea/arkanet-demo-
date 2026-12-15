@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Download, ExternalLink, Puzzle, X } from "lucide-react";
 import type { ProductItem } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
+import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
 interface ProductDetailModalProps {
   product: ProductItem;
@@ -25,8 +26,8 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
     : product.previewImage ? [product.previewImage] : [];
   const currentImage = images[activeImageIdx] ?? images[0];
   const isProstackExtension = product.type === "extension" && product.worksWith?.includes("Prostack") && product.access;
-  const showContact = product.access === "contact";
   const isExtension = product.type === "extension";
+  const showContact = product.access === "contact";
   const availability = product.comingSoon ? "Coming soon" : undefined;
 
   useEffect(() => {
@@ -64,20 +65,18 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4 sm:p-5">
           <div className="flex min-w-0 items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-indigo-100 bg-white p-1.5">
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center ${isExtension ? "" : "rounded-md border border-slate-200 bg-white p-1"}`}>
               {product.logo
-                ? <img src={product.logo} alt="" className="h-full w-full object-contain" />
+                ? <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} className="h-full w-full object-contain" />
                 : <Puzzle aria-hidden="true" className="h-5 w-5" />}
             </div>
             <div>
               <h3 id="product-detail-title" className="font-heading text-lg font-extrabold">{product.name}</h3>
-              {!isExtension && (
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <ProductAccessBadge product={product} />
-                  <ProductPlatformTags product={product} />
-                  {availability && <span className="text-xs font-semibold text-slate-600">{availability}</span>}
-                </div>
-              )}
+              {!isExtension && <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <ProductAccessBadge product={product} />
+                <ProductPlatformTags product={product} />
+                {availability && <span className="text-xs font-semibold text-slate-600">{availability}</span>}
+              </div>}
             </div>
           </div>
           <button
@@ -91,42 +90,44 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           </button>
         </div>
 
-        {isExtension ? (
-          <div className="space-y-5 overflow-y-auto p-5 sm:p-7">
-            <div className="flex flex-wrap gap-2">
-              <span className="rounded bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-[#202B61]">{product.category}</span>
-              <ProductAccessBadge product={product} />
-              <ProductPlatformTags product={product} />
-              {availability && <span className="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{availability}</span>}
-            </div>
-            {product.access && product.access !== "contact" && (
-              <p className="rounded-lg border border-indigo-100 bg-indigo-50 px-4 py-3 text-sm leading-relaxed text-[#202B61]">
-                {accessDetails[product.access]}
-              </p>
-            )}
-            {product.tagline && <h4 className="font-heading text-base font-bold">{product.tagline}</h4>}
-            <p className="max-w-3xl text-sm leading-relaxed text-slate-700 sm:text-base">{product.description}</p>
-            {product.worksWith?.length ? (
-              <p className="text-sm text-slate-700"><strong>Works with</strong> {product.worksWith.join(", ")}</p>
-            ) : null}
-          </div>
-        ) : (
         <div className="space-y-5 overflow-y-auto p-4 sm:space-y-6 sm:p-6">
-          {product.access && product.access !== "contact" && (
+          {isExtension && <div className="flex flex-wrap items-center gap-1.5">
+            <span className="rounded bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-[#202B61]">{getExtensionCategoryInfo(product.category).title}</span>
+            <ProductAccessBadge product={product} />
+            <ProductPlatformTags product={product} />
+            {availability && <span className="text-xs font-semibold text-slate-600">{availability}</span>}
+          </div>}
+
+          {isExtension && product.access && product.access !== "contact" && (
             <p className="rounded-md border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm text-[#202B61]">
               {accessDetails[product.access]}
             </p>
           )}
 
-          <div className="space-y-2">
-            {product.tagline && <h4 className="font-heading font-bold">{product.tagline}</h4>}
-            <p className="text-sm leading-relaxed text-slate-700">{product.description}</p>
+          <div className="space-y-4">
+            {isExtension ? (
+              <>
+                <div className="space-y-1.5">
+                  <h4 className="font-heading text-sm font-bold">What it does</h4>
+                  <p className="text-sm leading-relaxed text-slate-700">{product.description}</p>
+                </div>
+                <div className="space-y-1.5">
+                  <h4 className="font-heading text-sm font-bold">Why use it?</h4>
+                  <p className="text-sm leading-relaxed text-slate-700">{product.why}</p>
+                </div>
+              </>
+            ) : (
+              <div className="space-y-2">
+                {product.tagline && <h4 className="font-heading font-bold">{product.tagline}</h4>}
+                <p className="text-sm leading-relaxed text-slate-700">{product.description}</p>
+              </div>
+            )}
             {product.worksWith?.length ? (
               <p className="text-sm text-slate-700"><strong>Works with</strong> {product.worksWith.join(", ")}</p>
             ) : null}
           </div>
 
-          {currentImage && (
+          {!isExtension && currentImage && (
             <div className="space-y-2">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
                 <Image src={currentImage} alt={`${product.name} preview ${activeImageIdx + 1}`} fill sizes="(max-width: 768px) 95vw, 850px" className="object-contain" />
@@ -150,7 +151,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
           )}
 
-          {product.features?.length ? (
+          {!isExtension && product.features?.length ? (
             <div className="space-y-2">
               <h4 className="font-heading text-sm font-bold">Features</h4>
               <ul className="grid gap-2 sm:grid-cols-2">
@@ -164,7 +165,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
           ) : null}
 
-          {product.techStack?.length ? (
+          {!isExtension && product.techStack?.length ? (
             <div className="flex flex-wrap gap-1.5" aria-label="Technology and compatibility">
               {product.techStack.map((tech) => (
                 <span key={tech} className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">{tech}</span>
@@ -172,7 +173,6 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
           ) : null}
         </div>
-        )}
 
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 p-4">
           <button type="button" onClick={onClose} className="rounded border border-slate-200 bg-white px-4 py-2 text-xs font-bold hover:bg-slate-100">

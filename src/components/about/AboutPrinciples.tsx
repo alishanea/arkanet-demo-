@@ -6,23 +6,23 @@ import { Shield, Cpu, Zap, Layers } from "lucide-react";
 const PILLARS = [
   {
     icon: Layers,
-    title: "Engineering Discipline & High Availability",
-    desc: "Strict code reviews, automated CI/CD validation, zero technical shortcuts, and WCAG AA accessibility standards engineered for 99.9% enterprise uptime.",
+    title: "Engineering Discipline",
+    desc: "We use code reviews, automated testing, and accessible design patterns to make software reliable and easier to maintain.",
   },
   {
     icon: Cpu,
-    title: "Artificial Intelligence & Big Data",
-    desc: "Harness predictive analytics, automated intelligence, custom virtual agents, and scalable big data infrastructure engineered to maximize operational business efficiency.",
+    title: "Clear, Iterative Delivery",
+    desc: "We map real workflows first, then deliver in clear stages with regular progress updates and room for feedback.",
   },
   {
     icon: Zap,
-    title: "AR/VR & Metaverse Architecture",
-    desc: "Redefine digital engagement through immersive 3D spatial environments, augmented reality applications, and secure blockchain integrations at the digital frontier.",
+    title: "Security by Design",
+    desc: "We plan permissions, data protection, and secure integrations from the start of each project.",
   },
   {
     icon: Shield,
-    title: "Cloud Solutions & Cybersecurity",
-    desc: "Architect secure, resilient cloud environments ensuring continuous integration pipelines, enterprise cybersecurity protocols, and high availability performance across critical operations.",
+    title: "Long-Term Support",
+    desc: "We stay involved after launch to maintain the platform, resolve issues, and adapt it as needs change.",
   },
 ];
 

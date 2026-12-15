@@ -5,48 +5,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { WorkDetailModal, WorkProjectDetail } from "@/components/modals/WorkDetailModal";
+import { PROJECT_DETAILS_MAP, WORK_PROJECTS } from "@/lib/workData";
 
 interface WhatsNewSectionProps {
   onOpenBooking?: () => void;
 }
 
-const FEATURED_PROJECTS: WorkProjectDetail[] = [
+const FEATURED_PRESENTATION = [
   {
     id: "sillage-luxury-perfumery",
     category: "Haute Parfumerie",
     title: "SIGNATURE by Sillage d'Orient",
     titleLine1: "SIGNATURE",
     titleLine2: "by Sillage d'Orient",
-    description: "French Haute Parfumerie digital flagship with bespoke olfactory collections and localized GCC checkout.",
+    description: "A fragrance discovery storefront with a tailored international shopping experience.",
     outerImage: "/assets/images/works/sillage-campaign-hero.png",
     innerImage: "/assets/images/works/sillage-showcase.png",
-    liveUrl: "https://sillagedorient.com/",
-    detail: {
-      client: "SIGNATURE by Sillage d'Orient (Paris | France)",
-      year: "2025",
-      services: [
-        "Bespoke Haute Parfumerie Storefront",
-        "Olfactory Collection Discovery Engine",
-        "GCC & Global Multi-Currency Checkout",
-        "Editorial Brand Storytelling & Media",
-        "Cloudflare Edge Optimization & Sub-Second Loads",
-      ],
-      overview: "SIGNATURE by Sillage d'Orient (sillagedorient.com) is a prestigious French Haute Parfumerie house fusing French savoir-faire with the richness of Oriental inspiration. Arkanet engineered an ultra-fast, bespoke digital flagship that showcases master-crafted fragrance jewels (Santal, Charm, Oud, Rose, Jade, and Diamond) with an immersive, high-elegance shopping experience.",
-      challenge: "Luxury perfumery requires uncompromising digital elegance: capturing the tactile richness of gold-embossed bottles and rare ingredients online, delivering lightning-fast olfactory note discovery, and providing seamless multi-currency checkout across Europe, the UAE, and global markets.",
-      solution: "Arkanet designed and deployed a high-performance custom architecture featuring responsive luxury editorial showcases, dynamic fragrance note filtering, localized regional payment gateways, and edge CDN distribution achieving sub-1.1s page speeds worldwide.",
-      impact: [
-        "+175% Increase in international brand engagement and digital conversions",
-        "Sub-1.1s Page load times across France, GCC (UAE/Saudi), and global visitors",
-        "Flawless mobile presentation showcasing high-resolution fragrance imagery without lag",
-      ],
-      techStack: ["Shopify Plus / Next.js", "Liquid OS 2.0", "Tailwind CSS", "Cloudflare Edge", "Apple Pay / Tabby", "Stripe Global"],
-      gallery: [
-        "/assets/images/works/sillage-campaign-hero.png",
-        "/assets/images/works/sillage-showcase.png",
-        "/assets/images/works/sillage-collection.png",
-      ],
-      liveUrl: "https://sillagedorient.com/",
-    },
   },
   {
     id: "elixir-luxury-perfumery",
@@ -54,41 +28,9 @@ const FEATURED_PROJECTS: WorkProjectDetail[] = [
     title: "Elixir Beauty — Dubai Luxury Artistic Fragrances",
     titleLine1: "Elixir Beauty",
     titleLine2: "Artistic Perfumery",
-    description: "Dubai luxury artistic fragrance boutique featuring curated niche flacons and instant Tabby payments.",
+    description: "A Dubai fragrance boutique with curated collections, local delivery, and regional payments.",
     outerImage: "/assets/images/works/elixir-campaign-hero.png",
     innerImage: "/assets/images/works/elixir-showcase.png",
-    gallery: [
-      "/assets/images/works/elixir-hero.png",
-      "/assets/images/works/elixir-showcase.png",
-      "/assets/images/works/elixir-collection.png",
-      "/assets/images/works/elixir-bestsellers.png",
-      "/assets/images/works/elixir-curation.png",
-    ],
-    liveUrl: "https://www.elixirbeauty.com/?srsltid=AYCX9vJt79xLSRhIDFqkx_cpvEVMb0Kcp-2lh2IRvVhLiVQAvbi8fwh_",
-    detail: {
-      client: "Elixir Beauty (Dubai | UAE)",
-      year: "2025",
-      services: [
-        "Haute Parfumerie & Niche Fragrance Storefront",
-        "Olfactory Brand Discovery Engine (Roja, Amouage, Nishane)",
-        "UAE Instant Delivery & Luxury Gift Wrapping System",
-        "Frictionless GCC Checkout (Apple Pay & Tabby Installments)",
-        "Sub-Second Edge Infrastructure & Cloudflare CDN",
-      ],
-      overview:
-        "Elixir Beauty (elixirbeauty.com) is Dubai's distinguished luxury artistic perfumery boutique ('Where Scent Meets Art'). Curating the world's most coveted niche flacons—including Roja Parfums, Amouage, Nishane, Rosendo Mateu, HFC Paris, Ormonde Jayne, and Vilhelm Parfumerie—Elixir partnered with Arkanet to craft an opulent, high-velocity digital flagship that matches the prestige of Dubai's luxury boutiques.",
-      challenge:
-        "Niche perfume buyers expect sensory sophistication and immediate trust: ultra-high-definition presentation of rare flacons, effortless filtering across unisex, men, and women categories, instant gift wrapping requests, and friction-free payment options across the UAE and GCC without any layout shift or delay.",
-      solution:
-        "Arkanet engineered a high-performance luxury Shopify Plus / Next.js architecture featuring editorial visual storytelling, real-time stock sync with retail boutiques, localized GCC checkout with Tabby and Apple Pay, and sub-second edge delivery ensuring instantaneous page loads across mobile Safari and desktop.",
-      impact: [
-        "+210% Surge in digital luxury sales and average order value across the UAE",
-        "0.82s Global LCP with 100% Core Web Vitals across mobile devices",
-        "99.4% Customer checkout satisfaction rate with instant Apple Pay and Tabby integration",
-      ],
-      techStack: ["Shopify Plus", "Liquid OS 2.0", "Next.js", "Tailwind CSS", "Apple Pay / Tabby", "Cloudflare Edge"],
-      liveUrl: "https://www.elixirbeauty.com/?srsltid=AYCX9vJt79xLSRhIDFqkx_cpvEVMb0Kcp-2lh2IRvVhLiVQAvbi8fwh_",
-    },
   },
   {
     id: "ai-mobility-platform",
@@ -96,23 +38,9 @@ const FEATURED_PROJECTS: WorkProjectDetail[] = [
     title: "AI Mobility & Smart Parking",
     titleLine1: "AI Mobility",
     titleLine2: "& Smart Parking",
-    description: "Real-time vehicle telemetry and edge computer vision for automated smart parking allocation.",
+    description: "Connected sensors and computer vision help drivers find available parking spaces.",
     outerImage: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1200&auto=format&fit=crop",
     innerImage: "https://images.unsplash.com/photo-1508974239320-0a029497e820?q=80&w=1000&auto=format&fit=crop",
-    detail: {
-      client: "Dubai Smart Mobility Initiative",
-      year: "2026",
-      services: ["AI Mobility Intelligence", "Computer Vision Parking", "Sensor Telemetry", "IoT Integration"],
-      overview: "Arkanet engineered an automated mobility intelligence platform connecting in-ground IoT sensors, computer vision feeds, and driver navigation apps across high-density urban zones.",
-      challenge: "Urban drivers spend up to 20 minutes locating available parking, generating traffic bottlenecks, unnecessary fuel burn, and transit friction.",
-      solution: "Deployed real-time edge computer vision paired with IoT sensors and mobile telemetry to detect, predict, and guide drivers to vacant parking bays with sub-second accuracy.",
-      impact: [
-        "38% Reduction in parking search transit time",
-        "Over 42,000 Connected parking bays monitored live",
-        "99.6% Sensor accuracy across outdoor and indoor garages",
-      ],
-      techStack: ["Python", "TensorFlow", "Edge IoT", "MQTT", "Next.js", "AWS IoT Core"],
-    },
   },
   {
     id: "healthcare-bigdata-platform",
@@ -120,25 +48,28 @@ const FEATURED_PROJECTS: WorkProjectDetail[] = [
     title: "Healthcare Big Data Lake & Hospital Clinical Analytics",
     titleLine1: "Healthcare Data Lake",
     titleLine2: "& Clinical Analytics",
-    description: "Unified clinical data lake and predictive machine learning models for early cardiac detection.",
+    description: "A clinical data platform brings records together to support earlier risk detection.",
     outerImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop",
     innerImage: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1000&auto=format&fit=crop",
-    detail: {
-      client: "UAE Healthcare & Clinical Network",
-      year: "2025",
-      services: ["Big Data Engineering", "Hospital Data Lake", "Cardiovascular AI", "Clinical Decision Support"],
-      overview: "A mission-critical healthcare big data infrastructure designed to unify electronic health records (EHR), lab feeds, and vital metrics into a single high-security clinical data lake.",
-      challenge: "Fragmented hospital data systems and delayed risk identification in cardiovascular diseases caused high clinical latency and treatment delays.",
-      solution: "Engineered a scalable big data pipeline that normalizes hospital records into an encrypted data lake, applying predictive machine learning to flag cardiovascular indicators early.",
-      impact: [
-        "1.2M+ Patient records indexed and unified",
-        "42% Earlier detection of critical cardiac risk factors",
-        "100% Compliance with UAE Ministry of Health clinical data regulations",
-      ],
-      techStack: ["Apache Spark", "Kafka", "Python", "PostgreSQL", "Next.js", "Docker"],
-    },
   },
-];
+] as const;
+
+const FEATURED_PROJECTS: WorkProjectDetail[] = FEATURED_PRESENTATION.map((featured) => {
+  const project = WORK_PROJECTS.find((item) => item.id === featured.id);
+  const detail = PROJECT_DETAILS_MAP[featured.id];
+
+  if (!project || !detail) {
+    throw new Error(`Featured project data is missing for ${featured.id}`);
+  }
+
+  return {
+    ...featured,
+    image: project.image,
+    gallery: detail.gallery ?? project.gallery,
+    liveUrl: project.liveUrl ?? detail.liveUrl,
+    detail,
+  };
+});
 
 export const WhatsNewSection: React.FC<WhatsNewSectionProps> = ({ onOpenBooking }) => {
   const [selectedProject, setSelectedProject] = useState<WorkProjectDetail | null>(null);

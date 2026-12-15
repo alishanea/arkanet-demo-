@@ -33,7 +33,7 @@ export const ApplicationGrid: React.FC<ApplicationGridProps> = ({ onSelectApp })
               All Applications &amp; Storefronts
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#202B61]/70 text-pretty">
-              Browse our complete catalog of verified mobile releases and e-commerce platforms.
+              Explore our mobile apps, online storefronts, and web platforms.
             </p>
           </div>
 
