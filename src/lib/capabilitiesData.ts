@@ -62,22 +62,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Compass",
         title: "Discovery Phase",
-        desc: "Operational workflow mapping and requirements validation before engineering begins, ensuring software built to fit.",
+        desc: "Workflow mapping and requirements validation before coding so software fits cleanly.",
       },
       {
         icon: "Database",
         title: "Architecture Design",
-        desc: "Clean domain-driven schemas, relational databases, and decoupled service architectures built for heavy concurrency.",
+        desc: "Clean domain schemas, relational databases, and decoupled services built for scale.",
       },
       {
         icon: "Layers",
         title: "Full-Stack Build",
-        desc: "Modern, maintainable stacks using Next.js, Node.js, and TypeScript, delivering robust APIs with intuitive interfaces.",
+        desc: "Maintainable Next.js, Node.js, and TypeScript stacks delivering APIs and clean UIs.",
       },
       {
         icon: "ShieldCheck",
         title: "Automated QA",
-        desc: "End-to-end automated testing, continuous integration pipelines, and monitored rollouts ensuring stable releases.",
+        desc: "Automated testing, CI/CD pipelines, and monitored rollouts ensuring stable releases.",
       }
     ],
     featureRows: [
@@ -134,22 +134,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Award",
         title: "Expertise",
-        desc: "Full-stack engineering delivering high-performance corporate websites and digital platforms built to scale.",
+        desc: "Full-stack engineering delivering fast corporate websites and platforms built to scale.",
       },
       {
         icon: "Settings",
         title: "Customization",
-        desc: "Bespoke web architectures tailored to your business workflows and brand identity with zero generic templates.",
+        desc: "Bespoke web architectures tailored to your brand and workflows with zero templates.",
       },
       {
         icon: "UserCheck",
         title: "User Experience",
-        desc: "Interfaces structured around frictionless user journeys and proven conversion funnels to maximize retention.",
+        desc: "Interfaces structured around clear user journeys and conversion funnels for retention.",
       },
       {
         icon: "Search",
         title: "SEO Optimization",
-        desc: "Built with clean semantic markup, fast Core Web Vitals, and technical SEO foundations for organic reach.",
+        desc: "Clean semantic markup, fast Core Web Vitals, and technical SEO for organic reach.",
       }
     ],
     featureRows: [
@@ -206,22 +206,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Smartphone",
         title: "Modern Platforms",
-        desc: "Native iOS, Android, and cross-platform apps built with modern frameworks to keep your product ahead.",
+        desc: "Native iOS, Android, and cross-platform apps built with modern frameworks for speed.",
       },
       {
         icon: "Sparkles",
         title: "Intuitive UX",
-        desc: "Frictionless mobile flows engineered around core customer tasks for higher daily engagement and retention.",
+        desc: "Frictionless mobile flows built around core user tasks for higher daily retention.",
       },
       {
         icon: "Shield",
         title: "Robust Security",
-        desc: "Enterprise-grade encryption, secure token storage, and biometric authentication safeguarding user privacy.",
+        desc: "Enterprise encryption, secure token storage, and biometric login protecting privacy.",
       },
       {
         icon: "TrendingUp",
         title: "High Scalability",
-        desc: "Cloud-connected mobile architectures engineered to support growing concurrency with zero performance loss.",
+        desc: "Cloud-connected mobile architectures built to handle growing concurrency smoothly.",
       }
     ],
     featureRows: [
@@ -278,22 +278,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Server",
         title: "Tenant Isolation",
-        desc: "Complete multi-tenant database isolation, custom workspace domains, and enterprise security boundaries.",
+        desc: "Multi-tenant database isolation, custom workspace domains, and security boundaries.",
       },
       {
         icon: "CreditCard",
         title: "Billing & Payments",
-        desc: "Integrated Stripe and Merchant-of-Record billing with recurring subscriptions and automated invoicing.",
+        desc: "Integrated Stripe and Merchant-of-Record billing with subscriptions and invoicing.",
       },
       {
         icon: "Lock",
         title: "Role Permissions",
-        desc: "Granular role-based access control, fine-grained team permissions, and detailed organization administration.",
+        desc: "Granular role-based access control, team permissions, and organization management.",
       },
       {
         icon: "BarChart3",
         title: "Usage Analytics",
-        desc: "Real-time tenant usage tracking, automated metered billing triggers, and comprehensive platform telemetry.",
+        desc: "Real-time tenant usage tracking, metered billing triggers, and platform telemetry.",
       }
     ],
     featureRows: [
@@ -350,22 +350,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Layout",
         title: "Custom Storefronts",
-        desc: "Custom Shopify Liquid and headless storefronts engineered for fast catalog browsing, checkout ease, and sales.",
+        desc: "Custom Shopify Liquid and headless storefronts built for fast browsing and checkout.",
       },
       {
         icon: "Zap",
         title: "Checkout Tuning",
-        desc: "Optimized single-page checkout flows, localized multi-currency support, regional gateways, and cart recovery.",
+        desc: "Streamlined checkout flows, multi-currency support, gateways, and cart recovery.",
       },
       {
         icon: "RefreshCw",
         title: "Inventory & ERP",
-        desc: "Seamless real-time synchronization between digital storefronts, multi-warehouse stock levels, and POS systems.",
+        desc: "Real-time sync between online storefronts, multi-warehouse stock, and POS systems.",
       },
       {
         icon: "Search",
         title: "Catalog Migration",
-        desc: "Frictionless platform migrations preserving historical customer records, product catalogs, and SEO ranking.",
+        desc: "Smooth platform migrations preserving customer records, catalogs, and SEO ranking.",
       }
     ],
     featureRows: [
@@ -422,22 +422,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Users",
         title: "Vendor Portals",
-        desc: "Streamlined vendor registration, self-serve catalog management, automated verification, and dedicated portals.",
+        desc: "Streamlined vendor onboarding, self-serve catalogs, verification, and portals.",
       },
       {
         icon: "CreditCard",
         title: "Commission Payouts",
-        desc: "Automated multi-party split payouts, platform commission calculations, escrow handling, and tax engines.",
+        desc: "Automated split payouts, commission rules, escrow handling, and tax calculations.",
       },
       {
         icon: "MapPin",
         title: "Advanced Discovery",
-        desc: "Lightning-fast elastic search, multi-facet product filtering, interactive map geolocation, and instant queries.",
+        desc: "Fast elastic search, multi-facet filtering, map geolocation, and instant queries.",
       },
       {
         icon: "ShieldCheck",
         title: "Trust & Moderation",
-        desc: "Automated dispute resolution workflows, verified customer reviews, fraud detection rules, and quality control.",
+        desc: "Automated dispute workflows, verified reviews, fraud checks, and quality control.",
       }
     ],
     featureRows: [
@@ -494,22 +494,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Shield",
         title: "Granular Access",
-        desc: "Zero-trust authentication, multi-factor verification, and strict role permissions protecting sensitive files.",
+        desc: "Zero-trust authentication, MFA verification, and role rules protecting key files.",
       },
       {
         icon: "Users",
         title: "Unified Hubs",
-        desc: "Dedicated user views for customers, external suppliers, and internal staff consolidating inquiries and tickets.",
+        desc: "Dedicated views for customers, suppliers, and staff consolidating all tickets.",
       },
       {
         icon: "FileText",
         title: "Digital Workflows",
-        desc: "Self-service document uploads, automated digital signature workflows, and instant task alerts for users.",
+        desc: "Self-service document uploads, digital signature workflows, and instant alerts.",
       },
       {
         icon: "History",
         title: "Compliance Trails",
-        desc: "Complete immutable audit trails, comprehensive activity logging, and exportable regulatory reporting suites.",
+        desc: "Immutable audit trails, detailed activity logs, and exportable compliance reports.",
       }
     ],
     featureRows: [
@@ -566,22 +566,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Code",
         title: "API Engineering",
-        desc: "RESTful and GraphQL API architectures built with clean OpenAPI specs, strict type validation, and docs.",
+        desc: "RESTful and GraphQL APIs built with OpenAPI specs, type validation, and docs.",
       },
       {
         icon: "Network",
         title: "System Bridges",
-        desc: "Bi-directional data synchronization between modern web apps, legacy ERPs, payment gateways, and third-party tools.",
+        desc: "Bi-directional sync linking web apps, ERPs, payment gateways, and external tools.",
       },
       {
         icon: "Zap",
         title: "Event Pipelines",
-        desc: "High-throughput webhook infrastructure, message queue brokers, and asynchronous event streams for real-time sync.",
+        desc: "High-throughput webhooks, message queues, and event streams for real-time sync.",
       },
       {
         icon: "CheckCircle",
         title: "Data Integrity",
-        desc: "Automated payload validation, schema consistency checks, robust retry policies, and scheduled reconciliations.",
+        desc: "Payload validation, schema checks, retry policies, and scheduled reconciliations.",
       }
     ],
     featureRows: [
@@ -638,22 +638,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Cloud",
         title: "Cloud Architecture",
-        desc: "Scalable cloud provisioning on AWS, Google Cloud, and Azure using Infrastructure-as-Code for rapid deployment.",
+        desc: "Scalable AWS, GCP, and Azure provisioning using Infrastructure-as-Code tooling.",
       },
       {
         icon: "GitBranch",
         title: "CI/CD Pipelines",
-        desc: "Automated build, test, and release pipelines ensuring zero-downtime rollouts and continuous delivery cycles.",
+        desc: "Automated build, test, and release pipelines ensuring zero-downtime deployments.",
       },
       {
         icon: "Activity",
         title: "System Monitoring",
-        desc: "Real-time metrics, server health telemetry, log aggregation, and automated incident alerts keeping sites up.",
+        desc: "Live metrics, server telemetry, log aggregation, and instant uptime alerts.",
       },
       {
         icon: "Shield",
         title: "Disaster Recovery",
-        desc: "Automated database backups, multi-region failover strategies, and ongoing cloud cost optimization reviews.",
+        desc: "Automated database backups, multi-region failover, and ongoing cloud cost reviews.",
       }
     ],
     featureRows: [
@@ -710,22 +710,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Search",
         title: "System Audit",
-        desc: "In-depth legacy codebase and database auditing identifying architecture bottlenecks and technical debt.",
+        desc: "Thorough codebase and database audits identifying bottlenecks and technical debt.",
       },
       {
         icon: "GitCommit",
         title: "Phased Roadmaps",
-        desc: "Step-by-step modular migration strategies replacing legacy core services incrementally with zero downtime.",
+        desc: "Modular migration strategies replacing legacy core services with zero downtime.",
       },
       {
         icon: "Database",
         title: "Data Migration",
-        desc: "Reliable ETL migration scripts, automated data transformation pipelines, and thorough integrity audits.",
+        desc: "Reliable ETL migration scripts, data transformation pipelines, and integrity checks.",
       },
       {
         icon: "Smartphone",
         title: "Modern Frontends",
-        desc: "Creating intuitive web and mobile interfaces that unlock legacy database potential with modern usability.",
+        desc: "Intuitive web and mobile interfaces unlocking legacy data with modern usability.",
       }
     ],
     featureRows: [
@@ -787,22 +787,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "LineChart",
         title: "Feasibility Study",
-        desc: "Analyzing your datasets and business metrics upfront so you understand the exact ROI before model development.",
+        desc: "Upfront dataset and metric analysis so you know the exact ROI before building.",
       },
       {
         icon: "Brain",
         title: "Predictive Models",
-        desc: "Custom machine learning models for demand forecasting, customer churn prediction, and anomaly detection.",
+        desc: "Custom ML models for demand forecasting, churn prediction, and anomaly detection.",
       },
       {
         icon: "Eye",
         title: "Computer Vision",
-        desc: "Document classification, automated image inspection, and high-speed OCR pipelines processing business data.",
+        desc: "Document classification, image inspection, and fast OCR pipelines for your data.",
       },
       {
         icon: "Cpu",
         title: "Production MLOps",
-        desc: "Continuous telemetry monitoring, concept drift detection, and automated retraining pipelines in production.",
+        desc: "Continuous telemetry, concept drift alerts, and automated retraining pipelines.",
       }
     ],
     featureRows: [
@@ -859,22 +859,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "BookOpen",
         title: "RAG Architecture",
-        desc: "Retrieval-Augmented Generation indexing your entire internal product library, PDFs, and documentation accurately.",
+        desc: "RAG pipelines indexing your product catalog, PDFs, and internal documentation.",
       },
       {
         icon: "Bot",
         title: "Autonomous Agents",
-        desc: "Task-oriented AI agents capable of querying live databases, looking up order statuses, and scheduling bookings.",
+        desc: "Task-oriented AI agents querying live databases, orders, and booking schedules.",
       },
       {
         icon: "Share2",
         title: "Omnichannel Deploy",
-        desc: "Seamless deployment across web chat widgets, mobile apps, WhatsApp Business, and internal Slack channels.",
+        desc: "Seamless deployment across web chat, mobile apps, WhatsApp, and Slack channels.",
       },
       {
         icon: "ShieldAlert",
         title: "Human Escalation",
-        desc: "Strict conversational guardrails, automated hallucination detection, and smooth real-time handoff to staff.",
+        desc: "Strict guardrails, hallucination checks, and smooth real-time handoff to staff.",
       }
     ],
     featureRows: [
@@ -931,22 +931,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "ShoppingBag",
         title: "Catalog Discovery",
-        desc: "Deep catalog integration enabling natural language product recommendations, compatibility checks, and search.",
+        desc: "Deep catalog integration for natural product discovery, compatibility, and search.",
       },
       {
         icon: "HelpCircle",
         title: "Objection Handling",
-        desc: "Accurate, instant answers regarding shipping timelines, return policies, sizing dimensions, and payment options.",
+        desc: "Instant, accurate answers on shipping, returns, sizing, and payment options.",
       },
       {
         icon: "Zap",
         title: "Checkout Recovery",
-        desc: "Intelligent abandoned cart recovery prompts, timely stock alerts, and personalized incentives boosting orders.",
+        desc: "Smart abandoned cart recovery, stock alerts, and tailored offers boosting sales.",
       },
       {
         icon: "Globe",
         title: "Global Shopping",
-        desc: "Fluent multi-language shopping guidance across global languages and regional dialects for all shoppers.",
+        desc: "Fluent multi-language shopping assistance across global languages and dialects.",
       }
     ],
     featureRows: [
@@ -1003,22 +1003,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Route",
         title: "Intelligent Triage",
-        desc: "Confidence-based query routing resolving repetitive customer inquiries instantly while escalating complex tickets.",
+        desc: "Confidence-based routing resolving routine queries and escalating complex cases.",
       },
       {
         icon: "UserCheck",
         title: "Human Handoff",
-        desc: "Instant transition to human support agents complete with full transcripts, detected sentiment, and summaries.",
+        desc: "Instant handoff to human agents with full transcripts, sentiment, and summaries.",
       },
       {
         icon: "Sparkles",
         title: "Agent Copilot",
-        desc: "Real-time AI suggested replies, auto-generated ticket summaries, and relevant knowledge base lookup for agents.",
+        desc: "Live AI reply suggestions, ticket summaries, and instant knowledge base lookup.",
       },
       {
         icon: "Inbox",
         title: "Unified Inbox",
-        desc: "Consolidated customer service hub streaming incoming email, web chat, WhatsApp, and social media tickets.",
+        desc: "Unified support hub combining email, web chat, WhatsApp, and social tickets.",
       }
     ],
     featureRows: [
@@ -1075,22 +1075,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "FileSearch",
         title: "OCR Extraction",
-        desc: "High-accuracy text and tabular data extraction from invoices, purchase orders, IDs, and scanned compliance files.",
+        desc: "Accurate text and table extraction from invoices, orders, IDs, and compliance.",
       },
       {
         icon: "FileText",
         title: "Document Creation",
-        desc: "Produce pixel-perfect PDF agreements, proposals, invoices, and certificates populated directly from records.",
+        desc: "Generate crisp PDF agreements, proposals, and invoices straight from records.",
       },
       {
         icon: "CheckSquare",
         title: "Data Verification",
-        desc: "Automated business logic rules cross-checking tax numbers, signature lines, mathematical totals, and fields.",
+        desc: "Automated rules verifying tax IDs, signature lines, totals, and required fields.",
       },
       {
         icon: "Clock",
         title: "Automated Reports",
-        desc: "Scheduled daily, weekly, and monthly PDF analytical summaries generated and distributed automatically to teams.",
+        desc: "Scheduled daily, weekly, and monthly PDF reports sent automatically to teams.",
       }
     ],
     featureRows: [
@@ -1147,22 +1147,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "AlignRight",
         title: "Bidirectional Design",
-        desc: "Native right-to-left (RTL) layout engineering, bidirectional font optimization, and localized UX for global markets.",
+        desc: "Native RTL layout engineering, bidirectional fonts, and localized UX globally.",
       },
       {
         icon: "Languages",
         title: "Global Language Support",
-        desc: "Comprehensive localization, character tokenization, and natural language processing across global languages.",
+        desc: "Full localization, character tokenization, and NLP across global languages.",
       },
       {
         icon: "Bot",
         title: "Multilingual Chat",
-        desc: "AI assistants capable of seamlessly switching between languages mid-conversation while maintaining accuracy.",
+        desc: "AI assistants switching languages mid-conversation while keeping high accuracy.",
       },
       {
         icon: "Globe",
         title: "Content Adaptation",
-        desc: "Culturally nuanced copy adaptation, localized currency formatting, and region-specific regulatory adherence.",
+        desc: "Nuanced copy adaptation, localized currency formats, and regional compliance.",
       }
     ],
     featureRows: [
@@ -1219,22 +1219,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "HelpCircle",
         title: "Discovery Scoping",
-        desc: "Identifying core business questions and operational KPIs first to architect clean, purposeful data pipelines.",
+        desc: "Defining core business KPIs upfront to architect clean, purposeful pipelines.",
       },
       {
         icon: "GitCommit",
         title: "ETL/ELT Pipelines",
-        desc: "Automated extraction and transformation pipelines streaming data from databases, SaaS tools, and APIs reliably.",
+        desc: "Automated ETL pipelines streaming data reliably from databases, SaaS, and APIs.",
       },
       {
         icon: "Database",
         title: "Modern Lakehouse",
-        desc: "Centralized, query-optimized storage architectures supporting both real-time analytical reporting and AI models.",
+        desc: "Centralized, query-optimized storage powering live analytics and AI workloads.",
       },
       {
         icon: "BarChart3",
         title: "Executive Reports",
-        desc: "Interactive business intelligence dashboards providing live metrics, trend projections, and automated alerts.",
+        desc: "Interactive BI dashboards delivering live metrics, forecasts, and automated alerts.",
       }
     ],
     featureRows: [
@@ -1291,22 +1291,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "PhoneCall",
         title: "Conversational IVR",
-        desc: "Replace rigid touch-tone phone trees with natural voice interactions understanding spoken intent and context.",
+        desc: "Replace rigid phone trees with natural voice AI understanding intent and context.",
       },
       {
         icon: "Mic",
         title: "Multilingual Voice",
-        desc: "Accurate voice synthesis and recognition in natural English and global languages with consistent brand tone.",
+        desc: "Natural voice synthesis and recognition across English and global languages.",
       },
       {
         icon: "GitFork",
         title: "Smart Call Routing",
-        desc: "Intelligent routing that directs high-priority callers to specialized agents while resolving common inquiries.",
+        desc: "Smart routing directing priority callers to specialists while handling routine calls.",
       },
       {
         icon: "FileText",
         title: "CRM Auto-Logging",
-        desc: "Automated call recording, transcription, key takeaway summaries, and direct CRM ticket updates post-call.",
+        desc: "Automated call recording, transcription, summaries, and instant CRM ticket sync.",
       }
     ],
     featureRows: [
@@ -1368,22 +1368,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Map",
         title: "Process Discovery",
-        desc: "Comprehensive workflow mapping before development begins, identifying manual bottlenecks and automation areas.",
+        desc: "Workflow mapping before coding to pinpoint manual bottlenecks and automation wins.",
       },
       {
         icon: "Users",
         title: "End-to-End Build",
-        desc: "One dedicated engineering team handling database architecture, integrations, user interfaces, and notifications.",
+        desc: "One engineering team handling database schemas, integrations, UIs, and alerts.",
       },
       {
         icon: "Wrench",
         title: "Best-Fit Tooling",
-        desc: "Purpose-built combinations of custom code, enterprise webhooks, and robust queue workers designed for stability.",
+        desc: "Custom code, enterprise webhooks, and queue workers engineered for stability.",
       },
       {
         icon: "Cpu",
         title: "Ecosystem Wiring",
-        desc: "Seamless integration into your existing email systems, ERPs, accounting platforms, and databases smoothly.",
+        desc: "Smooth integration with your existing email, ERP, accounting, and database tools.",
       }
     ],
     featureRows: [
@@ -1440,22 +1440,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Zap",
         title: "Automated Triggers",
-        desc: "Event-driven workflows linking marketing platforms, sales funnels, and customer databases into automated operations.",
+        desc: "Event-driven workflows connecting marketing, sales funnels, and CRM databases.",
       },
       {
         icon: "Network",
         title: "Deep System Wiring",
-        desc: "Bi-directional data sync bridging Salesforce, HubSpot, SAP, NetSuite, and internal databases with sub-second speed.",
+        desc: "Bi-directional sync linking Salesforce, HubSpot, SAP, NetSuite, and databases.",
       },
       {
         icon: "AlertTriangle",
         title: "Failure Resilience",
-        desc: "Automated exception handling, intelligent retry policies, and real-time engineer alerting preventing lost records.",
+        desc: "Automated exception handling, smart retries, and live alerts preventing data loss.",
       },
       {
         icon: "Activity",
         title: "Flow Monitoring",
-        desc: "Centralized execution telemetry dashboard displaying transaction volumes, processing latencies, and statuses.",
+        desc: "Centralized telemetry dashboard tracking volumes, latencies, and job statuses.",
       }
     ],
     featureRows: [
@@ -1512,22 +1512,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "CheckCircle",
         title: "Meta Verification",
-        desc: "Official WhatsApp Business API provisioning, green checkmark verification support, and template management.",
+        desc: "Official WhatsApp Business API setup, verification support, and message templates.",
       },
       {
         icon: "ShoppingBag",
         title: "In-Chat Commerce",
-        desc: "Interactive product catalogs, instant cart creation, and secure in-chat payment links enabling quick checkout.",
+        desc: "Interactive catalogs, instant carts, and secure in-chat payment links for checkout.",
       },
       {
         icon: "Bell",
         title: "Delivery Updates",
-        desc: "Automated order confirmations, real-time shipment tracking alerts, and scheduled reminder messages on mobile.",
+        desc: "Automated order confirmations, live shipment updates, and mobile reminder alerts.",
       },
       {
         icon: "Send",
         title: "Audience Broadcasts",
-        desc: "Targeted marketing broadcasts, automated customer support funnels, and lead qualification sequences for high open rates.",
+        desc: "Targeted broadcasts, support funnels, and lead qualification with high open rates.",
       }
     ],
     featureRows: [
@@ -1589,22 +1589,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "BookOpen",
         title: "Course Authoring",
-        desc: "Intuitive video lesson builders, structured curriculum modules, rich multimedia embeds, and resource downloads.",
+        desc: "Intuitive lesson builders, structured modules, rich media, and file downloads.",
       },
       {
         icon: "Video",
         title: "Virtual Classrooms",
-        desc: "Embedded WebRTC live video classrooms, collaborative whiteboards, breakout rooms, and presentation suites.",
+        desc: "Embedded WebRTC live classrooms, whiteboards, breakout rooms, and screen sharing.",
       },
       {
         icon: "FileText",
         title: "Testing & Exams",
-        desc: "Automated quiz grading, randomized question banks, timed examination windows, and anti-cheating protocols.",
+        desc: "Automated quiz grading, random question banks, timed exams, and proctoring tools.",
       },
       {
         icon: "Award",
         title: "Student Portals",
-        desc: "Automated course certificate generation, gamified progress tracking, grade reports, and parent communications.",
+        desc: "Automated certificates, progress tracking, grade reports, and parent updates.",
       }
     ],
     featureRows: [
@@ -1661,22 +1661,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Video",
         title: "Custom Video Rooms",
-        desc: "Fully branded, zero-install WebRTC video meeting spaces running seamlessly on web browsers and mobile apps.",
+        desc: "Branded, zero-install WebRTC meeting rooms running smoothly on web and mobile.",
       },
       {
         icon: "Monitor",
         title: "Collaboration Tools",
-        desc: "HD screen sharing, shared digital whiteboards, private chat threads, cloud recording, and breakout rooms.",
+        desc: "HD screen sharing, shared whiteboards, chat threads, recording, and breakouts.",
       },
       {
         icon: "Users",
         title: "Large Webinars",
-        desc: "High-capacity streaming architecture supporting thousands of concurrent attendees with polls and Q&A tools.",
+        desc: "High-capacity streaming supporting thousands of attendees with polls and Q&A.",
       },
       {
         icon: "Shield",
         title: "Data Sovereignty",
-        desc: "Deployable on dedicated private cloud clusters or on-premise servers ensuring complete data residency control.",
+        desc: "Deployable on private cloud clusters or on-premise servers for full data control.",
       }
     ],
     featureRows: [
@@ -1733,22 +1733,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Tag",
         title: "Tiered Ticketing",
-        desc: "Custom ticket sales tiers, dynamic early-bird discounts, promotional codes, and instant digital PDF deliveries.",
+        desc: "Custom ticket tiers, early-bird discounts, promo codes, and instant PDF passes.",
       },
       {
         icon: "QrCode",
         title: "Fast QR Check-In",
-        desc: "High-speed mobile QR scanning apps with offline syncing capability, eliminating venue entrance bottlenecks.",
+        desc: "Fast mobile QR check-in apps with offline sync, eliminating entrance queues.",
       },
       {
         icon: "Printer",
         title: "Badge Printing",
-        desc: "Self-service kiosk integrations providing automated attendee badge printing and fast-track admissions easily.",
+        desc: "Self-service kiosks for instant badge printing and fast-track event admissions.",
       },
       {
         icon: "BarChart3",
         title: "Live Analytics",
-        desc: "Real-time gate scan telemetry, attendee demographic breakdowns, capacity tracking, and post-event reports.",
+        desc: "Live gate scan metrics, demographic breakdowns, capacity tracking, and reports.",
       }
     ],
     featureRows: [
@@ -1805,22 +1805,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "FileText",
         title: "Financial Accounts",
-        desc: "Integrated general ledger, automated invoicing, regional tax compliance, and multi-currency reporting.",
+        desc: "Integrated general ledger, automated invoicing, tax rules, and multi-currency.",
       },
       {
         icon: "Boxes",
         title: "Inventory Control",
-        desc: "Real-time stock tracking, multi-branch transfers, automated reorder triggers, and centralized SKU control.",
+        desc: "Live stock tracking, multi-branch transfers, reorder alerts, and SKU control.",
       },
       {
         icon: "Briefcase",
         title: "Procurement Flows",
-        desc: "Comprehensive vendor management, automated purchase orders, approval workflows, and invoice matching.",
+        desc: "Vendor management, automated purchase orders, approval flows, and invoice matching.",
       },
       {
         icon: "Clock",
         title: "Executive Reports",
-        desc: "Real-time KPI dashboards providing leadership visibility into operational revenue, margins, and workloads.",
+        desc: "Live KPI dashboards giving leadership visibility into revenue, margins, and load.",
       }
     ],
     featureRows: [
@@ -1877,22 +1877,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Fingerprint",
         title: "Biometric Tracking",
-        desc: "Hardware integration with biometric fingerprint scanners, face recognition terminals, and RFID keycards.",
+        desc: "Hardware integration for fingerprint scanners, facial terminals, and RFID cards.",
       },
       {
         icon: "Calendar",
         title: "Shift Rostering",
-        desc: "Automated shift planning, rotational schedule management, overtime approvals, and employee mobile leave flows.",
+        desc: "Automated shift planning, rotation schedules, overtime approvals, and leave flows.",
       },
       {
         icon: "Lock",
         title: "Access Control",
-        desc: "Zone-based security access permissions, automated visitor badge logs, emergency evacuation lists, and controls.",
+        desc: "Zone-based access rules, visitor badge logs, and emergency evacuation lists.",
       },
       {
         icon: "CreditCard",
         title: "Payroll Processing",
-        desc: "Direct calculation of attendance records, overtime hours, leave deductions, and statutory compliance for payroll.",
+        desc: "Direct calculation of attendance, overtime, leave deductions, and payroll rules.",
       }
     ],
     featureRows: [
@@ -1949,22 +1949,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Camera",
         title: "Footfall Analytics",
-        desc: "AI computer vision analytics tracking shopper foot traffic patterns, dwell times, and peak hours across malls.",
+        desc: "AI vision analytics tracking foot traffic, dwell times, and peak hours in malls.",
       },
       {
         icon: "Eye",
         title: "Stock-Out Alerts",
-        desc: "Automated camera shelf monitoring detecting missing merchandise, inventory stock-outs, and misplaced goods.",
+        desc: "Automated shelf monitoring detecting missing stock, empty shelves, and errors.",
       },
       {
         icon: "Compass",
         title: "Interactive Kiosks",
-        desc: "Interactive 3D digital mall wayfinding directories, self-service food court ordering, and promotional screens.",
+        desc: "Interactive 3D mall directories, self-serve food ordering, and promo displays.",
       },
       {
         icon: "Bell",
         title: "Floor Management",
-        desc: "Instant mobile notifications dispatching retail floor managers, customer service associates, and restock crews.",
+        desc: "Instant mobile alerts dispatching floor managers, staff, and restock teams.",
       }
     ],
     featureRows: [
@@ -2026,22 +2026,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Users",
         title: "User Research",
-        desc: "In-depth user research, customer journey mapping, and usability testing guiding every single UI decision.",
+        desc: "User research, journey mapping, and usability testing guiding every UI decision.",
       },
       {
         icon: "Layout",
         title: "Rapid Wireframing",
-        desc: "Interactive Figma wireframes and clickable prototypes allowing rapid stakeholder testing before coding.",
+        desc: "Interactive Figma wireframes and prototypes for rapid testing before coding.",
       },
       {
         icon: "Palette",
         title: "Design Systems",
-        desc: "Comprehensive component libraries, shared color tokens, and modular typography systems built for React.",
+        desc: "Component libraries, shared design tokens, and typography systems built for React.",
       },
       {
         icon: "CheckCircle",
         title: "WCAG Compliance",
-        desc: "Strict adherence to WCAG 2.1 AA contrast and accessibility standards ensuring inclusive user experiences.",
+        desc: "Strict adherence to WCAG 2.1 AA contrast and accessibility across every screen.",
       }
     ],
     featureRows: [
@@ -2098,22 +2098,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Palette",
         title: "Visual Identity",
-        desc: "Memorable logo design, customized typography rules, color psychology palettes, and style guides for brands.",
+        desc: "Memorable logos, custom typography, color palettes, and clear brand guidelines.",
       },
       {
         icon: "BookOpen",
         title: "Brand Guidelines",
-        desc: "Comprehensive brand book covering logo usage boundaries, typography hierarchies, photographic art, and tone.",
+        desc: "Complete brand book covering logo rules, typography, imagery style, and tone.",
       },
       {
         icon: "FileText",
         title: "Marketing Decks",
-        desc: "Executive pitch decks, corporate sales presentations, case study layouts, and digital brochures built to sell.",
+        desc: "Executive pitch decks, sales presentations, case studies, and digital brochures.",
       },
       {
         icon: "Share2",
         title: "Digital Collateral",
-        desc: "Social media design kits, print collateral, trade show booth graphics, and premium product packaging designs.",
+        desc: "Social media kits, print collateral, booth graphics, and product packaging.",
       }
     ],
     featureRows: [
@@ -2170,22 +2170,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "TrendingUp",
         title: "Data Strategies",
-        desc: "Performance marketing strategies driven by verified analytics, high-intent audience segmentation, and testing.",
+        desc: "Performance marketing driven by verified analytics, segmentation, and testing.",
       },
       {
         icon: "Layers",
         title: "Full-Funnel Reach",
-        desc: "Multi-channel advertising campaigns across Google Search, Meta, LinkedIn, and display networks built for ROI.",
+        desc: "Multi-channel campaigns across Google, Meta, LinkedIn, and display built for ROI.",
       },
       {
         icon: "Target",
         title: "Targeted Campaigns",
-        desc: "Hyper-focused audience targeting reaching decision-makers, qualified B2B buyers, and high-lifetime customers.",
+        desc: "Focused audience targeting reaching decision-makers and qualified B2B buyers.",
       },
       {
         icon: "BarChart3",
         title: "Live Attribution",
-        desc: "Transparent multi-touch attribution dashboards connecting ad expenditure directly to customer conversions.",
+        desc: "Transparent attribution dashboards connecting ad spend directly to conversions.",
       }
     ],
     featureRows: [
@@ -2242,22 +2242,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Search",
         title: "Technical Audits",
-        desc: "Resolving crawlability bottlenecks, Core Web Vitals performance, XML sitemaps, structured schemas, and indexing.",
+        desc: "Fixing crawl bottlenecks, Core Web Vitals, XML sitemaps, schemas, and indexing.",
       },
       {
         icon: "Key",
         title: "Keyword Strategy",
-        desc: "Researching high-converting, commercially viable keywords capturing qualified customer search intent online.",
+        desc: "Researching high-converting keywords that capture qualified customer intent.",
       },
       {
         icon: "MapPin",
         title: "Localized Search",
-        desc: "Google Business Profile optimization, local citation building, and multi-region search rankings capturing local intent.",
+        desc: "Google Business Profile tuning, local citations, and multi-region search growth.",
       },
       {
         icon: "Link2",
         title: "Authority Building",
-        desc: "High-authority editorial link acquisition, thought leadership content placement, and brand mentions building trust.",
+        desc: "Editorial link acquisition, thought leadership content, and trusted brand mentions.",
       }
     ],
     featureRows: [
@@ -2319,22 +2319,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Compass",
         title: "Product Discovery",
-        desc: "Structured stakeholder workshops translating complex business concepts into prioritized feature roadmaps.",
+        desc: "Stakeholder workshops turning complex business goals into prioritized roadmaps.",
       },
       {
         icon: "CheckSquare",
         title: "Feasibility Audits",
-        desc: "Evaluating technical feasibility, system architecture risks, third-party API dependencies, and bottlenecks.",
+        desc: "Evaluating technical feasibility, architecture risks, and API dependencies.",
       },
       {
         icon: "Map",
         title: "MVP Roadmapping",
-        desc: "Defining lean Minimum Viable Products that balance rapid speed-to-market with core feature functionality and UX.",
+        desc: "Defining lean MVPs that balance fast launch speed with core features and UX.",
       },
       {
         icon: "DollarSign",
         title: "Cost Estimation",
-        desc: "Transparent infrastructure cost projections, sprint schedules, resource allocations, and realistic milestones.",
+        desc: "Clear cost projections, sprint schedules, team allocations, and realistic plans.",
       }
     ],
     featureRows: [
@@ -2391,22 +2391,22 @@ export const CAPABILITIES_DATA: Record<string, CapabilityDetail> = {
       {
         icon: "Activity",
         title: "Uptime Monitoring",
-        desc: "24/7 automated server telemetry monitoring, health checks, and rapid incident response protocols for uptime.",
+        desc: "24/7 server telemetry, health checks, and rapid incident response for uptime.",
       },
       {
         icon: "Shield",
         title: "Security Patching",
-        desc: "Scheduled framework updates, vulnerability scanning, security audits, and zero-day dependency patching.",
+        desc: "Scheduled framework updates, vulnerability scans, audits, and security patches.",
       },
       {
         icon: "Wrench",
         title: "Feature Updates",
-        desc: "Dedicated monthly engineering hours for feature iterations, performance tuning, UI refinements, and updates.",
+        desc: "Dedicated monthly engineering hours for new features, tuning, and UI updates.",
       },
       {
         icon: "Clock",
         title: "SLA Guarantees",
-        desc: "Strict contractual response times, priority support ticketing, dedicated technical account leads, and reviews.",
+        desc: "Guaranteed response SLAs, priority ticketing, account leads, and regular reviews.",
       }
     ],
     featureRows: [

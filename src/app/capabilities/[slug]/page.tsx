@@ -237,17 +237,12 @@ export default function CapabilityDetailPage() {
 
                     {/* Image Column (Span 6) - Large Crisp Showcase Image */}
                     <div className={`lg:col-span-6 ${isImageRight ? "lg:order-2" : "lg:order-1"}`}>
-                      <div className="group relative aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-none bg-slate-100 transition-all duration-500">
+                      <div className="relative aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-none bg-slate-100">
                         <img
                           src={row.image}
                           alt={row.title}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#202B61]/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 sm:p-5">
-                          <span className="text-white text-xs font-sans font-medium">
-                            Engineered for high availability &amp; speed
-                          </span>
-                        </div>
                       </div>
                     </div>
 
@@ -322,12 +317,12 @@ export default function CapabilityDetailPage() {
                 </div>
               </div>
 
-              {/* Right Image with Hover Effect & Radius < 5 */}
-              <div className="group relative aspect-[16/10] rounded-[4px] overflow-hidden border border-slate-200 bg-slate-100 shadow-none">
+              {/* Right Image */}
+              <div className="relative aspect-[16/10] rounded-[4px] overflow-hidden border border-slate-200 bg-slate-100 shadow-none">
                 <img
                   src={data.techShowcase?.image || data.heroImages.center}
                   alt={data.techShowcase?.title || "Tech Architecture"}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>
