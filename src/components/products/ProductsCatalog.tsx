@@ -108,7 +108,7 @@ export function ProductsCatalog() {
             {standalone.map((product) => (
               <article
                 key={product.id}
-                className="group relative flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:border-indigo-200 hover:shadow-md"
+                className="group relative flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white"
               >
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-slate-200 bg-slate-100">
                   {product.previewImage && (
