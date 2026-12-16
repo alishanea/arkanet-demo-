@@ -10,7 +10,7 @@ export default function ProductsPage() {
   const openContact = () => setContactOpen(true);
 
   return (
-    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white overflow-x-hidden font-sans pt-[72px] sm:pt-[82px]">
+    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white overflow-x-hidden font-sans pt-[88px] sm:pt-[98px]">
       <ContactFormModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
 
       {/* ── ARKANET PRODUCTS & APP STORE CATALOG ── */}

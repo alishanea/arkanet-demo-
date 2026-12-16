@@ -27,6 +27,22 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
   "arkanet-creative-studio": "Product image creator and editor",
 };
 
+const CARD_DESCRIPTIONS: Record<string, string> = {
+  prostack: "Design pages, track stock and manage orders from one dashboard.",
+  orbit: "Discuss projects, assign tasks and follow deadlines in one workspace.",
+  "neuraldesk-ai": "Ask a question and see which manuals or contracts support the answer.",
+  "arkcloud-gateway": "Check each user’s identity before granting access to an app.",
+  "devstream-cicd": "Run tests and preview code changes before releasing them to users.",
+  "arkmetrics-studio": "See where shoppers leave checkout and how quickly pages load.",
+  "ark-validator-cli": "Find slow pages, broken links and missing search metadata.",
+  "gitaudit-scanner": "Spot exposed passwords and API keys before committing code.",
+  haulix: "Compare trip earnings with fuel costs, wages and driver payments.",
+  "arkanet-hotel-suite": "Check room availability, manage guest stays and issue invoices.",
+  "fin-book": "Record gold weight and purity, calculate loan amounts and track repayments.",
+  solgen: "Compare system sizes, estimate savings and share a PDF quote.",
+  "arkanet-creative-studio": "Remove backgrounds and place products in new scenes for ads and listings.",
+};
+
 const PRODUCT_FILTERS = [
   { id: "all", title: "All Products", icon: Layers },
   { id: "software", title: "Software", icon: Boxes },
@@ -64,6 +80,8 @@ export function ProductsCatalog() {
         product.name,
         product.type,
         product.description,
+        PRODUCT_SUMMARIES[product.id] ?? "",
+        CARD_DESCRIPTIONS[product.id] ?? "",
         product.tagline ?? "",
         product.category,
         ...(product.features ?? []),
@@ -158,7 +176,12 @@ export function ProductsCatalog() {
                     )}
                     <h3 className="m-0 font-heading font-extrabold text-[#202B61]">{product.name}</h3>
                   </div>
-                  <p className="text-sm text-slate-700">{PRODUCT_SUMMARIES[product.id] ?? product.tagline ?? product.description}</p>
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-slate-700">{PRODUCT_SUMMARIES[product.id] ?? product.tagline ?? product.description}</p>
+                    {CARD_DESCRIPTIONS[product.id] && (
+                      <p className="text-sm text-slate-600">{CARD_DESCRIPTIONS[product.id]}</p>
+                    )}
+                  </div>
                   <button
                     type="button"
                     aria-label={`View details for ${product.name}`}
@@ -177,7 +200,7 @@ export function ProductsCatalog() {
           <div className="space-y-6">
             {[...extensionGroups].map(([category, products]) => (
               <div className="space-y-3" key={category}>
-                <div className="border-b border-slate-200 pb-2">
+                <div className="pb-2">
                   <h3 className="font-heading font-bold text-[#202B61]">{getExtensionCategoryInfo(category).title}</h3>
                 </div>
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -187,25 +210,23 @@ export function ProductsCatalog() {
                       className="relative flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4"
                     >
                       <ExtensionIcon name={product.name} className="mt-0.5 h-10 w-10 scale-[0.9025]" />
-                      <div className="min-w-0 flex-1 space-y-2">
-                        <div className="flex items-start justify-between gap-2">
-                          <h4 className="font-heading text-sm font-bold text-[#202B61]">
-                            <button
-                              type="button"
-                              aria-label={`View details for ${product.name}`}
-                              onClick={() => setSelectedProduct(product)}
-                              className="text-left before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-[#202B61]"
-                            >
-                              {product.name}
-                            </button>
-                          </h4>
-                          <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400" />
-                        </div>
+                      <div className="flex min-w-0 flex-1 flex-col gap-2 self-stretch">
+                        <h4 className="font-heading text-sm font-bold text-[#202B61]">
+                          {product.name}
+                        </h4>
                         <p className="line-clamp-2 text-sm text-slate-700">{product.description}</p>
-                        <div className="flex flex-wrap items-center gap-1.5">
+                        <div className="mt-auto flex flex-wrap items-center gap-1.5">
                           <ProductAccessBadge product={product} />
                           <ProductPlatformTags product={product} />
                           {product.comingSoon && <span className="text-xs font-semibold text-[#202B61]">Coming soon</span>}
+                          <a
+                            href={product.extensionUrl}
+                            aria-label={`More info about ${product.name} on Prostack`}
+                            className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#202B61] before:absolute before:inset-0 before:rounded-lg focus-visible:before:ring-2 focus-visible:before:ring-[#202B61]"
+                          >
+                            More info
+                            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                          </a>
                         </div>
                       </div>
                     </article>

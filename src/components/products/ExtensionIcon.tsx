@@ -29,6 +29,7 @@ import {
   Shield,
   ShieldAlert,
   ShoppingBag,
+  ShoppingCart,
   Smartphone,
   Sparkles,
   Star,
@@ -45,6 +46,7 @@ import {
 const ICONS: Record<string, LucideIcon> = {
   "Mobile Store App": Smartphone,
   Marketplace: Users,
+  Commerce: ShoppingCart,
   "Invitation Cards": Ticket,
   "Plan It Yourself": ClipboardList,
   "Occasion Page": Calendar,

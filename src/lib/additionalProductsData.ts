@@ -11,6 +11,7 @@ type Extension = {
 const extensionBenefits: Record<string, string> = {
   "Mobile Store App": "Reach returning customers on their phones and make browsing, ordering, and updates easier.",
   Marketplace: "Run a multi-vendor storefront while keeping each seller’s orders and fulfilment organized.",
+  Commerce: "Give customers a clear path from product discovery through checkout and order updates.",
   "Invitation Cards": "Make guest entry easier to manage and reduce manual invitation checks at the event.",
   "Plan It Yourself": "Let hosts manage their own event details and reduce the back-and-forth with your team.",
   "Occasion Page": "Give guests one shareable place to find the event details they need before they arrive.",
@@ -67,6 +68,7 @@ const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> =
     items: [
       { name: "Mobile Store App", description: "Give shoppers an iOS and Android app for your Prostack store.", access: "paid", platforms: ["Mobile app"] },
       { name: "Marketplace", description: "Let multiple vendors sell through one storefront and checkout, with orders split by vendor.", access: "paid" },
+      { name: "Commerce", description: "Add products, collections, a cart, checkout and order management to your site." },
       { name: "Invitation Cards", description: "Create print-ready invitations with a unique code for each guest." },
       { name: "Plan It Yourself", description: "Let families set up and manage an occasion from their own account." },
       { name: "Occasion Page", description: "Give each occasion a shareable page with its own address." },
@@ -158,6 +160,10 @@ const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> =
   },
 ];
 
+export function prostackExtensionUrl(slug: string) {
+  return `https://prostack.arkanet.ae/s/mount-meru/extensions/${slug}`;
+}
+
 const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, items }) =>
   items.map(({ name, description, access = "included", comingSoon, platforms }) => {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -172,6 +178,7 @@ const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, i
       platforms,
       category,
       description,
+      extensionUrl: prostackExtensionUrl(slug),
       why: extensionBenefits[name],
       logo: `/assets/images/products/extensions/refined/${slug}.png`,
       worksWith: category === "ERP" ? ["Prostack", "Odoo"] : name === "Orbit Task Capture" ? ["Prostack", "Orbit"] : ["Prostack"],
@@ -190,7 +197,7 @@ const standaloneProducts: ProductItem[] = [
     platforms: ["Web app", "Mobile app"],
     tagline: "Track each trip from departure to settlement",
     description: "Haulix connects a driver’s trip sheet to the office accounts. Drivers can record deliveries, payments, fuel and loading costs on their phones, even offline. At the end of a trip, staff can check advances, settle the driver’s balance and send a statement over WhatsApp. Owners can compare profit by truck and ask the AI assistant about transactions in their own language.",
-    logo: "/assets/images/products/haulix-showcase.webp",
+    logo: "/assets/images/products/haulix-icon.svg",
     previewImage: "/assets/images/products/haulix-card.webp",
     screenshots: [
       "/assets/images/products/haulix/dashboard.webp",
@@ -224,9 +231,6 @@ const standaloneProducts: ProductItem[] = [
     logo: "/assets/images/products/hotel-suite-icon.webp",
     previewImage: "/assets/images/products/hotel-suite-card.webp",
     screenshots: [
-      "/assets/images/products/hotel-suite/sync.webp",
-      "/assets/images/products/hotel-suite/front-desk.webp",
-      "/assets/images/products/hotel-suite/operations.webp",
       "/assets/images/products/hotel-suite-showcase.webp",
     ],
     features: [
@@ -260,8 +264,6 @@ const standaloneProducts: ProductItem[] = [
       "/assets/images/products/fin-book/services.webp",
       "/assets/images/products/fin-book/calls.webp",
       "/assets/images/products/fin-book-showcase.webp",
-      "/assets/images/products/fin-book-dashboard.webp",
-      "/assets/images/products/fin-book-loans.webp",
     ],
     features: [
       "Enter weight, deductions and purity to work out the loan.",

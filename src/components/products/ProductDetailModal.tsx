@@ -22,9 +22,7 @@ const accessDetails = {
 
 export function ProductDetailModal({ product, onClose }: ProductDetailModalProps) {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const images = product.screenshots?.length
-    ? product.screenshots
-    : product.previewImage ? [product.previewImage] : [];
+  const images = [...new Set(product.screenshots)].filter(src => src !== product.previewImage);
   const currentImage = images[activeImageIdx] ?? images[0];
   const isProstackExtension = product.type === "extension" && product.worksWith?.includes("Prostack") && product.access;
   const isExtension = product.type === "extension";

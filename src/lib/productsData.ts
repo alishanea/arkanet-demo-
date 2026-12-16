@@ -1,4 +1,4 @@
-import { ADDITIONAL_PRODUCTS } from "./additionalProductsData";
+import { ADDITIONAL_PRODUCTS, prostackExtensionUrl } from "./additionalProductsData";
 
 export type ProductPricingType = "free" | "premium" | "inquiry";
 export type ProductType = "software" | "app" | "extension";
@@ -31,6 +31,7 @@ export interface ProductItem {
   purchaseUrl?: string;
   downloadUrl?: string;
   docsUrl?: string;
+  extensionUrl?: string;
   techStack?: string[];
   stats?: {
     stat1: { label: string; value: string };
@@ -62,7 +63,6 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       "/assets/images/products/prostack-2-dashboard.png",
       "/assets/images/products/prostack-3-add-site.png",
       "/assets/images/products/prostack-4-theme-setup.png",
-      "/assets/images/products/prostack-5-billing.png",
     ],
     features: [
       "Liquid OS 2.0 theme engine with modular drag-and-drop page assembly",
@@ -102,9 +102,6 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       "/assets/images/products/orbit-1-dashboard.png",
       "/assets/images/products/orbit-2-tasks.png",
       "/assets/images/products/orbit-3-task-detail.png",
-      "/assets/images/products/orbit-4-messages.png",
-      "/assets/images/products/orbit-5-mail.png",
-      "/assets/images/products/orbit-6-reviews.png",
       "/assets/images/products/orbit-7-analytics.png",
     ],
     features: [
@@ -270,9 +267,6 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     },
     logo: "/assets/images/arkanet-icon-dark.png",
     previewImage: "/assets/images/products/validator-cli-showcase.webp",
-    screenshots: [
-      "/assets/images/products/validator-cli-showcase.webp",
-    ],
     features: [
       "One-command terminal audit: npx @arkanet/validator https://yoursite.com",
       "Calculates accurate LCP, CLS, INP, and TTFB scores against Google thresholds",
@@ -291,6 +285,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
   },
   {
     id: "liquid-devtools",
+    extensionUrl: prostackExtensionUrl("liquid-devtools"),
     name: "Liquid Theme DevTools",
     type: "extension",
     worksWith: ["Prostack", "Shopify"],
@@ -346,7 +341,6 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     previewImage: "/assets/images/products/gitaudit-card.webp",
     screenshots: [
       "/assets/images/products/gitaudit-showcase.webp",
-      "/assets/images/capabilities/cse-ide-terminal.png",
     ],
     features: [
       "Scans 600+ token formats with active cryptographic checksum verification",
