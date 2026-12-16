@@ -8,7 +8,24 @@ ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
 import { PRODUCTS_DATA, type ProductItem, type ProductType } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
 import { ProductDetailModal } from "./ProductDetailModal";
+import { ExtensionIcon } from "./ExtensionIcon";
 import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
+
+const PRODUCT_SUMMARIES: Record<string, string> = {
+  prostack: "Website and online store builder",
+  orbit: "Team chat and task manager",
+  "neuraldesk-ai": "AI search for company documents",
+  "arkcloud-gateway": "Access control for cloud apps",
+  "devstream-cicd": "Automated software deployment",
+  "arkmetrics-studio": "Sales and app analytics dashboard",
+  "ark-validator-cli": "Website performance and SEO checker",
+  "gitaudit-scanner": "Secret scanner for Git repositories",
+  haulix: "Fleet and trip accounting app",
+  "arkanet-hotel-suite": "Hotel booking and billing software",
+  "fin-book": "Gold loan and finance software",
+  solgen: "Solar price and quote calculator",
+  "arkanet-creative-studio": "Product image creator and editor",
+};
 
 const PRODUCT_FILTERS = [
   { id: "all", title: "All Products", icon: Layers },
@@ -23,6 +40,14 @@ const FILTERS_WITH_COUNTS = PRODUCT_FILTERS.map((filter) => ({
     ? PRODUCTS_DATA.filter((product) => product.type !== "extension").length
     : PRODUCTS_DATA.filter((product) => product.type === filter.id).length,
 }));
+
+const PRODUCTS_PINNED_TO_BOTTOM = new Set([
+  "haulix",
+  "arkanet-hotel-suite",
+  "fin-book",
+  "solgen",
+  "arkanet-creative-studio",
+]);
 
 export function ProductsCatalog() {
   const [activeCategory, setActiveCategory] = useState<"all" | ProductType>("all");
@@ -48,7 +73,11 @@ export function ProductsCatalog() {
     });
   }, [activeCategory, searchQuery]);
 
-  const standalone = filteredProducts.filter((product) => product.type !== "extension");
+  const standaloneProducts = filteredProducts.filter((product) => product.type !== "extension");
+  const standalone = [
+    ...standaloneProducts.filter((product) => !PRODUCTS_PINNED_TO_BOTTOM.has(product.id)),
+    ...standaloneProducts.filter((product) => PRODUCTS_PINNED_TO_BOTTOM.has(product.id)),
+  ];
   const extensionGroups = new Map<string, ProductItem[]>();
   for (const product of filteredProducts) {
     if (product.type !== "extension") continue;
@@ -127,9 +156,9 @@ export function ProductsCatalog() {
                     {product.logo && (
                       <img src={product.logo} alt="" loading="lazy" className="h-9 w-9 shrink-0 rounded-md border border-slate-200 bg-white object-contain p-0.5" />
                     )}
-                    <h3 className="font-heading font-extrabold text-[#202B61]">{product.name}</h3>
+                    <h3 className="m-0 font-heading font-extrabold text-[#202B61]">{product.name}</h3>
                   </div>
-                  <p className="line-clamp-3 text-sm text-slate-700">{product.description}</p>
+                  <p className="text-sm text-slate-700">{PRODUCT_SUMMARIES[product.id] ?? product.tagline ?? product.description}</p>
                   <button
                     type="button"
                     aria-label={`View details for ${product.name}`}
@@ -157,13 +186,7 @@ export function ProductsCatalog() {
                       key={product.id}
                       className="relative flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-4"
                     >
-                      {product.logo ? (
-                        <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} loading="lazy" className="mt-0.5 h-12 w-12 shrink-0 object-contain" />
-                      ) : (
-                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[#202B61]">
-                          <Puzzle aria-hidden="true" className="h-4 w-4" />
-                        </span>
-                      )}
+                      <ExtensionIcon name={product.name} className="mt-0.5 h-10 w-10 scale-[0.9025]" />
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="font-heading text-sm font-bold text-[#202B61]">

@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Download, ExternalLink, Puzzle, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Download, MessageCircle, Puzzle, X } from "lucide-react";
 import type { ProductItem } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
+import { ExtensionIcon } from "./ExtensionIcon";
 import { getExtensionCategoryInfo } from "@/lib/extensionCategoryInfo";
 
 interface ProductDetailModalProps {
@@ -27,7 +28,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
   const currentImage = images[activeImageIdx] ?? images[0];
   const isProstackExtension = product.type === "extension" && product.worksWith?.includes("Prostack") && product.access;
   const isExtension = product.type === "extension";
-  const showContact = product.access === "contact";
+  const enquiry = encodeURIComponent(`Hi Arkanet, I'm interested in ${product.name}. Could you share more details and explain how to get started?`);
   const availability = product.comingSoon ? "Coming soon" : undefined;
 
   useEffect(() => {
@@ -66,9 +67,11 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 p-4 sm:p-5">
           <div className="flex min-w-0 items-start gap-3">
             <div className={`flex h-12 w-12 shrink-0 items-center justify-center ${isExtension ? "" : "rounded-md border border-slate-200 bg-white p-1"}`}>
-              {product.logo
-                ? <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} className="h-full w-full object-contain" />
-                : <Puzzle aria-hidden="true" className="h-5 w-5" />}
+              {isExtension
+                ? <ExtensionIcon name={product.name} className="h-9 w-9" />
+                : product.logo
+                  ? <img src={product.logo} alt={`${product.name} icon`} width={50} height={50} className="h-full w-full object-contain" />
+                  : <Puzzle aria-hidden="true" className="h-5 w-5" />}
             </div>
             <div>
               <h3 id="product-detail-title" className="font-heading text-lg font-extrabold">{product.name}</h3>
@@ -183,24 +186,20 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               Explore Prostack <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           )}
-          {showContact && (
-            <a href={`mailto:sales@arkanet.ae?subject=${encodeURIComponent(`${product.name} inquiry`)}`} className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
-              Talk to Arkanet <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-          )}
-          {product.liveUrl && (
-            <a href={product.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded border border-indigo-200 bg-white px-4 py-2 text-xs font-bold">
-              Test Live Demo <ExternalLink aria-hidden="true" className="h-4 w-4" />
+          {!isExtension && (
+            <a
+              href={`https://wa.me/919074104372?text=${enquiry}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Enquire about ${product.name} on WhatsApp`}
+              className="inline-flex items-center gap-2 rounded bg-emerald-700 px-4 py-2 text-xs font-bold text-white"
+            >
+              <MessageCircle aria-hidden="true" className="h-4 w-4" /> Enquire on WhatsApp
             </a>
           )}
           {product.downloadUrl && (
             <a href={product.downloadUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
               Download <Download aria-hidden="true" className="h-4 w-4" />
-            </a>
-          )}
-          {product.pricingType === "premium" && product.purchaseUrl && (
-            <a href={product.purchaseUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white">
-              Buy &amp; Deploy <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           )}
         </div>
