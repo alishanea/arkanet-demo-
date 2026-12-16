@@ -198,7 +198,7 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Track each trip from departure to settlement",
     description: "Haulix connects a driver’s trip sheet to the office accounts. Drivers can record deliveries, payments, fuel and loading costs on their phones, even offline. At the end of a trip, staff can check advances, settle the driver’s balance and send a statement over WhatsApp. Owners can compare profit by truck and ask the AI assistant about transactions in their own language.",
     logo: "/assets/images/products/haulix-icon.svg",
-    previewImage: "/assets/images/products/haulix-card.webp",
+    previewImage: "/assets/images/products/haulix-card.webp?v=2",
     screenshots: [
       "/assets/images/products/haulix/dashboard.webp",
       "/assets/images/products/haulix/driver.webp",
@@ -229,7 +229,7 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Manage guest stays from booking to checkout",
     description: "Arkanet Hotel Suite keeps each booking, guest record and bill together from check-in to checkout. Reception can register a walk-in guest, housekeeping can follow room requests and staff can add meals to the final GST invoice. The front desk can work offline, then sync through the hotel’s own Google Drive so owners can review branch accounts remotely.",
     logo: "/assets/images/products/hotel-suite-icon.webp",
-    previewImage: "/assets/images/products/hotel-suite-card.webp",
+    previewImage: "/assets/images/products/hotel-suite-card.webp?v=2",
     screenshots: [
       "/assets/images/products/hotel-suite-showcase.webp",
     ],
@@ -254,7 +254,7 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Manage gold loans and daily counter transactions",
     description: "FIN BOOK helps finance teams manage gold loans, currency exchange, money transfers and insurance from one counter. When a customer returns, staff can open the original pledge, review payments and calculate the interest and principal due to close the loan. Records stay on the firm’s own drive, so staff can issue receipts and review daily accounts even when offline.",
     logo: "/assets/images/products/fin-book-icon.webp",
-    previewImage: "/assets/images/products/fin-book-card.webp",
+    previewImage: "/assets/images/products/fin-book-card.webp?v=2",
     screenshots: [
       "/assets/images/products/fin-book/overview.webp",
       "/assets/images/products/fin-book/appraisal.webp",
@@ -285,7 +285,7 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Calculate solar costs and prepare a quote",
     description: "SolGen helps installers prepare a solar quotation during a site visit, even without internet access. Enter the proposed system capacity, price and current electricity bill to estimate daily generation and show how each option could change the customer’s monthly costs. Compare up to three systems in one branded proposal, then share the PDF over WhatsApp when connected.",
     logo: "/assets/images/products/solgen-icon.webp",
-    previewImage: "/assets/images/products/solgen-card.webp",
+    previewImage: "/assets/images/products/solgen-card.webp?v=2",
     screenshots: [
       "/assets/images/products/solgen/editor.webp",
       "/assets/images/products/solgen/library.webp",
@@ -315,7 +315,7 @@ const standaloneProducts: ProductItem[] = [
     tagline: "Create and edit product images",
     description: "Arkanet Creative Studio helps you turn a product photo into an image for a store listing or campaign. Cut the item out of its original background, generate a new scene and position the product within it. Use the tracing tools to refine the outline of the artwork.",
     logo: "/assets/images/products/creative-studio-icon.png",
-    previewImage: "/assets/images/products/creative-studio-card.webp",
+    previewImage: "/assets/images/products/creative-studio-card.webp?v=2",
     screenshots: ["/assets/images/products/creative-studio-showcase.webp"],
     features: ["Generate visuals", "Place products in compositions", "Cut and trace artwork"],
   },

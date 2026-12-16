@@ -58,11 +58,12 @@ const FILTERS_WITH_COUNTS = PRODUCT_FILTERS.map((filter) => ({
 }));
 
 const PRODUCTS_PINNED_TO_BOTTOM = new Set([
-  "haulix",
-  "arkanet-hotel-suite",
-  "fin-book",
-  "solgen",
-  "arkanet-creative-studio",
+  "neuraldesk-ai",
+  "arkcloud-gateway",
+  "devstream-cicd",
+  "arkmetrics-studio",
+  "ark-validator-cli",
+  "gitaudit-scanner",
 ]);
 
 export function ProductsCatalog() {

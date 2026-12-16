@@ -56,7 +56,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/prostack-logo-navy.png",
-    previewImage: "/assets/images/products/prostack-card.webp",
+    previewImage: "/assets/images/products/prostack-card.webp?v=2",
     screenshots: [
       "/assets/images/products/prostack-showcase.webp",
       "/assets/images/products/prostack-1-landing.jpg",
@@ -96,7 +96,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/extensions/refined/orbit-task-capture.png",
-    previewImage: "/assets/images/products/orbit-card.webp",
+    previewImage: "/assets/images/products/orbit-card.webp?v=2",
     screenshots: [
       "/assets/images/products/orbit-showcase.webp",
       "/assets/images/products/orbit-1-dashboard.png",
@@ -134,8 +134,8 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       name: "Arkanet AI Research Labs",
       avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
     },
-    logo: "/assets/images/arkanet-icon.png",
-    previewImage: "/assets/images/products/neuraldesk-card.webp",
+    logo: "/assets/images/products/neuraldesk-icon.svg",
+    previewImage: "/assets/images/products/neuraldesk-card.webp?v=2",
     screenshots: ["/assets/images/products/neuraldesk-showcase.webp"],
     features: [
       "Semantic hybrid vector search across multi-format documents (PDF, Excel, SQL)",
@@ -165,8 +165,8 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       name: "Arkanet Cloud Ops",
       avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&auto=format&fit=crop",
     },
-    logo: "/assets/images/arkanet-icon-dark.png",
-    previewImage: "/assets/images/products/zero-trust-gateway-card.webp",
+    logo: "/assets/images/products/zero-trust-gateway-icon.svg",
+    previewImage: "/assets/images/products/zero-trust-gateway-card.webp?v=2",
     screenshots: [
       "/assets/images/products/zero-trust-gateway-showcase.webp",
     ],
@@ -198,8 +198,8 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       name: "Arkanet Tooling Pod",
       avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop",
     },
-    logo: "/assets/images/arkanet-icon-clean.png",
-    previewImage: "/assets/images/products/devstream-card.webp",
+    logo: "/assets/images/products/devstream-icon.svg",
+    previewImage: "/assets/images/products/devstream-card.webp?v=2",
     screenshots: [
       "/assets/images/products/devstream-showcase.webp",
     ],
@@ -232,8 +232,8 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       name: "Arkanet Data Engine Pod",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
     },
-    logo: "/assets/images/arkanet-icon.png",
-    previewImage: "/assets/images/products/metrics-studio-card.webp",
+    logo: "/assets/images/products/metrics-studio-icon.svg",
+    previewImage: "/assets/images/products/metrics-studio-card.webp?v=2",
     screenshots: [
       "/assets/images/products/metrics-studio-showcase.webp",
     ],
@@ -265,8 +265,8 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       name: "Arkanet Open Source Pod",
       avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop",
     },
-    logo: "/assets/images/arkanet-icon-dark.png",
-    previewImage: "/assets/images/products/validator-cli-showcase.webp",
+    logo: "/assets/images/products/validator-cli-icon.svg",
+    previewImage: "/assets/images/products/validator-cli-showcase.webp?v=2",
     features: [
       "One-command terminal audit: npx @arkanet/validator https://yoursite.com",
       "Calculates accurate LCP, CLS, INP, and TTFB scores against Google thresholds",
@@ -337,8 +337,8 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       name: "Arkanet Security Engineering",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
     },
-    logo: "/assets/images/arkanet-icon-clean.png",
-    previewImage: "/assets/images/products/gitaudit-card.webp",
+    logo: "/assets/images/products/gitaudit-icon.svg",
+    previewImage: "/assets/images/products/gitaudit-card.webp?v=2",
     screenshots: [
       "/assets/images/products/gitaudit-showcase.webp",
     ],
