@@ -133,7 +133,7 @@ export const WorkFilterGrid: React.FC = () => {
                 <article
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group relative rounded-xl bg-white border border-slate-200/90 hover:border-[#202B61]/40 transition-all duration-300 p-5 sm:p-6 lg:p-7 cursor-pointer overflow-hidden text-left shadow-none select-none w-full"
+                  className="group relative rounded-xl bg-white border border-slate-200/90 transition-all duration-300 p-5 sm:p-6 lg:p-7 cursor-pointer overflow-hidden text-left shadow-none select-none w-full"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
@@ -208,7 +208,7 @@ export const WorkFilterGrid: React.FC = () => {
                 <article
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#202B61]/40 transition-all duration-300 p-5 cursor-pointer flex flex-col justify-between space-y-3 text-left shadow-none select-none h-full"
+                  className="group rounded-2xl bg-white border border-slate-200/90 transition-all duration-300 p-5 cursor-pointer flex flex-col justify-between space-y-3 text-left shadow-none select-none h-full"
                 >
                   {/* Image Frame */}
                   <div className="relative aspect-[16/10] max-h-[190px] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70">

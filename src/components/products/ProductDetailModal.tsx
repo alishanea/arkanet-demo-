@@ -152,9 +152,36 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
           )}
 
+          {!isExtension && product.overview && (
+            <p className="text-sm leading-relaxed text-slate-700">{product.overview}</p>
+          )}
+
+          {!isExtension && product.idealFor?.length ? (
+            <div className="flex flex-wrap gap-1.5">
+              {product.idealFor.map((audience) => (
+                <span key={audience} className="rounded-md border border-indigo-100 bg-indigo-50/70 px-2.5 py-1 text-xs font-semibold text-[#202B61]">
+                  {audience}
+                </span>
+              ))}
+            </div>
+          ) : null}
+
+          {!isExtension && product.stats && (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{product.stats.stat1.label}</div>
+                <div className="mt-0.5 font-heading text-lg font-extrabold text-[#202B61]">{product.stats.stat1.value}</div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{product.stats.stat2.label}</div>
+                <div className="mt-0.5 font-heading text-lg font-extrabold text-[#202B61]">{product.stats.stat2.value}</div>
+              </div>
+            </div>
+          )}
+
           {!isExtension && product.features?.length ? (
             <div className="space-y-2">
-              <h4 className="font-heading text-sm font-bold">Features</h4>
+              <h4 className="font-heading text-sm font-bold">Key features &amp; characteristics</h4>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {product.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 rounded-md bg-slate-50 p-3 text-sm text-slate-700">
@@ -167,10 +194,13 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
           ) : null}
 
           {!isExtension && product.techStack?.length ? (
-            <div className="flex flex-wrap gap-1.5" aria-label="Technology and compatibility">
-              {product.techStack.map((tech) => (
-                <span key={tech} className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700">{tech}</span>
-              ))}
+            <div className="space-y-2">
+              <h4 className="font-heading text-sm font-bold">Platforms &amp; technology</h4>
+              <div className="flex flex-wrap gap-1.5" aria-label="Technology and compatibility">
+                {product.techStack.map((tech) => (
+                  <span key={tech} className="rounded bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{tech}</span>
+                ))}
+              </div>
             </div>
           ) : null}
         </div>

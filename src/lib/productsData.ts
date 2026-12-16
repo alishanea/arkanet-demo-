@@ -17,6 +17,8 @@ export interface ProductItem {
   platforms?: ("PC app" | "Mobile app" | "Web app")[];
   tagline?: string;
   description: string;
+  overview?: string;
+  idealFor?: string[];
   why?: string;
   worksWith?: string[];
   developer?: {
@@ -50,19 +52,21 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "E-Commerce",
     tags: ["COMMERCE", "HEADLESS CMS", "INFRASTRUCTURE"],
     tagline: "Build a website and run an online store",
-    description: "Prostack gives you one place to design pages, manage inventory and follow orders across multiple stores. Arrange sections in the visual editor or edit the Liquid templates for a custom layout. Each store can use its own currency, tax settings and checkout options.",
+    description: "Prostack is an all-in-one platform to build your business website and run an online store from a single place. You can design pages, list products, accept payments, and track customer orders without needing technical skills or extra plugins.",
+    overview: "Instead of juggling separate tools for your website, shopping cart, inventory, and SEO, Prostack puts everything under one roof. Non-technical teams can drag and drop ready-made sections to build pages, while developers can open the built-in code editor to customize every detail. You can run multiple stores from one dashboard with local currencies, tax invoices, 37 languages, and regional payment methods like Stripe, Razorpay, Tabby, Tap, UPI, and cash on delivery.",
+    idealFor: ["Retail brands & online stores", "Multi-store & GCC businesses", "Agencies & developers"],
     developer: {
       name: "Arkanet Software Team",
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/prostack-logo-navy.png",
-    previewImage: "/assets/images/products/prostack-card.webp?v=2",
+    previewImage: "/assets/images/products/prostack-card.webp?v=3",
     screenshots: [
-      "/assets/images/products/prostack-showcase.webp",
-      "/assets/images/products/prostack-1-landing.jpg",
-      "/assets/images/products/prostack-2-dashboard.png",
-      "/assets/images/products/prostack-3-add-site.png",
-      "/assets/images/products/prostack-4-theme-setup.png",
+      "/assets/images/products/prostack-live-2-dashboard.webp",
+      "/assets/images/products/prostack-live-3-themes.webp",
+      "/assets/images/products/prostack-live-4-builder.webp",
+      "/assets/images/products/prostack-live-1-landing.webp",
+      "/assets/images/products/prostack-live-5-features.webp",
     ],
     features: [
       "Liquid OS 2.0 theme engine with modular drag-and-drop page assembly",
@@ -90,13 +94,15 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Team Workspace",
     tags: ["COLLABORATION", "MESSAGING", "TASK MANAGEMENT"],
     tagline: "Keep project conversations and tasks together",
-    description: "Orbit brings team messages, Outlook email and task boards into one workspace. A project manager can review a discussion, check who owns the next task and follow its progress through a sprint. Clients can review work and give approval in a dedicated space.",
+    description: "Orbit brings team messages, Outlook email, and task boards into one simple workspace. Instead of switching between chat apps, inboxes, and spreadsheets, everyone can see what needs to be done and who owns the next step.",
+    overview: "In most teams, important decisions get buried across WhatsApp, email threads, and separate to-do lists. Orbit connects your Microsoft Outlook inbox directly with team chat channels and visual Kanban boards so any email or message can turn into a tracked task. Managers can follow sprint progress at a glance, and clients can log into a dedicated space to review deliverables and give sign-off.",
+    idealFor: ["Growing teams & agencies", "Project managers", "Client-facing service businesses"],
     developer: {
       name: "Arkanet Enterprise Pod",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/extensions/refined/orbit-task-capture.png",
-    previewImage: "/assets/images/products/orbit-card.webp?v=2",
+    previewImage: "/assets/images/products/orbit-card.webp?v=3",
     screenshots: [
       "/assets/images/products/orbit-showcase.webp",
       "/assets/images/products/orbit-1-dashboard.png",
@@ -129,13 +135,15 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Applied AI",
     tags: ["ENTERPRISE AI", "KNOWLEDGE BASE", "RAG"],
     tagline: "Find answers in company documents",
-    description: "NeuralDesk AI lets employees ask questions about manuals, contracts and business records in everyday language. Each answer links to the relevant passages so the reader can check the source. Departments can limit which records people can search, and the system can run on your own infrastructure.",
+    description: "NeuralDesk AI lets your staff ask questions about company manuals, contracts, and policies in plain everyday language. Instead of digging through folders or PDFs, they get a clear answer in seconds.",
+    overview: "Every answer includes a direct link to the exact page and paragraph it came from, so your team can verify the source right away. Department heads can control which documents each employee is allowed to search, and the entire system can be hosted inside your own private cloud or company servers so sensitive files never leave your control.",
+    idealFor: ["HR, legal & operations teams", "Customer support desks", "Enterprises with large document libraries"],
     developer: {
       name: "Arkanet AI Research Labs",
       avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/neuraldesk-icon.svg",
-    previewImage: "/assets/images/products/neuraldesk-card.webp?v=2",
+    previewImage: "/assets/images/products/neuraldesk-card.webp?v=3",
     screenshots: ["/assets/images/products/neuraldesk-showcase.webp"],
     features: [
       "Semantic hybrid vector search across multi-format documents (PDF, Excel, SQL)",
@@ -160,13 +168,15 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Security & Cloud",
     tags: ["ZERO TRUST", "API GATEWAY", "INFRASTRUCTURE"],
     tagline: "Manage access to cloud applications",
-    description: "Cloud Zero-Trust Gateway checks who is requesting access before passing traffic to your applications. Administrators can connect the company sign-in system, assign permissions by role and set traffic limits across cloud environments. Activity logs help the team review access decisions and investigate unusual traffic.",
+    description: "Cloud Zero-Trust Gateway acts like a smart security checkpoint in front of your company's online apps. It checks who is signing in and whether they have permission before letting any traffic through.",
+    overview: "Rather than leaving internal dashboards and APIs exposed to the public internet, administrators connect their company sign-in (such as Google Workspace, Microsoft Azure AD, or Okta) and set simple role-based rules. It automatically handles SSL certificates, blocks suspicious traffic spikes, and keeps clear activity logs so IT teams can spot unusual logins immediately.",
+    idealFor: ["IT & security teams", "Companies with remote staff", "SaaS & cloud-hosted businesses"],
     developer: {
       name: "Arkanet Cloud Ops",
       avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/zero-trust-gateway-icon.svg",
-    previewImage: "/assets/images/products/zero-trust-gateway-card.webp?v=2",
+    previewImage: "/assets/images/products/zero-trust-gateway-card.webp?v=3",
     screenshots: [
       "/assets/images/products/zero-trust-gateway-showcase.webp",
     ],
@@ -193,13 +203,15 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Developer Tools",
     tags: ["CI/CD", "AUTOMATION", "GITOPS"],
     tagline: "Take code changes from review to release",
-    description: "DevStream automates the steps between submitting code and releasing an application. Each proposed change gets a temporary preview where the team can review it before deployment. Once approved, the team can release the new version and switch back to the previous one if a problem appears.",
+    description: "DevStream CI/CD automates the steps between a developer writing code and publishing an update to your live app. Every proposed change gets a temporary preview link so the team can test it before users see it.",
+    overview: "Normally, releasing software updates takes manual setup and risks breaking the live site. DevStream automatically builds and tests each update, gives product managers a live preview URL to approve, and deploys with zero downtime. If anything looks wrong after launch, the team can switch back to the previous working version in one click.",
+    idealFor: ["Software engineering teams", "Product managers reviewing updates", "Fast-shipping startups"],
     developer: {
       name: "Arkanet Tooling Pod",
       avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/devstream-icon.svg",
-    previewImage: "/assets/images/products/devstream-card.webp?v=2",
+    previewImage: "/assets/images/products/devstream-card.webp?v=3",
     screenshots: [
       "/assets/images/products/devstream-showcase.webp",
     ],
@@ -227,13 +239,15 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Analytics",
     tags: ["ANALYTICS", "STREAMING", "TELEMETRY"],
     tagline: "See how site performance affects sales",
-    description: "Metrics Studio shows how visitors move from browsing to checkout alongside page response times and errors. If purchases drop, you can compare the affected step with technical issues during the same period. Set alerts for changes in conversion and share a PDF report with your team.",
+    description: "Metrics Studio shows how visitors move through your website—from browsing to checkout—alongside page load speeds and technical errors. It helps you understand why sales drop and fix what's slowing customers down.",
+    overview: "When orders dip, business owners often don't know if it's a marketing issue or a broken checkout button. Metrics Studio connects real-time visitor behavior with site performance in one clear dashboard. You can spot exactly where shoppers leave, get instant Slack or WhatsApp alerts when conversions drop, and export clean PDF reports for your team.",
+    idealFor: ["E-commerce founders", "Growth & marketing teams", "Product & engineering leads"],
     developer: {
       name: "Arkanet Data Engine Pod",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/metrics-studio-icon.svg",
-    previewImage: "/assets/images/products/metrics-studio-card.webp?v=2",
+    previewImage: "/assets/images/products/metrics-studio-card.webp?v=3",
     screenshots: [
       "/assets/images/products/metrics-studio-showcase.webp",
     ],
@@ -260,13 +274,15 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Developer Tools",
     tags: ["OPEN SOURCE", "CLI", "CORE WEB VITALS", "SEO"],
     tagline: "Check website quality before publishing",
-    description: "Validator CLI checks a website for slow loading, layout shifts, broken links, missing search metadata and accessibility issues. Developers can run it from a terminal during development or include it in the release process. The report gives the team a list of issues to review before publishing.",
+    description: "Validator CLI is a free tool that scans your website for slow-loading pages, broken links, missing Google search tags, and accessibility issues—giving you a clear checklist to fix before going live.",
+    overview: "Even a small mistake like a missing page title or heavy image can hurt your Google ranking and drive away mobile visitors. Developers can run Validator CLI with a single command from their terminal or add it to their automated release checks. It scores your site against Google's Core Web Vitals and accessibility standards and outputs an easy-to-read report.",
+    idealFor: ["Web developers & agencies", "SEO & QA specialists", "Teams launching new websites"],
     developer: {
       name: "Arkanet Open Source Pod",
       avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/validator-cli-icon.svg",
-    previewImage: "/assets/images/products/validator-cli-showcase.webp?v=2",
+    previewImage: "/assets/images/products/validator-cli-showcase.webp?v=3",
     features: [
       "One-command terminal audit: npx @arkanet/validator https://yoursite.com",
       "Calculates accurate LCP, CLS, INP, and TTFB scores against Google thresholds",
@@ -332,13 +348,15 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Security & Cloud",
     tags: ["SECURITY", "GIT", "OPEN SOURCE", "DEV TOOLS"],
     tagline: "Catch exposed credentials before committing code",
-    description: "GitAudit checks local code changes for sensitive information such as private keys, passwords and API tokens. It can flag a problem before a commit and review earlier changes across branches. Scans run locally so your source code stays on your machine.",
+    description: "GitAudit Secret Scanner is a free security tool that checks your code for accidentally pasted passwords, API keys, and private tokens before they ever get uploaded to GitHub or shared repositories.",
+    overview: "One leaked API key in a code commit can expose company servers or customer data. GitAudit runs 100% offline on the developer's own computer—scanning both new changes and past commit history across 600+ token formats—and blocks risky commits before they happen, without sending your source code anywhere.",
+    idealFor: ["Software developers", "Security & DevOps teams", "Open-source maintainers"],
     developer: {
       name: "Arkanet Security Engineering",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/products/gitaudit-icon.svg",
-    previewImage: "/assets/images/products/gitaudit-card.webp?v=2",
+    previewImage: "/assets/images/products/gitaudit-card.webp?v=3",
     screenshots: [
       "/assets/images/products/gitaudit-showcase.webp",
     ],

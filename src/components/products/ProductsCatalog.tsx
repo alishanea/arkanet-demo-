@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
-ArrowUpRight, Boxes, LayoutGrid, Layers, Puzzle, Search, X,
+  ArrowUpRight, Boxes, Puzzle, Search, X,
 } from "lucide-react";
-import { PRODUCTS_DATA, type ProductItem, type ProductType } from "@/lib/productsData";
+import { PRODUCTS_DATA, type ProductItem } from "@/lib/productsData";
 import { ProductAccessBadge, ProductPlatformTags } from "./ProductBadges";
 import { ProductDetailModal } from "./ProductDetailModal";
 import { ExtensionIcon } from "./ExtensionIcon";
@@ -28,33 +28,33 @@ const PRODUCT_SUMMARIES: Record<string, string> = {
 };
 
 const CARD_DESCRIPTIONS: Record<string, string> = {
-  prostack: "Design pages, track stock and manage orders from one dashboard.",
-  orbit: "Discuss projects, assign tasks and follow deadlines in one workspace.",
-  "neuraldesk-ai": "Ask a question and see which manuals or contracts support the answer.",
-  "arkcloud-gateway": "Check each user’s identity before granting access to an app.",
-  "devstream-cicd": "Run tests and preview code changes before releasing them to users.",
-  "arkmetrics-studio": "See where shoppers leave checkout and how quickly pages load.",
-  "ark-validator-cli": "Find slow pages, broken links and missing search metadata.",
-  "gitaudit-scanner": "Spot exposed passwords and API keys before committing code.",
-  haulix: "Compare trip earnings with fuel costs, wages and driver payments.",
-  "arkanet-hotel-suite": "Check room availability, manage guest stays and issue invoices.",
-  "fin-book": "Record gold weight and purity, calculate loan amounts and track repayments.",
-  solgen: "Compare system sizes, estimate savings and share a PDF quote.",
-  "arkanet-creative-studio": "Remove backgrounds and place products in new scenes for ads and listings.",
+  prostack: "Design pages, edit Liquid themes, track stock and manage orders across multiple stores with local currency and tax settings.",
+  orbit: "Bring team chat, Outlook email and Kanban task boards into one workspace so managers and clients can review progress together.",
+  "neuraldesk-ai": "Ask questions about manuals, contracts and records in plain language, with instant citations linking directly to source passages.",
+  "arkcloud-gateway": "Verify user identity before passing traffic to cloud apps, assign role permissions and review access logs across environments.",
+  "devstream-cicd": "Automate builds, spin up live preview links for every pull request and roll back releases safely if an issue appears.",
+  "arkmetrics-studio": "Track how visitors move from browsing to checkout alongside page speed and errors, with instant alerts and PDF reports.",
+  "ark-validator-cli": "Check any site from your terminal or CI pipeline for slow pages, layout shifts, broken links, missing SEO tags and accessibility.",
+  "gitaudit-scanner": "Scan local changes and commit history offline for exposed API keys, passwords and private tokens before they reach your repo.",
+  haulix: "Connect driver trip sheets to office accounts, record fuel and deliveries offline and settle balances with WhatsApp statements.",
+  "arkanet-hotel-suite": "Keep bookings, guest IDs, room requests and GST invoices together from check-in to checkout, with offline Google Drive sync.",
+  "fin-book": "Manage gold loans, currency exchange and daily counter receipts on your own drive, with interest tracking and offline billing.",
+  solgen: "Calculate solar sizing, compare up to three system quotes against electricity bills and share branded PDF proposals offline.",
+  "arkanet-creative-studio": "Cut products out of their original backgrounds, generate new studio scenes and refine artwork edges for ads and listings.",
 };
 
 const PRODUCT_FILTERS = [
-  { id: "all", title: "All Products", icon: Layers },
-  { id: "software", title: "Software", icon: Boxes },
-  { id: "app", title: "Apps", icon: LayoutGrid },
+  { id: "apps-software", title: "Apps & Software", icon: Boxes },
   { id: "extension", title: "Extensions", icon: Puzzle },
 ] as const;
 
+type ProductFilterId = (typeof PRODUCT_FILTERS)[number]["id"];
+
 const FILTERS_WITH_COUNTS = PRODUCT_FILTERS.map((filter) => ({
   ...filter,
-  count: filter.id === "all"
+  count: filter.id === "apps-software"
     ? PRODUCTS_DATA.filter((product) => product.type !== "extension").length
-    : PRODUCTS_DATA.filter((product) => product.type === filter.id).length,
+    : PRODUCTS_DATA.filter((product) => product.type === "extension").length,
 }));
 
 const PRODUCTS_PINNED_TO_BOTTOM = new Set([
@@ -67,7 +67,7 @@ const PRODUCTS_PINNED_TO_BOTTOM = new Set([
 ]);
 
 export function ProductsCatalog() {
-  const [activeCategory, setActiveCategory] = useState<"all" | ProductType>("all");
+  const [activeCategory, setActiveCategory] = useState<ProductFilterId>("apps-software");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
 
@@ -75,8 +75,8 @@ export function ProductsCatalog() {
     const query = searchQuery.trim().toLowerCase();
 
     return PRODUCTS_DATA.filter((product) => {
-      if (activeCategory === "all" && product.type === "extension") return false;
-      if (activeCategory !== "all" && product.type !== activeCategory) return false;
+      if (activeCategory === "apps-software" && product.type === "extension") return false;
+      if (activeCategory === "extension" && product.type !== "extension") return false;
       return !query || [
         product.name,
         product.type,
@@ -108,24 +108,32 @@ export function ProductsCatalog() {
   return (
     <section id="products-catalog" className="w-full bg-white text-left font-sans">
       <div className="mx-auto w-full max-w-[1440px] space-y-6 sm:space-y-8">
-        <div className="flex flex-col justify-between gap-3 border-y border-slate-200 py-3.5 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Product type">
-            {FILTERS_WITH_COUNTS.map(({ id, title, count, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={activeCategory === id}
-                onClick={() => setActiveCategory(id)}
-                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${activeCategory === id
-                  ? "bg-[#202B61] text-white"
-                  : "text-[#202B61] hover:bg-slate-100"
-                  }`}
-              >
-                <Icon aria-hidden="true" className="h-4 w-4" />
-                {title}
-                <span className="text-xs tabular-nums opacity-70">{count}</span>
-              </button>
-            ))}
+        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 pt-1 lg:flex-row lg:items-center">
+          <div className="inline-flex w-fit flex-wrap items-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/80 p-1" role="group" aria-label="Product type">
+            {FILTERS_WITH_COUNTS.map(({ id, title, count, icon: Icon }) => {
+              const isActive = activeCategory === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveCategory(id)}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${isActive
+                    ? "bg-[#202B61] text-white shadow-sm"
+                    : "text-[#202B61]/80 hover:bg-white/70 hover:text-[#202B61]"
+                    }`}
+                >
+                  <Icon aria-hidden="true" className="h-4 w-4" />
+                  <span>{title}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${isActive
+                    ? "bg-white/15 text-white"
+                    : "border border-slate-200/80 bg-white text-[#202B61]/75"
+                    }`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="relative w-full shrink-0 lg:w-80">
@@ -136,7 +144,7 @@ export function ProductsCatalog() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search the catalog"
-              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-9 text-sm text-[#202B61] outline-none placeholder:text-slate-500 focus:border-[#202B61] [&::-webkit-search-cancel-button]:appearance-none"
+              className="w-full rounded-full border border-slate-200/90 bg-white py-2.5 pl-10 pr-9 text-sm text-[#202B61] shadow-2xs outline-none transition-colors placeholder:text-slate-400 focus:border-[#202B61] focus:ring-2 focus:ring-[#202B61]/10 [&::-webkit-search-cancel-button]:appearance-none"
             />
             {searchQuery && (
               <button
@@ -178,10 +186,8 @@ export function ProductsCatalog() {
                     <h3 className="m-0 font-heading font-extrabold text-[#202B61]">{product.name}</h3>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-slate-700">{PRODUCT_SUMMARIES[product.id] ?? product.tagline ?? product.description}</p>
-                    {CARD_DESCRIPTIONS[product.id] && (
-                      <p className="text-sm text-slate-600">{CARD_DESCRIPTIONS[product.id]}</p>
-                    )}
+                    <div className="text-xs font-bold text-slate-700">{PRODUCT_SUMMARIES[product.id] ?? product.tagline ?? product.description}</div>
+                    <p className="text-sm text-slate-600">{CARD_DESCRIPTIONS[product.id] ?? product.description}</p>
                   </div>
                   <button
                     type="button"
@@ -244,7 +250,7 @@ export function ProductsCatalog() {
             {searchQuery.trim() && <p className="text-sm text-slate-700">No products match “{searchQuery.trim()}” in this category.</p>}
             <button
               type="button"
-              onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
+              onClick={() => { setSearchQuery(""); setActiveCategory("apps-software"); }}
               className="rounded bg-[#202B61] px-4 py-2 text-xs font-bold text-white"
             >
               Reset filters

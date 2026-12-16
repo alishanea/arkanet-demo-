@@ -303,6 +303,10 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
       "99.6% Sensor accuracy across outdoor and indoor garages",
     ],
     techStack: ["Python", "TensorFlow", "Edge IoT", "MQTT", "Next.js", "AWS IoT Core"],
+    gallery: [
+      "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1508974239320-0a029497e820?q=80&w=1000&auto=format&fit=crop",
+    ],
   },
   "healthcare-bigdata-platform": {
     client: "UAE Healthcare & Clinical Network",
@@ -716,7 +720,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     category: "AI & Automation",
     title: "AI Mobility & Connected Parking Intelligence",
     description: "Connected vehicle navigation, sensor telemetry, and AI-driven automated parking space allocation for modern smart cities.",
-    image: "/assets/images/capabilities/scada-industrial-iot-twin.png",
+    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1200&auto=format&fit=crop",
     year: "2026",
     services: ["AI Mobility Intelligence", "Computer Vision Parking", "IoT Telemetry"],
   },
