@@ -17,7 +17,7 @@ export function AboutHero() {
           src="/assets/images/arkanet-mark.svg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-y-0 right-[2vw] h-full w-[92vw] object-contain object-right opacity-[0.07] sm:w-[72vw] lg:w-auto lg:max-w-[70vw]"
+          className="absolute inset-y-0 right-[2vw] h-full w-[92vw] object-contain object-right opacity-[0.09] sm:w-[72vw] lg:w-auto lg:max-w-[70vw]"
         />
 
         {/* Left: dotted map linking Dubai and Kerala */}

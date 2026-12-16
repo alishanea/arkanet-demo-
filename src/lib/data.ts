@@ -78,42 +78,42 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     title: "AI Mobility & Connected Parking Platform",
     client: "Dubai Smart Mobility Initiative",
     result: "Automated Parking Telemetry & Connected Vehicle Navigation",
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1200&auto=format&fit=crop"
+    image: "/assets/images/capabilities/scada-industrial-iot-twin.png"
   },
   {
     id: "healthcare-bigdata-platform",
     title: "Healthcare Big Data & Hospital Analytics",
     client: "UAE Healthcare & Clinical Network",
     result: "Cardiovascular Risk Prediction & Unified Clinical Data Lake",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop"
+    image: "/assets/images/capabilities/healthcare-clinical-tablet.png"
   },
   {
     id: "conversational-ai-voicebots",
     title: "Enterprise Conversational AI & Voicebots",
     client: "Enterprise Customer Care & Telecom",
     result: "Multilingual Global Neural Voice & WhatsApp Agents",
-    image: "https://images.unsplash.com/photo-1589652717521-10c0d092dea9?q=80&w=1200&auto=format&fit=crop"
+    image: "/assets/images/capabilities/global-cyber-threat-telemetry-screens.png"
   },
   {
     id: "price-hunting-engine",
     title: "Dynamic Price Hunting & Scraping Engine",
     client: "Middle East E-Commerce Marketplace",
     result: "Real-Time Competitor Intelligence & Algorithmic Repricing",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop"
+    image: "/assets/images/capabilities/business-analytics-reports.png"
   },
   {
     id: "blockchain-asset-tokenization",
     title: "Blockchain Real Estate & Asset Tokenization",
     client: "Dubai Real Estate & Asset Consortium",
     result: "Regulated Security Tokens & P2P Trading Marketplace",
-    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop"
+    image: "/assets/images/capabilities/holographic-erp-analytics-dashboard.png"
   },
   {
     id: "remote-workforce-management",
     title: "Remote Workforce Management (RWM) Platform",
     client: "Global IT Consulting & Distributed Teams",
     result: "Productivity Telemetry, Compliance & Sprint Workflows",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+    image: "/assets/images/capabilities/remote-team-video-meeting.png"
   }
 ];
 
