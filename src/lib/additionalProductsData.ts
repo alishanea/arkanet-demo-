@@ -200,7 +200,7 @@ const standaloneProducts: ProductItem[] = [
     overview: "Instead of chasing paper trip sheets and WhatsApp photos at the end of the week, drivers follow a simple step-by-step trip screen on their mobile phone. When a trip ends, office staff can review advances, settle the driver's balance, and send a clean statement over WhatsApp. Fleet owners can compare earnings across trucks and ask the built-in AI assistant about expenses in their own language.",
     idealFor: ["Transport & logistics fleets", "Truck owners & dispatchers", "Fleet accountants"],
     logo: "/assets/images/products/haulix-icon.svg",
-    previewImage: "/assets/images/products/haulix-card.webp?v=3",
+    previewImage: "/assets/images/products/haulix-card.webp?v=7",
     screenshots: [
       "/assets/images/products/haulix/dashboard.webp",
       "/assets/images/products/haulix/driver.webp",
@@ -233,7 +233,7 @@ const standaloneProducts: ProductItem[] = [
     overview: "Designed for practical front-desk teams, the software lets staff scan an ID to auto-fill guest details, view room availability on a visual calendar, and send Wi-Fi passwords at check-in or review links after checkout via WhatsApp. Everything works offline at the reception desk and syncs securely through your hotel's own Google Drive so owners can monitor multiple branches remotely.",
     idealFor: ["Hotels, resorts & lodges", "Serviced apartments", "Multi-branch hospitality groups"],
     logo: "/assets/images/products/hotel-suite-icon.webp",
-    previewImage: "/assets/images/products/hotel-suite-card.webp?v=3",
+    previewImage: "/assets/images/products/hotel-suite-card.webp?v=7",
     screenshots: [
       "/assets/images/products/hotel-suite-showcase.webp",
     ],
@@ -261,7 +261,7 @@ const standaloneProducts: ProductItem[] = [
     idealFor: ["Gold loan & pawn finance firms", "Currency exchange counters", "Local financial service offices"],
     techStack: ["Windows", "Offline Desktop App", "A5 Dual Receipt Printing", "Local Drive Backup"],
     logo: "/assets/images/products/fin-book-icon.webp",
-    previewImage: "/assets/images/products/fin-book-card.webp?v=3",
+    previewImage: "/assets/images/products/fin-book-card.webp?v=7",
     screenshots: [
       "/assets/images/products/fin-book/overview.webp",
       "/assets/images/products/fin-book/appraisal.webp",
@@ -294,7 +294,7 @@ const standaloneProducts: ProductItem[] = [
     overview: "Instead of going back to the office to prepare spreadsheets, sales engineers can compare up to three solar system options side by side on their phone or laptop during the visit. SolGen automatically estimates daily power generation and payback savings, adds your company logo and terms, and exports a clean branded PDF ready to share on WhatsApp as soon as you're back online.",
     idealFor: ["Solar EPCs & installers", "Field sales engineers", "Renewable energy consultants"],
     logo: "/assets/images/products/solgen-icon.webp",
-    previewImage: "/assets/images/products/solgen-card.webp?v=3",
+    previewImage: "/assets/images/products/solgen-card.webp?v=7",
     screenshots: [
       "/assets/images/products/solgen/editor.webp",
       "/assets/images/products/solgen/library.webp",
@@ -327,7 +327,7 @@ const standaloneProducts: ProductItem[] = [
     idealFor: ["E-commerce sellers", "Social media & ad designers", "Brand & catalogue teams"],
     techStack: ["Windows", "macOS", "AI Background Removal", "Scene Composition"],
     logo: "/assets/images/products/creative-studio-icon.png",
-    previewImage: "/assets/images/products/creative-studio-card.webp?v=3",
+    previewImage: "/assets/images/products/creative-studio-card.webp?v=7",
     screenshots: ["/assets/images/products/creative-studio-showcase.webp"],
     features: ["Generate visuals", "Place products in compositions", "Cut and trace artwork"],
   },

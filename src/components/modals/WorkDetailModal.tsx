@@ -165,11 +165,7 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
               duration: 0.45,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className={`fixed bottom-0 z-50 bg-white text-[#202B61] border-t border-slate-200/90 shadow-2xl flex flex-col overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              isScrolled
-                ? "inset-x-0 top-0 rounded-t-none"
-                : "inset-x-0 sm:inset-x-6 xl:inset-x-[36px] top-[70px] sm:top-[100px] lg:top-[120px] rounded-t-2xl sm:rounded-t-3xl"
-            }`}
+            className="fixed inset-0 z-50 bg-white text-[#202B61] flex flex-col overflow-hidden"
           >
             {/* Magnetic Close (X) Button */}
             <MagneticCloseButton onClick={onClose} />
@@ -178,9 +174,9 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
             <div
               id="work-modal-scroll"
               onScroll={handleScroll}
-              className="flex-1 overflow-y-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-12"
+              className="flex-1 overflow-y-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10"
             >
-              <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
+              <div className="max-w-[1360px] mx-auto space-y-8 sm:space-y-10">
                 
                 {/* ── 1. HEADER & META CARD ── */}
                 <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 lg:p-12 shadow-2xs space-y-6">
