@@ -16,7 +16,9 @@ export const WorkFilterGrid: React.FC = () => {
   const [viewMode, setViewMode] = useState<"detailed" | "compact">("detailed");
   const [selectedProject, setSelectedProject] = useState<WorkProject | null>(null);
 
-  const filteredProjects = WORK_PROJECTS.filter(
+  const visibleProjects = WORK_PROJECTS.filter((p) => !p.hidden);
+
+  const filteredProjects = visibleProjects.filter(
     (p) => activeCategory === "All" || p.category === activeCategory
   );
 
@@ -53,8 +55,8 @@ export const WorkFilterGrid: React.FC = () => {
               const isActive = activeCategory === cat;
               const count =
                 cat === "All"
-                  ? WORK_PROJECTS.length
-                  : WORK_PROJECTS.filter((p) => p.category === cat).length;
+                  ? visibleProjects.length
+                  : visibleProjects.filter((p) => p.category === cat).length;
 
               return (
                 <button
@@ -270,8 +272,8 @@ export const WorkFilterGrid: React.FC = () => {
           isOpen={!!selectedProject}
           onClose={() => setSelectedProject(null)}
           project={selectedProjectDetails}
-          allProjects={WORK_PROJECTS}
-          onSelectProject={(project) => setSelectedProject(WORK_PROJECTS.find(({ id }) => id === project.id) ?? null)}
+          allProjects={visibleProjects}
+          onSelectProject={(project) => setSelectedProject(visibleProjects.find(({ id }) => id === project.id) ?? null)}
         />
       )}
     </section>

@@ -10,6 +10,7 @@ export interface WorkProject {
   innerImage?: string;
   gallery?: string[];
   liveUrl?: string;
+  hidden?: boolean;
 }
 
 export interface ProjectDetail {
@@ -23,6 +24,7 @@ export interface ProjectDetail {
   techStack: string[];
   gallery?: string[];
   liveUrl?: string;
+  hidden?: boolean;
 }
 
 export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
@@ -163,7 +165,7 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
       "Clear ingredient-led product storytelling driving higher cart conversion",
       "Fast, reliable storefront performance across desktop and mobile",
     ],
-    techStack: ["Shopify / Next.js", "Tailwind CSS", "UAE Payment Gateways", "Cloudflare Edge"],
+    techStack: ["Prostack / Next.js", "Tailwind CSS", "UAE Payment Gateways", "Cloudflare Edge"],
     gallery: [
       "/assets/images/works/pipette-baby-uae-centered.webp",
       "/assets/images/works/pipette-baby-uae-collection.webp",
@@ -821,6 +823,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "conversational-ai-voicebots",
+    hidden: true,
     category: "AI & Automation",
     title: "Conversational AI & Multilingual Voicebots",
     description: "Enterprise conversational voicebots automating customer care across web, phone, and WhatsApp across global languages.",
@@ -830,6 +833,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "price-hunting-engine",
+    hidden: true,
     category: "Websites",
     title: "Dynamic Price Hunting & Scraping Engine",
     description: "Distributed market crawler monitoring millions of product listings, competitor reviews, ratings, and delivery terms in real time.",
@@ -839,6 +843,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "blockchain-asset-tokenization",
+    hidden: true,
     category: "Cloud & Platforms",
     title: "Blockchain Real Estate & Asset Tokenization",
     description: "Regulated real-world asset (RWA) tokenization platform enabling fractional ownership of high-value commercial real estate and commodities.",
@@ -848,6 +853,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "remote-workforce-management",
+    hidden: true,
     category: "Mobile Apps & Portals",
     title: "Remote Workforce Management (RWM) Platform",
     description: "End-to-end management platform for distributed teams, integrating communications, automated workflow tracking, compliance, and productivity telemetry.",
@@ -857,6 +863,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "marble-tile-stone",
+    hidden: true,
     category: "Websites",
     title: "Marble Tile & Stone",
     description: "High-performance digital showroom and interactive 3D WebGL room visualizer engineered for architect and consumer spec approvals.",
@@ -866,6 +873,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "careflow-health",
+    hidden: true,
     category: "Mobile Apps & Portals",
     title: "CareFlow Health Systems",
     description: "Multi-specialty patient portal and telehealth mobile application streamlining clinician workflows, appointments, and lab diagnostics.",
@@ -875,6 +883,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "neuraldesk-ai",
+    hidden: true,
     category: "AI & Automation",
     title: "NeuralDesk AI Enterprise Assistant",
     description: "Enterprise RAG document intelligence pipeline and fine-tuned LLM assistant connected directly into customer helpdesk operations.",
@@ -884,6 +893,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "aerologistics-cloud",
+    hidden: true,
     category: "Cloud & Platforms",
     title: "AeroLogistics Global Cloud",
     description: "Cloud-native event-driven telemetry platform utilizing satellite IoT tracking and automated customs compliance across international ports.",
@@ -893,6 +903,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "solara-energy",
+    hidden: true,
     category: "Websites",
     title: "Solara Smart Grid",
     description: "Clean energy analytics platform and commercial solar calculator leveraging high-res satellite exposure data to drive adoption.",
@@ -902,6 +913,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "pulsefit-coaching",
+    hidden: true,
     category: "Mobile Apps & Portals",
     title: "PulseFit AI Coach",
     description: "Computer-vision biomechanical posture analyzer and personalized training mobile app with Apple Watch & HealthKit sync.",
@@ -911,6 +923,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "vesper-timepieces",
+    hidden: true,
     category: "Websites",
     title: "Vesper Luxury Watches",
     description: "Bespoke 3D timepiece configurator allowing international luxury collectors to customize bezels, movements, and leather straps in real time.",
@@ -920,6 +933,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "fintech-sentinel",
+    hidden: true,
     category: "AI & Automation",
     title: "FinTech Sentinel",
     description: "High-frequency banking fraud anomaly detection engine assessing risk patterns in under 80ms with SOC2 automated compliance.",
@@ -929,6 +943,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "kratos-cybervision",
+    hidden: true,
     category: "Cloud & Platforms",
     title: "Kratos CyberVision",
     description: "Multi-cloud telemetry dashboard prioritizing critical infrastructure vulnerabilities and automating remediation scripts across AWS & Azure.",
@@ -938,6 +953,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   },
   {
     id: "nexus-design-engine",
+    hidden: true,
     category: "Websites",
     title: "Nexus Design Engine",
     description: "Unified token architecture and component ecosystem enabling rapid, accessible UI engineering across multi-product squads.",
