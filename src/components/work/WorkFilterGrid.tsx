@@ -138,13 +138,13 @@ export const WorkFilterGrid: React.FC = () => {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
                     {/* Left Side: Thumbnail Preview */}
-                    <div className="lg:col-span-4 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] max-h-[220px] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70 shrink-0">
+                    <div className="lg:col-span-4 relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70 shrink-0">
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
                         sizes="(max-width: 1024px) 100vw, 400px"
-                        className="object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out"
+                        className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out"
                       />
                       <div className="absolute inset-0 bg-slate-900/[0.04] group-hover:bg-transparent transition-colors duration-300 pointer-events-none" />
                     </div>
@@ -211,13 +211,13 @@ export const WorkFilterGrid: React.FC = () => {
                   className="group rounded-2xl bg-white border border-slate-200/90 transition-all duration-300 p-5 cursor-pointer flex flex-col justify-between space-y-3 text-left shadow-none select-none h-full"
                 >
                   {/* Image Frame */}
-                  <div className="relative aspect-[16/10] max-h-[190px] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70">
+                  <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70">
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out"
+                      className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out"
                     />
                     <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-[#202B61] shadow-2xs group-hover:bg-[#202B61] group-hover:text-white transition-colors duration-200">
                       <ArrowUpRight className="w-3.5 h-3.5 stroke-[2]" />
