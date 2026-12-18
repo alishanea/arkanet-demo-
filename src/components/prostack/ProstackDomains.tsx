@@ -175,7 +175,7 @@ export const ProstackDomains: React.FC = () => {
               Eight Engineered Operational Domains
             </h2>
             <p className="font-sans text-sm sm:text-base text-[#202B61]/85 font-normal">
-              Compiled into one native architecture — zero third-party plugin chaos.
+              Compiled into one native architecture, with zero third-party plugin chaos.
             </p>
           </div>
           <div className="text-xs font-semibold text-[#202B61]/70 font-mono hidden sm:block">

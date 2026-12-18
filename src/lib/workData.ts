@@ -66,7 +66,7 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
       "Sub-Second Edge Infrastructure & Cloudflare CDN",
     ],
     overview:
-      "Elixir Beauty (elixirbeauty.com) is Dubai's distinguished luxury artistic perfumery boutique ('Where Scent Meets Art'). Curating the world's most coveted niche flacons—including Roja Parfums, Amouage, Nishane, Rosendo Mateu, HFC Paris, Ormonde Jayne, and Vilhelm Parfumerie—Elixir partnered with Arkanet to craft an opulent, high-velocity digital flagship that matches the prestige of Dubai's luxury boutiques.",
+      "Elixir Beauty (elixirbeauty.com) is Dubai's distinguished luxury artistic perfumery boutique ('Where Scent Meets Art'). Curating the world's most coveted niche flacons, including Roja Parfums, Amouage, Nishane, Rosendo Mateu, HFC Paris, Ormonde Jayne, and Vilhelm Parfumerie. Elixir partnered with Arkanet to craft an opulent, high-velocity digital flagship that matches the prestige of Dubai's luxury boutiques.",
     challenge:
       "Niche perfume buyers expect sensory sophistication and immediate trust: ultra-high-definition presentation of rare flacons, effortless filtering across unisex, men, and women categories, instant gift wrapping requests, and friction-free payment options across the UAE and GCC without any layout shift or delay.",
     solution:
@@ -131,7 +131,7 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
     overview:
       "C-Box App (cboxapp.com) is an all-in-one digital entertainment platform uniting Films, Shows, Music, Reels, Live Radio, and interactive Ticket & Vote experiences in a single web and mobile ecosystem.",
     challenge:
-      "Delivering multiple distinct media formats—long-form video, short-form reels, audio radio streams, and real-time voting—inside one cohesive, ultra-responsive application with zero buffering.",
+      "Delivering multiple distinct media formats (long-form video, short-form reels, audio radio streams, and real-time voting) inside one cohesive, ultra-responsive application with zero buffering.",
     solution:
       "Arkanet architected a high-throughput streaming web application with unified navigation across Films, Shows, Music, Reels, and Live Radio, complete with Free/Pro membership tiers and real-time trending & top-rated curation.",
     impact: [
@@ -289,6 +289,57 @@ export const PROJECT_DETAILS_MAP: Record<string, ProjectDetail> = {
     techStack: ["Shopify", "Liquid OS 2.0", "Tailwind CSS", "Multi-Region Shipping", "Edge CDN"],
     gallery: ["/assets/images/works/salas-art-perfumes-hero.webp"],
     liveUrl: "https://salasartperfumes.com/",
+  },
+  "cgt-tracker": {
+    client: "Clean Grid Technology LLC (UAE)",
+    year: "2026",
+    services: [
+      "Flutter Mobile App Development",
+      "Real-Time Solar & Generator Telemetry",
+      "Multi-Site Plant Monitoring",
+      "Cost & CO2 Savings Analytics",
+    ],
+    overview:
+      "CGT Tracker is a specialized Flutter mobile application built for Clean Grid Technology commercial solar customers. Authorized facility managers sign in with secure credentials or fingerprint authentication to monitor live solar generation, generator load, fuel levels, and sustainability metrics across multiple project sites.",
+    challenge:
+      "Commercial facility operators needed instant, secure mobile visibility into hybrid solar-and-generator power plants across multiple locations without relying on desktop SCADA terminals.",
+    solution:
+      "Engineered a responsive dark-mode Flutter application featuring biometric sign-in, live energy production and consumption charts, multi-project site switching, historical data exports, and real-time CO2 and cost savings tracking.",
+    impact: [
+      "Live monitoring across hybrid solar, battery, and generator plants",
+      "Multi-site switching with historical production and consumption logs",
+      "Published on Google Play Store for Android commercial operators",
+    ],
+    techStack: ["Flutter", "Dart", "REST APIs", "Biometric Auth", "Energy Telemetry"],
+    gallery: ["/assets/images/works/cgt-tracker-showcase.webp"],
+    liveUrl: "https://play.google.com/store/apps/details?id=com.cgttracker.app&hl=en_IN&pli=1",
+  },
+  "pioneer-ready-mix": {
+    client: "Pioneer Ready Mix Manufacturing (Abu Dhabi & Dubai, UAE)",
+    year: "2025",
+    services: [
+      "Corporate Industrial Web Platform",
+      "Concrete Solutions & RDC Showcase",
+      "Multi-Plant Network & Projects Portfolio",
+      "UAE Enterprise Brand Presence",
+    ],
+    overview:
+      "Pioneer Ready Mix (pioneerrm.ae) is a leading UAE ready-mix concrete manufacturer founded in 1996, operating 21 batching plants across Abu Dhabi and Dubai along with a dedicated Concrete Research & Development Center (RDC) and quality testing laboratory.",
+    challenge:
+      "Presenting a 21-plant industrial network, specialized 5N to 120N concrete mix grades, ISO/OSHAD certifications, and landmark UAE infrastructure projects in a clear, authoritative digital platform for contractors and consultants.",
+    solution:
+      "Delivered a structured corporate web platform highlighting Abu Dhabi and Dubai plant coverage, specialized concrete mixes (SCC, Micro Silica, GGBS, Waterproof, Fiber Reinforced), R&D testing capabilities, and major UAE landmark case studies.",
+    impact: [
+      "Unified showcase for 21 batching plants across Abu Dhabi and Dubai",
+      "Clear technical catalog covering 5N to 120N specialized concrete solutions",
+      "Streamlined inquiry pathways for major UAE construction contractors",
+    ],
+    techStack: ["Web Platform", "Responsive UI", "Technical Catalog", "SEO Architecture"],
+    gallery: [
+      "/assets/images/works/pioneer-rm-showcase.webp",
+      "/assets/images/works/pioneer-rm-projects.webp",
+    ],
+    liveUrl: "https://pioneerrm.ae/",
   },
   "ai-mobility-platform": {
     client: "Dubai Smart Mobility Initiative",
@@ -590,7 +641,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "elixir-luxury-perfumery",
     category: "Websites",
-    title: "Elixir Beauty — Luxury Artistic Fragrances",
+    title: "Elixir Beauty: Luxury Artistic Fragrances",
     description: "Dubai's premier luxury fragrance boutique digital flagship ('Where Scent Meets Art'), showcasing curated artistic flacons (Roja Parfums, Amouage, Nishane, Rosendo Mateu), personalized gift-wrapping, UAE instant delivery, and seamless Tabby / Apple Pay checkout.",
     image: "/assets/images/works/elixir-campaign-hero.png",
     outerImage: "/assets/images/works/elixir-campaign-hero.png",
@@ -610,7 +661,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "zaria-fabric-house",
     category: "Websites",
-    title: "Zaria — Fine Fabrics & Ready-to-Wear",
+    title: "Zaria: Fine Fabrics & Ready-to-Wear",
     description: "Digital flagship for Zaria, a design-led UAE fabric house: premium fabrics by the metre, ready-to-wear abayas, jalabiyas and sheilas designed and made in Dubai, and a bespoke 'Design Your Look' tailoring service.",
     image: "/assets/images/works/zaria-campaign-hero.jpg",
     outerImage: "/assets/images/works/zaria-campaign-hero.jpg",
@@ -630,7 +681,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "cbox-entertainment-platform",
     category: "Mobile Apps & Portals",
-    title: "C-Box App — Entertainment & Streaming Platform",
+    title: "C-Box App: Entertainment & Streaming Platform",
     description: "All-in-one digital entertainment platform uniting Films, Shows, Music, Reels, Live Radio, and interactive Ticket & Vote experiences with Free and Pro tiers.",
     image: "/assets/images/works/cbox-app-showcase.jpg",
     outerImage: "/assets/images/works/cbox-app-showcase.jpg",
@@ -643,7 +694,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "pipette-baby-uae",
     category: "Websites",
-    title: "Pipette Baby UAE — Clean Baby Skincare",
+    title: "Pipette Baby UAE: Clean Baby Skincare",
     description: "Localized UAE e-commerce storefront for dermatologist-tested, sugarcane-derived squalane baby skincare essentials with clean ingredient storytelling.",
     image: "/assets/images/works/pipette-baby-uae-centered.webp",
     outerImage: "/assets/images/works/pipette-baby-uae-centered.webp",
@@ -659,7 +710,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "ramon-bejar-parfums",
     category: "Websites",
-    title: "Ramón Béjar — Niche Perfumes from Barcelona",
+    title: "Ramón Béjar: Niche Perfumes from Barcelona",
     description: "Luxury Shopify flagship for Barcelona perfumer Ramón Béjar showcasing limited, numbered extraits de parfum across amber, oud, leather, and floral notes with GCC shipping.",
     image: "/assets/images/works/ramon-bejar-hero.webp",
     outerImage: "/assets/images/works/ramon-bejar-hero.webp",
@@ -672,7 +723,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "the-woods-collection",
     category: "Websites",
-    title: "The Woods Collection — Niche French Perfumery",
+    title: "The Woods Collection: Niche French Perfumery",
     description: "Editorial digital flagship for The Woods Collection, showcasing molecule-free, nature-inspired French luxury fragrances crafted with natural extracts in Siena and France.",
     image: "/assets/images/works/the-woods-collection-hero.webp",
     outerImage: "/assets/images/works/the-woods-collection-hero.webp",
@@ -685,7 +736,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "artisto-perfumes",
     category: "Websites",
-    title: "Artisto Perfumes — Fabriqué en France",
+    title: "Artisto Perfumes: Fabriqué en France",
     description: "Parisian artisanal fragrance storefront featuring the Alora Collection, La Collection Régale, olfactive family discovery, and luxury home diffusers and candles.",
     image: "/assets/images/works/artisto-perfumes-hero.jpg",
     outerImage: "/assets/images/works/artisto-perfumes-hero.jpg",
@@ -698,7 +749,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "extravaganza-beaute",
     category: "Websites",
-    title: "Extravaganza Beaute — Paris & Middle East",
+    title: "Extravaganza Beaute: Paris & Middle East",
     description: "Digital flagship for Paris-founded luxury beauty and fragrance house Extravaganza Beaute, showcasing niche distribution, retail, and brand creation across the Middle East.",
     image: "/assets/images/works/extravaganza-beaute-hero.webp",
     outerImage: "/assets/images/works/extravaganza-beaute-hero.webp",
@@ -711,7 +762,7 @@ export const WORK_PROJECTS: WorkProject[] = [
   {
     id: "salas-art-perfumes",
     category: "Websites",
-    title: "Salas Art Perfumes — Murano Glass Parfumerie",
+    title: "Salas Art Perfumes: Murano Glass Parfumerie",
     description: "Luxury artistic perfumery storefront showcasing signature fragrances crowned with hand-crafted Murano glass art pieces, refill bottles, and GCC/global shipping.",
     image: "/assets/images/works/salas-art-perfumes-hero.webp",
     outerImage: "/assets/images/works/salas-art-perfumes-hero.webp",
@@ -720,6 +771,35 @@ export const WORK_PROJECTS: WorkProject[] = [
     year: "2025",
     services: ["Artistic Parfumerie", "Shopify", "Refill System", "Global Checkout"],
     liveUrl: "https://salasartperfumes.com/",
+  },
+  {
+    id: "cgt-tracker",
+    category: "Mobile Apps & Portals",
+    title: "CGT Tracker: Solar Power Management App",
+    description: "Flutter mobile app for Clean Grid Technology commercial solar clients to monitor live solar production, generator load, multi-site plants, and CO2 savings.",
+    image: "/assets/images/works/cgt-tracker-showcase.webp",
+    outerImage: "/assets/images/works/cgt-tracker-showcase.webp",
+    innerImage: "/assets/images/works/cgt-tracker-showcase.webp",
+    gallery: ["/assets/images/works/cgt-tracker-showcase.webp"],
+    year: "2026",
+    services: ["Flutter", "Solar Telemetry", "Multi-Site Monitoring", "Google Play"],
+    liveUrl: "https://play.google.com/store/apps/details?id=com.cgttracker.app&hl=en_IN&pli=1",
+  },
+  {
+    id: "pioneer-ready-mix",
+    category: "Websites",
+    title: "Pioneer Ready Mix: UAE Concrete & R&D Platform",
+    description: "Corporate web platform for UAE ready-mix concrete leader Pioneer Ready Mix, showcasing 21 batching plants across Abu Dhabi & Dubai, 5N to 120N mixes, and landmark projects.",
+    image: "/assets/images/works/pioneer-rm-showcase.webp",
+    outerImage: "/assets/images/works/pioneer-rm-showcase.webp",
+    innerImage: "/assets/images/works/pioneer-rm-showcase.webp",
+    gallery: [
+      "/assets/images/works/pioneer-rm-showcase.webp",
+      "/assets/images/works/pioneer-rm-projects.webp",
+    ],
+    year: "2025",
+    services: ["Corporate Website", "Industrial Solutions", "Plant Network", "UAE"],
+    liveUrl: "https://pioneerrm.ae/",
   },
   {
     id: "ai-mobility-platform",

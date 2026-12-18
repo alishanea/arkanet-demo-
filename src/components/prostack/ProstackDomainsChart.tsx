@@ -90,7 +90,7 @@ export const ProstackDomainsChart: React.FC = () => {
 
           <div className="max-w-md lg:max-w-lg">
             <p className="font-sans text-sm sm:text-base text-[#202B61]/85 leading-relaxed font-normal text-pretty">
-              All eight commercial capabilities compiled into one single engine — eliminating fragile third-party plugins.
+              All eight commercial capabilities compiled into one single engine, eliminating fragile third-party plugins.
             </p>
           </div>
         </div>

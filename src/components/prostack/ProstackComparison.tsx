@@ -11,9 +11,9 @@ const LEGACY_POINTS = [
 ];
 
 const PROSTACK_POINTS = [
-  "0 external plugins — all 8 domains natively compiled",
+  "0 external plugins, with all 8 domains natively compiled",
   "Sub-50ms TTFB global edge distribution out of the box",
-  "0% arbitrary revenue cuts — complete margin ownership",
+  "0% arbitrary revenue cuts, with complete margin ownership",
   "Atomic zero-downtime rollouts with continuous draft staging",
 ];
 

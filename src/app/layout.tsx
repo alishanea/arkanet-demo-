@@ -11,7 +11,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Arkanet Technologies | The Digital Innovation Company — Websites, Apps & Enterprise AI",
+  title: "Arkanet Technologies | The Digital Innovation Company: Websites, Apps & Enterprise AI",
   description:
     "The Digital Innovation Company. Arkanet Technologies blends AI, Cloud, IoT, and high-performance software engineering to build scalable digital solutions for enterprises and visionary leaders across Dubai, the UAE, and globally.",
   keywords: [

@@ -25,7 +25,7 @@ const FEATURED_PRESENTATION = [
   {
     id: "elixir-luxury-perfumery",
     category: "Luxury Fragrances",
-    title: "Elixir Beauty — Dubai Luxury Artistic Fragrances",
+    title: "Elixir Beauty: Dubai Luxury Artistic Fragrances",
     titleLine1: "Elixir Beauty",
     titleLine2: "Artistic Perfumery",
     description: "A Dubai fragrance boutique with curated collections, local delivery, and regional payments.",

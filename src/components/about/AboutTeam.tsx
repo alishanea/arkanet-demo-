@@ -14,7 +14,7 @@ export function AboutTeam() {
             One team, start to finish
           </h2>
           <p className="font-sans font-normal text-[#202B61]/80 text-sm sm:text-base leading-relaxed">
-            Arkanet is a team of engineers, designers, and strategists working across web, mobile, AI, and digital infrastructure — one cohesive team, not fragmented handoffs between disparate vendors.
+            Arkanet is a team of engineers, designers, and strategists working across web, mobile, AI, and digital infrastructure: one cohesive team, not fragmented handoffs between disparate vendors.
           </p>
         </div>
 

@@ -60,7 +60,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop",
     },
     logo: "/assets/images/prostack-logo-navy.png",
-    previewImage: "/assets/images/products/prostack-card.webp?v=7",
+    previewImage: "/assets/images/products/prostack-card.webp?v=8",
     screenshots: [
       "/assets/images/products/prostack-live-2-dashboard.webp",
       "/assets/images/products/prostack-live-3-themes.webp",
@@ -241,7 +241,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Analytics",
     tags: ["ANALYTICS", "STREAMING", "TELEMETRY"],
     tagline: "See how site performance affects sales",
-    description: "Metrics Studio shows how visitors move through your website—from browsing to checkout—alongside page load speeds and technical errors. It helps you understand why sales drop and fix what's slowing customers down.",
+    description: "Metrics Studio shows how visitors move through your website, from browsing to checkout, alongside page load speeds and technical errors. It helps you understand why sales drop and fix what's slowing customers down.",
     overview: "When orders dip, business owners often don't know if it's a marketing issue or a broken checkout button. Metrics Studio connects real-time visitor behavior with site performance in one clear dashboard. You can spot exactly where shoppers leave, get instant Slack or WhatsApp alerts when conversions drop, and export clean PDF reports for your team.",
     idealFor: ["E-commerce founders", "Growth & marketing teams", "Product & engineering leads"],
     developer: {
@@ -276,7 +276,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     category: "Developer Tools",
     tags: ["OPEN SOURCE", "CLI", "CORE WEB VITALS", "SEO"],
     tagline: "Check website quality before publishing",
-    description: "Validator CLI is a free tool that scans your website for slow-loading pages, broken links, missing Google search tags, and accessibility issues—giving you a clear checklist to fix before going live.",
+    description: "Validator CLI is a free tool that scans your website for slow-loading pages, broken links, missing Google search tags, and accessibility issues, giving you a clear checklist to fix before going live.",
     overview: "Even a small mistake like a missing page title or heavy image can hurt your Google ranking and drive away mobile visitors. Developers can run Validator CLI with a single command from their terminal or add it to their automated release checks. It scores your site against Google's Core Web Vitals and accessibility standards and outputs an easy-to-read report.",
     idealFor: ["Web developers & agencies", "SEO & QA specialists", "Teams launching new websites"],
     developer: {
@@ -351,7 +351,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     tags: ["SECURITY", "GIT", "OPEN SOURCE", "DEV TOOLS"],
     tagline: "Catch exposed credentials before committing code",
     description: "GitAudit Secret Scanner is a free security tool that checks your code for accidentally pasted passwords, API keys, and private tokens before they ever get uploaded to GitHub or shared repositories.",
-    overview: "One leaked API key in a code commit can expose company servers or customer data. GitAudit runs 100% offline on the developer's own computer—scanning both new changes and past commit history across 600+ token formats—and blocks risky commits before they happen, without sending your source code anywhere.",
+    overview: "One leaked API key in a code commit can expose company servers or customer data. GitAudit runs 100% offline on the developer's own computer, scanning both new changes and past commit history across 600+ token formats, and blocks risky commits before they happen, without sending your source code anywhere.",
     idealFor: ["Software developers", "Security & DevOps teams", "Open-source maintainers"],
     developer: {
       name: "Arkanet Security Engineering",
