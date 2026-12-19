@@ -93,9 +93,22 @@ export const ContactOffices: React.FC = () => {
                   </a>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[#202B61]/60 pt-1">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{loc.hours}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex items-center gap-1.5 text-[#202B61]/60">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{loc.hours}</span>
+                  </div>
+
+                  <a
+                    href={loc.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#202B61] hover:text-[#202B61]/70 transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#202B61]/60" />
+                    <span>View on Google Maps</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#202B61]/60" />
+                  </a>
                 </div>
               </div>
             </div>

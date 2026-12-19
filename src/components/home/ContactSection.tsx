@@ -341,9 +341,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ hideHeroHeader =
                       </a>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#202B61]/60 pt-0.5">
-                      <Clock className="w-3 h-3 text-[#202B61]/50" />
-                      <span>{loc.hours}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#202B61]/60">
+                        <Clock className="w-3 h-3 text-[#202B61]/50" />
+                        <span>{loc.hours}</span>
+                      </div>
+
+                      <a
+                        href={loc.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#202B61] hover:text-[#202B61]/70 transition-colors"
+                      >
+                        <MapPin className="w-3 h-3 text-[#202B61]/60" />
+                        <span>Google Maps</span>
+                        <ArrowUpRight className="w-3 h-3 text-[#202B61]/60" />
+                      </a>
                     </div>
                   </div>
                 </div>
