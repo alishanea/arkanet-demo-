@@ -121,8 +121,6 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
               "radial-gradient(ellipse 46% 30% at 50% 50%, rgba(246,247,251,0.72) 45%, transparent 100%)",
           }}
         />
-        {/* Seamless fade into white section below */}
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-white pointer-events-none" />
       </div>
 
       {/* ── PURE EDITORIAL HEADLINE & SUBTITLE (ZERO MICRO-ELEMENTS, ZERO WAVES, ZERO CLUTTER) ── */}
