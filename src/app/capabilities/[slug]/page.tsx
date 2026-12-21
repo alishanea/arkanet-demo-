@@ -42,11 +42,11 @@ export default function CapabilityDetailPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white overflow-x-hidden font-sans">
+    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white overflow-x-hidden font-sans pt-20 sm:pt-24 lg:pt-28">
       <ContactFormModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
 
-      {/* ── SECTION 1: HERO SECTION WITH DEDICATED CONTENT-CONNECTED BACKGROUND (OLD CONNECTED DESIGN) ── */}
-      <section className="relative w-full min-h-screen min-h-[100dvh] flex flex-col justify-center overflow-hidden bg-white text-[#202B61] pt-28 sm:pt-32 lg:pt-36 pb-24 sm:pb-28 lg:pb-32 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 text-left">
+      {/* ── SECTION 1: HERO SECTION WITH CLEAN WHITE BACKGROUND & FULL-VISIBILITY SHOWCASE ── */}
+      <section className="relative w-full flex flex-col justify-center overflow-hidden bg-white text-[#202B61] pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-14 lg:pb-16 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 text-left">
         {/* Dedicated Content-Connected Background Showcase Image */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-[62%] xl:w-[56%] z-0 overflow-hidden pointer-events-none select-none">
           <AnimatePresence mode="wait">
@@ -68,18 +68,21 @@ export default function CapabilityDetailPage() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Precision Gradient Blends: Keeps left text 100% readable while right image remains crisp & vivid */}
-          {/* Soft left wash so the headline always reads cleanly (image itself also fades via .hero-bg-blend) */}
-          <div className="absolute inset-0 pointer-events-none z-[1] hidden lg:block" style={{ background: "linear-gradient(to right, #fff 0%, rgba(255,255,255,0.92) 22%, rgba(255,255,255,0.6) 38%, rgba(255,255,255,0.2) 52%, rgba(255,255,255,0) 64%)" }} />
-          {/* Extra contrast guard on mobile so copy never clashes */}
+          {/* Precision Gradient Blends into white while keeping right image crisp & bright */}
+          <div
+            className="absolute inset-0 pointer-events-none z-[1] hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(to right, #fff 0%, rgba(255,255,255,0.92) 22%, rgba(255,255,255,0.6) 38%, rgba(255,255,255,0.2) 52%, rgba(255,255,255,0) 64%)",
+            }}
+          />
           <div className="absolute inset-0 bg-white/75 sm:bg-white/60 lg:hidden pointer-events-none z-[1]" />
         </div>
 
         {/* Foreground Content: Fill the screen width, Left Aligned to 1400px Grid (Flush with Logo) */}
         <div className="relative z-10 max-w-[1400px] mx-auto w-full my-auto text-left">
-          {/* Headline & Subtitle: Sized and formatted to guarantee clean 2-line rendering matching reference design */}
+          {/* Headline & Subtitle */}
           <div className="max-w-3xl lg:max-w-4xl xl:max-w-5xl text-left">
-            {/* Static Height Container: Guarantees button row never shifts vertically across practice tabs */}
             <div className="space-y-4 sm:space-y-5 flex flex-col justify-start min-h-[170px] sm:min-h-[190px] lg:min-h-[210px]">
               <h1 className="hero-h1 font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] xl:text-[52px] text-[#202B61] tracking-tight leading-[1.12]">
                 <span className="block lg:whitespace-nowrap">{data.title}</span>
@@ -87,7 +90,7 @@ export default function CapabilityDetailPage() {
               </h1>
 
               {data.subtitle && (
-                <p className={`hero-sub font-sans font-medium text-[#202B61] leading-relaxed ${heroSubtitleLayout}`}>
+                <p className={`hero-sub font-sans font-medium text-[#202B61]/85 leading-relaxed ${heroSubtitleLayout}`}>
                   {data.subtitle}
                 </p>
               )}
@@ -115,11 +118,10 @@ export default function CapabilityDetailPage() {
                     key={cap.slug}
                     href={`/capabilities/${cap.slug}`}
                     aria-current={isActive ? "page" : undefined}
-                    className={`shrink-0 whitespace-nowrap px-2.5 sm:px-2.5 xl:px-3 py-1.5 rounded-[4px] shadow-none text-[11px] sm:text-[11.5px] xl:text-xs font-semibold uppercase tracking-wide transition-all duration-200 ${
-                      isActive
-                        ? "bg-[#202B61] text-white border border-[#202B61]"
-                        : "bg-white text-[#202B61]/75 hover:text-[#202B61] border border-slate-200/90 hover:border-slate-300"
-                    }`}
+                    className={`shrink-0 whitespace-nowrap px-2.5 sm:px-2.5 xl:px-3 py-1.5 rounded-[4px] shadow-none text-[11px] sm:text-[11.5px] xl:text-xs font-semibold uppercase tracking-wide transition-all duration-200 ${isActive
+                      ? "bg-[#202B61] text-white border border-[#202B61]"
+                      : "bg-white/90 text-[#202B61]/80 hover:bg-white hover:text-[#202B61] border border-[#202B61]/15 hover:border-[#202B61]/30"
+                      }`}
                   >
                     {cap.name}
                   </Link>
@@ -177,7 +179,7 @@ export default function CapabilityDetailPage() {
       {/* ── SECTION 3: FEATURE ROWS WITH CLEAN ARCHITECTURAL CARD SEPARATION ── */}
       <section className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 border-t border-slate-200/80 text-left bg-white font-sans">
         <div className="max-w-[1400px] mx-auto space-y-8 sm:space-y-10 lg:space-y-12">
-          
+
           {/* Structured Section Header for Clear Context & Visual Buffer */}
           <div className="w-full border-b border-slate-200/80 pb-6 sm:pb-8">
             <div className="max-w-3xl space-y-3">

@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export const CapabilitiesHero: React.FC = () => {
   return (
-    <section className="relative w-full sm:min-h-screen sm:min-h-[100dvh] pt-24 sm:pt-32 lg:pt-36 pb-8 sm:pb-16 px-4 sm:px-8 lg:px-12 bg-white border-b border-slate-200/80 text-left select-none overflow-hidden font-sans flex flex-col justify-center">
+    <section className="relative w-full pt-10 sm:pt-12 lg:pt-14 pb-12 sm:pb-14 lg:pb-16 px-4 sm:px-8 lg:px-12 bg-white text-[#202B61] border-b border-slate-200/80 text-left select-none overflow-hidden font-sans flex flex-col justify-center">
       {/* ── CINEMATIC AMBIENT BACKGROUND ── */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
         <Image
@@ -35,7 +35,7 @@ export const CapabilitiesHero: React.FC = () => {
           <div className="pt-4 flex items-center gap-4">
             <a
               href="#practices"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#202B61] text-white font-heading font-bold text-sm tracking-wide shadow-md hover:bg-[#202B61] hover:shadow-lg transition-all duration-200"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#202B61] text-white font-heading font-bold text-sm tracking-wide shadow-md hover:bg-[#19224d] hover:shadow-lg transition-all duration-200"
             >
               Explore Practices
             </a>

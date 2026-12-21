@@ -377,19 +377,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
                   {renderColumn("Artificial Intelligence", aiItems)}
                   {renderColumn("Design & Growth", designItems)}
                 </div>
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#202B61]/60 font-prostack">
-                    Explore our full engineering, AI, and digital growth practices
-                  </span>
-                  <Link
-                    href="/capabilities"
-                    onClick={handleNavClick}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#202B61]/6 hover:bg-[#202B61] text-[#202B61] hover:text-white text-xs font-bold font-prostack transition-colors"
-                  >
-                    <span>View All Capabilities</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
               </motion.div>
             </div>
           )}
