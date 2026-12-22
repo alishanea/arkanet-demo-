@@ -21,7 +21,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     key: "understand",
     stepNumber: "01",
     title: "Understand",
-    body: "We listen closely to your commercial objectives, technical constraints, and key user outcomes before writing any line of code.",
+    body: "We listen closely to your commercial objectives, technical constraints, and key user outcomes before writing code.",
     image: "/assets/images/process-understand.jpg",
     deliverables: [
       "Goals & Scope Baseline",
@@ -33,7 +33,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     key: "architect",
     stepNumber: "02",
     title: "Architect",
-    body: "We translate your goals into a definitive technical roadmap with scope, component hierarchy, and systems architecture decisions made upfront.",
+    body: "We translate your goals into a clear technical roadmap with scope, component hierarchy, and architecture decided upfront.",
     image: "/assets/images/process-architect.jpg",
     deliverables: [
       "Interactive Wireframes",
@@ -45,7 +45,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     key: "deliver",
     stepNumber: "03",
     title: "Deliver",
-    body: "Our engineering team executes with transparent two-week sprints, continuous integration, and rigorous automated quality assurance.",
+    body: "Our engineering team executes with transparent two-week sprints, continuous integration, and automated quality assurance.",
     image: "/assets/images/process-deliver.jpg",
     deliverables: [
       "Live Preview Builds",
