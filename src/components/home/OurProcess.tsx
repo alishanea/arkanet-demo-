@@ -94,12 +94,12 @@ const ProcessCard: React.FC<{ step: ProcessStep; index: number; total: number }>
     >
       <motion.div
         style={isMobile ? undefined : { scale: cardScale }}
-        className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-4 sm:gap-6 lg:gap-10 xl:gap-12 items-center rounded-[4px] bg-white text-[#202B61] p-4 sm:p-10 lg:p-12 border border-slate-200/90 max-sm:shadow-[0_2px_10px_rgba(32,43,97,0.04)] shadow-none origin-top"
+        className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-5 sm:gap-6 lg:gap-10 xl:gap-12 items-center rounded-[4px] bg-white text-[#202B61] p-5 sm:p-10 lg:p-12 border border-slate-200/90 max-sm:shadow-[0_2px_10px_rgba(32,43,97,0.04)] shadow-none origin-top"
       >
         {/* Left Column (Below image on mobile, left on desktop) */}
         <motion.div
           style={{ y: textY }}
-          className="flex flex-col justify-between space-y-3 sm:space-y-7"
+          className="flex flex-col justify-between space-y-4 sm:space-y-7"
         >
           {/* Top: Large Step Number (sm+ only; inline next to title on mobile) */}
           <div className="hidden sm:block">
@@ -109,26 +109,26 @@ const ProcessCard: React.FC<{ step: ProcessStep; index: number; total: number }>
           </div>
 
           {/* Title & Description */}
-          <div className="space-y-1.5 sm:space-y-3">
+          <div className="space-y-2 sm:space-y-3">
             <h3 className="process-card-title text-[#202B61] flex items-baseline gap-2.5 sm:block">
               <span className="sm:hidden font-heading text-lg font-extrabold text-[#202B61]/30 select-none leading-none tracking-tight">
                 {step.stepNumber}
               </span>
               <span>{step.title}</span>
             </h3>
-            <p className="section-desc max-w-xl lg:max-w-2xl max-sm:text-[13px] max-sm:leading-[1.55] max-sm:line-clamp-3">
+            <p className="section-desc max-w-xl lg:max-w-2xl max-sm:text-[13.5px] max-sm:leading-[1.6]">
               {step.body}
             </p>
           </div>
 
           {/* Key Deliverables Section (Compact hairline dividers on mobile, 3-col divider strip on sm+) */}
-          <div className="pt-2 sm:pt-5 max-sm:border-t max-sm:border-slate-200/80">
+          <div className="pt-3 sm:pt-5 max-sm:border-t max-sm:border-slate-200/80">
             <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 sm:pt-1">
               {step.deliverables.map((item, itemIdx) => {
                 return (
                   <div
                     key={itemIdx}
-                    className={`flex items-center py-2 sm:py-0 ${
+                    className={`flex items-center py-2.5 sm:py-0 ${
                       itemIdx === 0
                         ? "sm:pr-4 lg:pr-6 max-sm:pt-0"
                         : itemIdx === 1
