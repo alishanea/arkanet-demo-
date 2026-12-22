@@ -94,7 +94,7 @@ const ProcessCard: React.FC<{ step: ProcessStep; index: number; total: number }>
     >
       <motion.div
         style={{ scale: cardScale }}
-        className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-5 sm:gap-6 lg:gap-10 xl:gap-12 items-center rounded-[4px] bg-white text-[#202B61] p-5 sm:p-10 lg:p-12 border border-slate-200/90 max-sm:shadow-[0_2px_10px_rgba(32,43,97,0.04)] shadow-none origin-top"
+        className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-5 sm:gap-6 lg:gap-10 xl:gap-12 items-center rounded-[4px] bg-white text-[#202B61] p-5 sm:p-10 lg:p-12 border border-slate-200/90 shadow-none origin-top"
       >
         {/* Left Column (Below image on mobile, left on desktop) */}
         <motion.div
