@@ -31,8 +31,8 @@ export const Footer: React.FC<FooterProps> = ({
         {!hideTopColumns && showAddresses && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-8 sm:pb-10 text-left">
             
-            {/* Column 1: Brand & Global Reach (Span 4) */}
-            <div className="lg:col-span-4 space-y-4">
+            {/* Column 1: Brand & Global Reach (Span 3) */}
+            <div className="lg:col-span-3 space-y-4">
               <Link href="/" className="inline-flex items-center gap-2.5 font-display font-black text-xl text-white tracking-tight hover:opacity-85 transition-opacity">
                 <img
                   src="/assets/images/arkanet-icon-dark.png"
@@ -122,6 +122,9 @@ export const Footer: React.FC<FooterProps> = ({
               <div className="grid grid-cols-2 gap-4 md:block md:space-y-4">
                 {/* India Office */}
                 <div className="space-y-1 text-xs sm:text-sm text-slate-300">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
+                    India
+                  </p>
                   <p className="leading-relaxed text-xs sm:text-sm text-slate-300">
                     Room No. 227K, Benny Complex,<br />
                     Kelakam, Kannur, Kerala 670674, India
@@ -138,6 +141,9 @@ export const Footer: React.FC<FooterProps> = ({
 
                 {/* Dubai Office */}
                 <div className="space-y-1 text-xs sm:text-sm text-slate-300 md:pt-2 md:border-t md:border-white/10">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/60">
+                    Dubai, UAE
+                  </p>
                   <p className="leading-relaxed text-xs sm:text-sm text-slate-300">
                     Arkanet Technologies LLC<br />
                     Suite 308, Capital Golden Tower,<br />
@@ -158,8 +164,8 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
             </div>
 
-            {/* Column 4: Start a Project (Span 2) */}
-            <div className="lg:col-span-2 space-y-3">
+            {/* Column 4: Start a Project (Span 3) */}
+            <div className="lg:col-span-3 space-y-3">
               <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-white">
                 Engage
               </h4>
@@ -171,28 +177,28 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onOpenBooking}
-                  className="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-[#202B61] text-xs font-bold py-2.5 px-4 rounded-[4px] transition-all shadow-sm hover:shadow-md cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-[#202B61] text-xs font-bold py-2.5 px-4 rounded-[4px] whitespace-nowrap transition-all shadow-sm hover:shadow-md cursor-pointer"
                 >
                   <span>Submit a Brief</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#202B61]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#202B61] shrink-0" />
                 </button>
 
                 <a
                   href="https://wa.me/919074104372?text=Hi%20Arkanet%20Team,%20I'd%20like%20to%20discuss%20a%20project!"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 text-white text-xs font-bold py-2.5 px-4 rounded-[4px] border border-white/15 transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 text-white text-xs font-bold py-2.5 px-4 rounded-[4px] border border-white/15 whitespace-nowrap transition-all cursor-pointer"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                   <span>WhatsApp Chat</span>
                 </a>
               </div>
 
-              <div className="pt-1 space-y-1">
-                <a href="mailto:sales@arkanet.ae" className="text-xs font-semibold text-slate-200 hover:text-white hover:underline block transition-colors">
+              <div className="pt-1 grid grid-cols-2 gap-2.5 md:block md:space-y-1">
+                <a href="mailto:sales@arkanet.ae" className="text-xs font-semibold text-slate-200 hover:text-white hover:underline block whitespace-nowrap transition-colors">
                   sales@arkanet.ae (UAE)
                 </a>
-                <a href="mailto:info@arkanet.in" className="text-xs font-semibold text-slate-300 hover:text-white hover:underline block transition-colors">
+                <a href="mailto:info@arkanet.in" className="text-xs font-semibold text-slate-300 hover:text-white hover:underline block whitespace-nowrap transition-colors">
                   info@arkanet.in (India)
                 </a>
               </div>

@@ -21,7 +21,7 @@ const STATEMENTS: CapabilityItem[] = [
     id: "applied-ai",
     titleLine1: "Artificial Intelligence &",
     titleLine2: "Machine Learning",
-    desc: "Harness predictive models, intelligent virtual agents, and automated data pipelines engineered to optimize enterprise operations.",
+    desc: "Harness predictive models, virtual agents, and automated data pipelines built to optimize enterprise operations.",
     href: "/capabilities/applied-ai-ml",
     renderIcon: () => (
       <svg
@@ -50,7 +50,7 @@ const STATEMENTS: CapabilityItem[] = [
     id: "ar-vr-metaverse",
     titleLine1: "AR/VR & Metaverse",
     titleLine2: "Development",
-    desc: "Architect immersive 3D digital environments, spatial reality applications, and secure blockchain systems built to elevate engagement.",
+    desc: "Architect immersive 3D environments, spatial reality apps, and secure blockchain systems built for engagement.",
     href: "/capabilities/ecommerce-shopify-development",
     renderIcon: () => (
       <svg
@@ -77,7 +77,7 @@ const STATEMENTS: CapabilityItem[] = [
     id: "cloud-devops",
     titleLine1: "Cloud Solutions &",
     titleLine2: "Infrastructure",
-    desc: "Deploy resilient cloud architectures, continuous CI/CD pipelines, and robust cybersecurity engineered for high availability and uptime.",
+    desc: "Deploy resilient cloud architectures, CI/CD pipelines, and robust cybersecurity built for high availability.",
     href: "/capabilities/cloud-devops-hosting",
     renderIcon: () => (
       <svg
@@ -138,7 +138,7 @@ export const AgencyStatement: React.FC<AgencyStatementProps> = ({ onOpenBooking 
               </div>
 
               {/* Description */}
-              <p className="font-sans font-normal text-[13px] md:text-[14.5px] text-white/75 leading-[1.55] md:leading-[1.65] mt-2 md:mt-2.5 max-md:line-clamp-3 text-pretty">
+              <p className="font-sans font-normal text-[13px] md:text-[14.5px] text-white/75 leading-[1.55] md:leading-[1.65] mt-2 md:mt-2.5 text-pretty">
                 {item.desc}
               </p>
             </Link>
