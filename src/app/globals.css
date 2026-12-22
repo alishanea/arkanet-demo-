@@ -368,7 +368,7 @@ main > section#projects { padding-top: clamp(6.5rem, 9vw, 7.5rem) !important; }
   main > section#home,
   main > section#contact-hero,
   main > section#about-hero {
-    padding-top: clamp(6.75rem, 11vw, 9rem) !important;
+    padding-top: clamp(7.5rem, 12vw, 9.5rem) !important;
     padding-bottom: clamp(3.25rem, 6vw, 5.5rem) !important;
     height: auto !important;
     min-height: 0 !important;
