@@ -406,34 +406,34 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="mobile-menu-drawer fixed inset-x-0 top-[64px] sm:top-[74px] z-40 px-3 sm:px-4 lg:hidden pointer-events-auto font-prostack"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="mobile-menu-drawer fixed inset-x-0 top-[78px] sm:top-[84px] z-40 px-4 sm:px-6 lg:hidden pointer-events-auto font-prostack"
           >
-            <div className="bg-white/98 backdrop-blur-2xl border border-slate-200/90 shadow-2xl rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-3 sm:space-y-4 max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain font-prostack">
+            <div className="max-w-lg mx-auto bg-white border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(32,43,97,0.2)] rounded-2xl p-4 sm:p-5 space-y-3 max-h-[calc(100dvh-96px)] overflow-y-auto overscroll-contain font-prostack">
               <div className="flex flex-col space-y-1">
                 <Link
                   href="/"
                   onClick={handleHomeClick}
-                  className={`px-3.5 py-2.5 rounded-xl font-extrabold text-sm font-prostack transition-colors ${
-                    isHomeActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-[#202B61]/5"
+                  className={`px-3.5 py-2.5 rounded-lg font-bold text-sm font-prostack transition-colors ${
+                    isHomeActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-slate-50"
                   }`}
                 >
                   Home
                 </Link>
 
-                {/* Capabilities Expandable Section with Full Sub Capabilities */}
-                <div className="rounded-xl overflow-hidden transition-colors border border-slate-200/80 bg-slate-50/50">
+                {/* Capabilities Expandable Section */}
+                <div className={`rounded-lg overflow-hidden transition-colors ${mobileCapabilitiesOpen ? "border border-slate-200/80 bg-slate-50/40" : ""}`}>
                   <div className="flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => setMobileCapabilitiesOpen(!mobileCapabilitiesOpen)}
-                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-extrabold text-sm font-prostack transition-colors select-none cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg font-bold text-sm font-prostack transition-colors select-none cursor-pointer ${
                         isCapabilitiesActive
                           ? "bg-[#202B61] text-white"
-                          : "text-[#202B61] hover:bg-[#202B61]/5"
+                          : "text-[#202B61] hover:bg-slate-50"
                       }`}
                     >
                       <span>Capabilities &amp; Services</span>
@@ -456,15 +456,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
                         className="overflow-hidden bg-white border-t border-slate-100"
                       >
                         <div className="pt-2.5 pb-2.5 px-2 space-y-3.5">
-                          {/* Direct All Capabilities Link */}
-                          <Link
-                            href="/capabilities"
-                            onClick={handleNavClick}
-                            className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#202B61]/5 hover:bg-[#202B61]/10 text-xs font-bold text-[#202B61] transition-colors"
-                          >
-                            <span>Explore All Disciplines Overview</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[#202B61]" />
-                          </Link>
 
                           {/* 1. Engineering Pillar */}
                           <div className="space-y-1">
@@ -556,8 +547,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
                 <Link
                   href="/work"
                   onClick={handleNavClick}
-                  className={`px-3.5 py-2.5 rounded-xl font-extrabold text-sm font-prostack transition-colors ${
-                    isWorkActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-[#202B61]/5"
+                  className={`px-3.5 py-2.5 rounded-lg font-bold text-sm font-prostack transition-colors ${
+                    isWorkActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-slate-50"
                   }`}
                 >
                   Works &amp; Case Studies
@@ -565,8 +556,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
                 <Link
                   href="/about"
                   onClick={handleNavClick}
-                  className={`px-3.5 py-2.5 rounded-xl font-extrabold text-sm font-prostack transition-colors ${
-                    isAboutActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-[#202B61]/5"
+                  className={`px-3.5 py-2.5 rounded-lg font-bold text-sm font-prostack transition-colors ${
+                    isAboutActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-slate-50"
                   }`}
                 >
                   About Us
@@ -574,42 +565,40 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
                 <Link
                   href="/contact"
                   onClick={handleNavClick}
-                  className={`px-3.5 py-2.5 rounded-xl font-extrabold text-sm font-prostack transition-colors ${
-                    isContactActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-[#202B61]/5"
+                  className={`px-3.5 py-2.5 rounded-lg font-bold text-sm font-prostack transition-colors ${
+                    isContactActive ? "bg-[#202B61] text-white" : "text-[#202B61] hover:bg-slate-50"
                   }`}
                 >
                   Contact
                 </Link>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 space-y-2 pb-2">
+              <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
                 <a
                   href="https://prostack.arkanet.ae/"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleNavClick}
-                  className="prostack-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-prostack font-extrabold text-xs bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#202B61] transition-colors"
+                  className="prostack-btn w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg font-prostack font-extrabold text-xs bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[#202B61] transition-colors"
                 >
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="/assets/images/prostack-logo-navy.png"
-                      alt="Prostack Platform"
-                      className="h-3.5 w-auto object-contain"
-                    />
-                    <span className="inline-flex items-center px-1.5 py-[0.5px] rounded-full border border-[#D61F28] bg-white text-[#D61F28] text-[6.5px] font-bold uppercase tracking-wider leading-none shadow-2xs font-prostack">
-                      NEW
-                    </span>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#202B61]" />
+                  <img
+                    src="/assets/images/prostack-logo-navy.png"
+                    alt="Prostack Platform"
+                    className="h-3.5 w-auto object-contain"
+                  />
+                  <span className="inline-flex items-center px-1.5 py-[0.5px] rounded-full border border-[#D61F28] bg-white text-[#D61F28] text-[6.5px] font-bold uppercase tracking-wider leading-none font-prostack">
+                    NEW
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#202B61] shrink-0" />
                 </a>
 
                 <Link
                   href="/products"
                   onClick={handleNavClick}
-                  className="w-full flex items-center justify-center gap-2 bg-[#202B61] text-white py-3 rounded-full font-extrabold text-sm font-prostack shadow-md active:scale-[0.98] transition-transform"
+                  className="w-full flex items-center justify-center gap-1.5 bg-[#202B61] hover:bg-[#19224d] text-white py-2.5 px-3 rounded-lg font-extrabold text-sm font-prostack shadow-sm active:scale-[0.98] transition-all"
                 >
                   <span>Products</span>
-                  <ArrowUpRight className="w-4 h-4 text-white" />
+                  <ArrowUpRight className="w-4 h-4 text-white shrink-0" />
                 </Link>
               </div>
             </div>

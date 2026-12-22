@@ -89,51 +89,54 @@ const ProcessCard: React.FC<{ step: ProcessStep; index: number; total: number }>
   return (
     <div
       ref={containerRef}
-      className="sticky transition-all duration-300"
-      style={{ top: isMobile ? `calc(4rem + ${index * 0.75}rem)` : `calc(5.5rem + ${index * 1.5}rem)` }}
+      className="sm:sticky transition-all duration-300"
+      style={isMobile ? undefined : { top: `calc(5.5rem + ${index * 1.5}rem)` }}
     >
       <motion.div
-        style={{ scale: cardScale }}
-        className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-6 lg:gap-10 xl:gap-12 items-center rounded-[4px] bg-white text-[#202B61] p-6 sm:p-10 lg:p-12 border border-slate-200/90 shadow-none origin-top"
+        style={isMobile ? undefined : { scale: cardScale }}
+        className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-4 sm:gap-6 lg:gap-10 xl:gap-12 items-center rounded-[4px] bg-white text-[#202B61] p-4 sm:p-10 lg:p-12 border border-slate-200/90 max-sm:shadow-[0_2px_10px_rgba(32,43,97,0.04)] shadow-none origin-top"
       >
-        {/* Left Column */}
+        {/* Left Column (Below image on mobile, left on desktop) */}
         <motion.div
           style={{ y: textY }}
-          className="flex flex-col justify-between space-y-5 sm:space-y-7"
+          className="flex flex-col justify-between space-y-3 sm:space-y-7"
         >
-          {/* Top: Large Step Number */}
-          <div>
+          {/* Top: Large Step Number (sm+ only; inline next to title on mobile) */}
+          <div className="hidden sm:block">
             <span className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#202B61]/25 select-none leading-none tracking-tight block">
               {step.stepNumber}
             </span>
           </div>
 
-          {/* Title & Description (Exact 18 words each) */}
-          <div className="space-y-2 sm:space-y-3">
-            <h3 className="process-card-title text-[#202B61]">
-              {step.title}
+          {/* Title & Description */}
+          <div className="space-y-1.5 sm:space-y-3">
+            <h3 className="process-card-title text-[#202B61] flex items-baseline gap-2.5 sm:block">
+              <span className="sm:hidden font-heading text-lg font-extrabold text-[#202B61]/30 select-none leading-none tracking-tight">
+                {step.stepNumber}
+              </span>
+              <span>{step.title}</span>
             </h3>
-            <p className="section-desc max-w-xl lg:max-w-2xl">
+            <p className="section-desc max-w-xl lg:max-w-2xl max-sm:text-[13px] max-sm:leading-[1.55] max-sm:line-clamp-3">
               {step.body}
             </p>
           </div>
 
-          {/* Key Deliverables Section (Guaranteed Single-Line Symmetry) */}
-          <div className="space-y-3.5 pt-3 sm:pt-5">
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 pt-1">
+          {/* Key Deliverables Section (Compact hairline dividers on mobile, 3-col divider strip on sm+) */}
+          <div className="pt-2 sm:pt-5 max-sm:border-t max-sm:border-slate-200/80">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 sm:pt-1">
               {step.deliverables.map((item, itemIdx) => {
                 return (
                   <div
                     key={itemIdx}
-                    className={`flex items-center py-2.5 sm:py-0 ${
+                    className={`flex items-center py-2 sm:py-0 ${
                       itemIdx === 0
-                        ? "sm:pr-4 lg:pr-6 first:pt-0"
+                        ? "sm:pr-4 lg:pr-6 max-sm:pt-0"
                         : itemIdx === 1
                         ? "sm:px-4 lg:px-6"
-                        : "sm:pl-4 lg:pl-6 last:pb-0"
+                        : "sm:pl-4 lg:pl-6 max-sm:pb-0"
                     }`}
                   >
-                    <span className="font-sans text-xs sm:text-[13px] lg:text-sm font-semibold text-[#202B61] leading-none tracking-tight whitespace-nowrap overflow-hidden text-ellipsis block">
+                    <span className="font-sans text-xs sm:text-[13px] lg:text-sm font-semibold text-[#202B61] leading-snug sm:leading-none tracking-tight whitespace-nowrap overflow-hidden text-ellipsis block">
                       {item}
                     </span>
                   </div>
@@ -143,8 +146,8 @@ const ProcessCard: React.FC<{ step: ProcessStep; index: number; total: number }>
           </div>
         </motion.div>
 
-        {/* Right Column: Image */}
-        <div className="relative aspect-[16/11] lg:aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-slate-100 border border-slate-200/80">
+        {/* Right Column: Image (Top on mobile, right on desktop) */}
+        <div className="order-first lg:order-last relative aspect-[16/9] sm:aspect-[16/11] lg:aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-slate-100 border border-slate-200/80">
           <img
             src={step.image}
             alt={step.title}

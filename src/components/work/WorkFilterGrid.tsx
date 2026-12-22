@@ -24,31 +24,31 @@ export const WorkFilterGrid: React.FC = () => {
 
   const selectedProjectDetails = selectedProject
     ? {
-        ...selectedProject,
-        aspectX: 16,
-        aspectY: 10,
-        outerImage: selectedProject.outerImage || selectedProject.image,
-        innerImage: selectedProject.innerImage || selectedProject.image,
-        gallery: selectedProject.gallery || PROJECT_DETAILS_MAP[selectedProject.id]?.gallery,
-        liveUrl: selectedProject.liveUrl || PROJECT_DETAILS_MAP[selectedProject.id]?.liveUrl,
-        detail: PROJECT_DETAILS_MAP[selectedProject.id] || {
-          client: selectedProject.title,
-          year: selectedProject.year,
-          services: selectedProject.services || [],
-          overview: selectedProject.description,
-          impact: [],
-          techStack: [],
-        },
-      }
+      ...selectedProject,
+      aspectX: 16,
+      aspectY: 10,
+      outerImage: selectedProject.outerImage || selectedProject.image,
+      innerImage: selectedProject.innerImage || selectedProject.image,
+      gallery: selectedProject.gallery || PROJECT_DETAILS_MAP[selectedProject.id]?.gallery,
+      liveUrl: selectedProject.liveUrl || PROJECT_DETAILS_MAP[selectedProject.id]?.liveUrl,
+      detail: PROJECT_DETAILS_MAP[selectedProject.id] || {
+        client: selectedProject.title,
+        year: selectedProject.year,
+        services: selectedProject.services || [],
+        overview: selectedProject.description,
+        impact: [],
+        techStack: [],
+      },
+    }
     : null;
 
   return (
-    <section id="projects" className="relative w-full pt-8 pb-14 sm:py-16 lg:py-20 px-4 sm:px-8 lg:px-12 bg-white border-b border-slate-200/80 text-left select-none font-sans scroll-mt-20">
+    <section id="projects" className="relative w-full pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-28 lg:pb-20 px-4 sm:px-8 lg:px-12 bg-white border-b border-slate-200/80 text-left select-none font-sans scroll-mt-20">
       <div className="max-w-[1400px] w-full mx-auto space-y-8 sm:space-y-10">
-        
-        {/* ── TOP CONTROLS: Category Filter Tabs + View Mode Toggle ── */}
-        <div className="w-full flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
-          
+
+        {/* ── TOP CONTROLS: Category Filter Tabs + View Mode Toggle (Tablet/Desktop only) ── */}
+        <div className="hidden sm:flex w-full flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
+
           {/* Category Filter Pills with Item Count */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             {WORK_CATEGORIES.map((cat) => {
@@ -63,17 +63,15 @@ export const WorkFilterGrid: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 outline-none focus:outline-none select-none ${
-                    isActive
-                      ? "bg-[#202B61] text-white shadow-none"
-                      : "bg-white text-[#202B61]/80 hover:text-[#202B61] border border-slate-200/90 hover:border-slate-300"
-                  }`}
+                  className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-2 outline-none focus:outline-none select-none ${isActive
+                    ? "bg-[#202B61] text-white shadow-none"
+                    : "bg-white text-[#202B61]/80 hover:text-[#202B61] border border-slate-200/90 hover:border-slate-300"
+                    }`}
                 >
                   <span>{cat}</span>
                   <span
-                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                      isActive ? "bg-white/20 text-white" : "bg-slate-100 text-[#202B61]/70"
-                    }`}
+                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-slate-100 text-[#202B61]/70"
+                      }`}
                   >
                     {count}
                   </span>
@@ -88,11 +86,10 @@ export const WorkFilterGrid: React.FC = () => {
               type="button"
               onClick={() => setViewMode("detailed")}
               aria-label="Detailed List View"
-              className={`p-1.5 sm:p-2 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold select-none ${
-                viewMode === "detailed"
-                  ? "bg-[#202B61] text-white"
-                  : "text-[#202B61]/70 hover:text-[#202B61] hover:bg-slate-50"
-              }`}
+              className={`p-1.5 sm:p-2 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold select-none ${viewMode === "detailed"
+                ? "bg-[#202B61] text-white"
+                : "text-[#202B61]/70 hover:text-[#202B61] hover:bg-slate-50"
+                }`}
               title="Detailed List View"
             >
               <List className="w-4 h-4" />
@@ -102,11 +99,10 @@ export const WorkFilterGrid: React.FC = () => {
               type="button"
               onClick={() => setViewMode("compact")}
               aria-label="Compact Grid View"
-              className={`p-1.5 sm:p-2 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold select-none ${
-                viewMode === "compact"
-                  ? "bg-[#202B61] text-white"
-                  : "text-[#202B61]/70 hover:text-[#202B61] hover:bg-slate-50"
-              }`}
+              className={`p-1.5 sm:p-2 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-semibold select-none ${viewMode === "compact"
+                ? "bg-[#202B61] text-white"
+                : "text-[#202B61]/70 hover:text-[#202B61] hover:bg-slate-50"
+                }`}
               title="Compact Grid View"
             >
               <LayoutGrid className="w-4 h-4" />
@@ -135,12 +131,12 @@ export const WorkFilterGrid: React.FC = () => {
                 <article
                   key={project.id}
                   onClick={() => setSelectedProject(project)}
-                  className="group relative rounded-xl bg-white border border-slate-200/90 transition-all duration-300 p-5 sm:p-6 lg:p-7 cursor-pointer overflow-hidden text-left shadow-none select-none w-full"
+                  className="group relative rounded-[4px] sm:rounded-xl bg-white border border-slate-200/90 transition-all duration-300 p-4 sm:p-6 lg:p-7 cursor-pointer overflow-hidden text-left shadow-none select-none w-full"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
 
                     {/* Left Side: Thumbnail Preview */}
-                    <div className="lg:col-span-4 relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70 shrink-0">
+                    <div className="lg:col-span-4 relative aspect-[16/10] w-full rounded-[4px] sm:rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70 shrink-0">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -153,7 +149,7 @@ export const WorkFilterGrid: React.FC = () => {
 
                     {/* Right Side: Editorial Metadata & Description */}
                     <div className="lg:col-span-8 flex flex-col justify-between space-y-3">
-                      
+
                       {/* Meta Row: Category & Year */}
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-semibold text-[#202B61] text-[11px] uppercase tracking-wider">
@@ -171,7 +167,7 @@ export const WorkFilterGrid: React.FC = () => {
                           <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 group-hover:text-[#202B61] transition-transform duration-200 group-hover:scale-125 shrink-0" />
                         </div>
 
-                        <p className="font-sans text-sm text-[#202B61]/85 font-normal leading-relaxed max-w-2xl line-clamp-2">
+                        <p className="font-sans text-[13px] sm:text-sm text-[#202B61]/80 sm:text-[#202B61]/85 font-normal leading-[1.55] sm:leading-relaxed max-w-2xl line-clamp-2">
                           {project.description}
                         </p>
                       </div>
@@ -181,7 +177,7 @@ export const WorkFilterGrid: React.FC = () => {
                         {techChips.map((tech, tIdx) => (
                           <span
                             key={tIdx}
-                            className="font-sans text-[10px] sm:text-[11px] font-medium text-[#202B61]/80 bg-slate-100/80 px-2 py-0.5 rounded-md"
+                            className="font-sans text-[10px] sm:text-[11px] font-medium text-[#202B61]/80 bg-slate-100/80 px-2 py-0.5 rounded-[4px] sm:rounded-md"
                           >
                             {tech}
                           </span>

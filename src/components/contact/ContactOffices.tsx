@@ -5,7 +5,7 @@ import { OFFICE_LOCATIONS } from "@/lib/contactData";
 export const ContactOffices: React.FC = () => {
   return (
     <section className="relative w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 bg-[#F8FAFC] border-b border-slate-200/90 text-left select-none overflow-hidden font-sans">
-      <div className="max-w-[1400px] mx-auto space-y-10 sm:space-y-12">
+      <div className="max-w-[1400px] mx-auto space-y-6 sm:space-y-12">
         {/* Section Header */}
         <div className="w-full text-left space-y-2 max-w-3xl">
           <p className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#202B61]/70">

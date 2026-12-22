@@ -76,7 +76,7 @@ export default function CapabilityDetailPage() {
                 "linear-gradient(to right, #fff 0%, rgba(255,255,255,0.92) 22%, rgba(255,255,255,0.6) 38%, rgba(255,255,255,0.2) 52%, rgba(255,255,255,0) 64%)",
             }}
           />
-          <div className="absolute inset-0 bg-white/75 sm:bg-white/60 lg:hidden pointer-events-none z-[1]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/75 lg:hidden pointer-events-none z-[1]" />
         </div>
 
         {/* Foreground Content: Fill the screen width, Left Aligned to 1400px Grid (Flush with Logo) */}
@@ -97,9 +97,9 @@ export default function CapabilityDetailPage() {
             </div>
           </div>
 
-          {/* Quick Capability Practice Switcher */}
-          <div className="pt-4 sm:pt-5 lg:pt-6 overflow-x-auto no-scrollbar w-full max-w-full">
-            <div className="flex items-center flex-nowrap gap-1.5 sm:gap-2 xl:gap-2.5 w-max">
+          {/* Quick Capability Practice Switcher (Desktop/Tablet only) */}
+          <div className="hidden sm:block pt-4 sm:pt-5 lg:pt-6 w-full max-w-full">
+            <div className="flex items-center flex-wrap xl:flex-nowrap gap-1.5 sm:gap-2 xl:gap-2.5 w-full">
               {[
                 { name: "Web & SaaS", slug: "website-development" },
                 { name: "CRM", slug: "crm" },
@@ -146,27 +146,28 @@ export default function CapabilityDetailPage() {
             </div>
           </div>
 
-          {/* 4-Column Open Editorial Structure (Cisco-Inspired Minimalist Architecture) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 items-start">
+          {/* 4-Column Open Editorial Structure (4px box cards on mobile, stacked on sm+) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-sm:gap-3 sm:gap-10 lg:gap-12 items-start">
             {data.highlights.map((item, idx) => {
               const IconComp = (LucideIcons as Record<string, any>)[item.icon] || LucideIcons.Award;
               return (
                 <div
                   key={idx}
-                  className="flex flex-col text-left space-y-3 sm:space-y-3.5"
+                  className="flex flex-col text-left max-sm:p-4 max-sm:rounded-[4px] max-sm:border max-sm:border-slate-200/90 max-sm:bg-slate-50/60 sm:space-y-3.5"
                 >
-                  {/* Clean Frameless Icon */}
-                  <div className="text-[#202B61] shrink-0">
-                    <IconComp className="w-9 h-9 sm:w-10 sm:h-10 stroke-[1.4]" />
+                  {/* Icon + Title (inline on mobile, stacked on sm+) */}
+                  <div className="max-sm:flex max-sm:items-center max-sm:gap-3 sm:space-y-3.5">
+                    <div className="max-sm:w-9 max-sm:h-9 max-sm:rounded-[4px] max-sm:bg-white max-sm:border max-sm:border-slate-200/80 max-sm:flex max-sm:items-center max-sm:justify-center text-[#202B61] shrink-0">
+                      <IconComp className="w-4 h-4 sm:w-10 sm:h-10 stroke-[1.6] sm:stroke-[1.4]" />
+                    </div>
+
+                    <h4 className="font-heading font-bold text-[16px] sm:text-[19px] text-[#202B61] leading-snug tracking-tight sm:pt-1">
+                      {item.title}
+                    </h4>
                   </div>
 
-                  {/* Title */}
-                  <h4 className="font-heading font-bold text-lg sm:text-[19px] text-[#202B61] leading-snug tracking-tight pt-1">
-                    {item.title}
-                  </h4>
-
                   {/* Description */}
-                  <p className="font-sans text-sm sm:text-[14.5px] text-[#202B61]/80 font-normal leading-relaxed">
+                  <p className="font-sans text-[13.5px] sm:text-[14.5px] text-[#202B61]/80 font-normal leading-relaxed max-sm:mt-2.5">
                     {item.desc}
                   </p>
                 </div>

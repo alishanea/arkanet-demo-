@@ -73,28 +73,32 @@ export const HomeProstackSection: React.FC<HomeProstackSectionProps> = () => {
           </p>
         </div>
 
-        {/* ── 3 CLEAN OPEN EDITORIAL COLUMNS (EXACT 4-LINE BALANCED FLOW & EQUAL WORD COUNT) ── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 text-left pt-2">
+        {/* ── 3 CLEAN OPEN EDITORIAL COLUMNS (4PX BOX CARDS ON MOBILE, FRAMELESS ON DESKTOP) ── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 max-md:gap-3 md:gap-10 lg:gap-12 text-left pt-2">
           {PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <div key={idx} className="flex flex-col justify-between">
+              <div
+                key={idx}
+                className="flex flex-col justify-between max-md:p-4 max-md:rounded-[4px] max-md:border max-md:border-slate-200/90 max-md:bg-slate-50/60"
+              >
                 <div>
-                  {/* Clean Line Icon */}
-                  <div className="text-[#202B61] mb-4 sm:mb-5">
-                    <Icon className="w-8 h-8 stroke-[1.5]" />
+                  {/* Icon + Title (inline on mobile, stacked on md+) */}
+                  <div className="max-md:flex max-md:items-center max-md:gap-3">
+                    <div className="max-md:w-9 max-md:h-9 max-md:rounded-[4px] max-md:bg-white max-md:border max-md:border-slate-200/80 max-md:flex max-md:items-center max-md:justify-center max-md:shrink-0 text-[#202B61] md:mb-5">
+                      <Icon className="w-4 h-4 md:w-8 md:h-8 stroke-[1.5]" />
+                    </div>
+
+                    <div>
+                      <h3 className="font-heading font-bold text-[16px] md:text-xl text-[#202B61] leading-snug">
+                        {pillar.title}
+                      </h3>
+                    </div>
                   </div>
 
-                  {/* Bold Title ending with a period */}
-                  <div>
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#202B61] leading-snug">
-                      {pillar.title}
-                    </h3>
-                  </div>
-
-                  {/* Editorial Narrative Paragraph: Balanced 4 lines with increased breathing room */}
-                  <div className="mt-4 sm:mt-5 min-h-[5.5rem] sm:min-h-[5.85rem] flex items-start">
-                    <p className="font-sans text-[13.5px] sm:text-[14px] xl:text-[14.5px] text-[#202B61]/85 leading-[1.65] font-normal text-pretty line-clamp-4">
+                  {/* Editorial Narrative Paragraph */}
+                  <div className="max-md:mt-2 md:mt-5 md:min-h-[5.85rem] flex items-start">
+                    <p className="font-sans text-[13px] sm:text-[14px] xl:text-[14.5px] text-[#202B61]/80 md:text-[#202B61]/85 leading-[1.55] md:leading-[1.65] font-normal text-pretty max-md:line-clamp-3 md:line-clamp-4">
                       {pillar.description}
                     </p>
                   </div>
@@ -104,8 +108,8 @@ export const HomeProstackSection: React.FC<HomeProstackSectionProps> = () => {
           })}
         </div>
 
-        {/* ── BOTTOM RIGHT: Simple Single Explore Arrow Link ── */}
-        <div className="pt-4 sm:pt-6 flex justify-end">
+        {/* ── BOTTOM: Explore Prostack Link ── */}
+        <div className="pt-2 md:pt-6 flex justify-start md:justify-end">
           <a
             href="https://prostack.arkanet.ae/"
             target="_blank"

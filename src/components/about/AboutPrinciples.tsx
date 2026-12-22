@@ -29,7 +29,7 @@ const PILLARS = [
 export function AboutPrinciples() {
   return (
     <section className="w-full py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 bg-white border-b border-slate-200/80 text-left select-none overflow-hidden font-sans">
-      <div className="max-w-[1400px] mx-auto space-y-10 sm:space-y-12">
+      <div className="max-w-[1400px] mx-auto space-y-6 sm:space-y-12">
         {/* Section Heading & Subtitle */}
         <div className="max-w-3xl space-y-2.5 text-left">
           <h2 className="section-h2">
@@ -51,8 +51,8 @@ export function AboutPrinciples() {
               return (
                 <div
                   key={pillar.title}
-                  className={`space-y-3 text-left ${
-                    isTopRow ? "pt-2 sm:pt-4 pb-8 sm:pb-10" : "py-8 sm:py-10"
+                  className={`space-y-2.5 sm:space-y-3 text-left ${
+                    isTopRow ? "pt-1 sm:pt-4 pb-5 sm:pb-10" : "py-5 sm:py-10"
                   } ${
                     isLeftColumn
                       ? "md:pr-10 lg:pr-14 md:border-r md:border-slate-200/80"

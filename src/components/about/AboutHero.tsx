@@ -4,7 +4,10 @@ import React from "react";
 
 export function AboutHero() {
   return (
-    <section className="relative w-full h-[100vh] h-[100dvh] flex flex-col justify-center items-center bg-white text-[#202B61] select-none py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 overflow-hidden font-sans">
+    <section
+      id="about-hero"
+      className="relative w-full xl:h-[100vh] xl:h-[100dvh] flex flex-col justify-center items-center bg-white text-[#202B61] select-none py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 overflow-hidden font-sans"
+    >
       
       {/* Soft aurora background: drifting brand-colour light on white */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#fbfcfe]">
@@ -17,15 +20,15 @@ export function AboutHero() {
           src="/assets/images/arkanet-mark.svg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-y-0 right-[2vw] h-full w-[92vw] object-contain object-right opacity-[0.09] sm:w-[72vw] lg:w-auto lg:max-w-[70vw]"
+          className="absolute max-sm:left-1/2 max-sm:-translate-x-1/2 max-sm:bottom-0 max-sm:h-[82%] max-sm:w-[78vw] max-sm:object-contain max-sm:object-bottom sm:inset-y-0 sm:right-[2vw] sm:h-full sm:w-[72vw] sm:object-contain sm:object-right opacity-[0.09] lg:w-auto lg:max-w-[70vw]"
         />
 
-        {/* Left: dotted map linking Dubai and Kerala */}
+        {/* Left: dotted map linking Dubai and Kerala (xl+ only to avoid colliding with subtitle on iPad) */}
         <img
           src="/assets/images/bg/about-map-dubai-kerala.svg"
           alt=""
           aria-hidden="true"
-          className="hidden md:block absolute left-[1vw] top-1/2 -translate-y-1/2 w-[22vw] max-w-[420px]"
+          className="hidden xl:block absolute left-[1vw] top-1/2 -translate-y-1/2 w-[22vw] max-w-[420px]"
         />
 
         {/* very faint fine grid, fading out at the edges */}

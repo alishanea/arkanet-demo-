@@ -28,7 +28,7 @@ const STATEMENTS: CapabilityItem[] = [
         viewBox="0 0 48 48"
         fill="none"
         stroke="currentColor"
-        className="w-10 h-10 stroke-[1.35] text-white"
+        className="w-6 h-6 md:w-10 md:h-10 stroke-[1.5] md:stroke-[1.35] text-white"
         aria-hidden="true"
       >
         <circle cx="24" cy="24" r="8" />
@@ -57,7 +57,7 @@ const STATEMENTS: CapabilityItem[] = [
         viewBox="0 0 48 48"
         fill="none"
         stroke="currentColor"
-        className="w-10 h-10 stroke-[1.35] text-white"
+        className="w-6 h-6 md:w-10 md:h-10 stroke-[1.5] md:stroke-[1.35] text-white"
         aria-hidden="true"
       >
         <rect x="6" y="8" width="36" height="28" rx="3" />
@@ -84,7 +84,7 @@ const STATEMENTS: CapabilityItem[] = [
         viewBox="0 0 48 48"
         fill="none"
         stroke="currentColor"
-        className="w-10 h-10 stroke-[1.35] text-white"
+        className="w-6 h-6 md:w-10 md:h-10 stroke-[1.5] md:stroke-[1.35] text-white"
         aria-hidden="true"
       >
         <circle cx="24" cy="24" r="16" />
@@ -105,7 +105,7 @@ export const AgencyStatement: React.FC<AgencyStatementProps> = ({ onOpenBooking 
       id="what-is-arkanet"
       className="relative w-full bg-[#202B61] text-white px-4 sm:px-8 lg:px-12 py-12 sm:py-14 lg:py-16 select-none border-t border-b border-[#253272] font-sans antialiased overflow-hidden scroll-mt-24"
     >
-      <div className="max-w-[1400px] w-full mx-auto space-y-8 sm:space-y-10">
+      <div className="max-w-[1400px] w-full mx-auto space-y-5 md:space-y-10">
         
         {/* ── 1. AUTHORITATIVE STATEMENT HEADLINE & DESCRIPTION (PRECISION TYPOGRAPHY) ── */}
         <div className="space-y-4 max-w-4xl text-left">
@@ -117,27 +117,28 @@ export const AgencyStatement: React.FC<AgencyStatementProps> = ({ onOpenBooking 
           </p>
         </div>
 
-        {/* ── 2. EDITORIAL 3-COLUMN CAPABILITY GRID (TIGHT COHESIVE SPACING) ── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 w-full text-left">
+        {/* ── 2. EDITORIAL 3-COLUMN CAPABILITY GRID (4PX BOX CARDS ON MOBILE, FRAMELESS ON DESKTOP) ── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 max-md:gap-3 md:gap-8 lg:gap-10 w-full text-left">
           {STATEMENTS.map((item) => (
             <Link
               key={item.id}
               href={item.href}
-              className="group flex flex-col items-start outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#202B61] rounded-sm"
+              className="group flex flex-col items-start max-md:p-4 max-md:rounded-[4px] max-md:bg-white/[0.05] max-md:border max-md:border-white/10 outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#202B61] rounded-[4px]"
             >
-              {/* Minimalist Linear Icon */}
-              <div className="mb-3 sm:mb-3.5">
-                {item.renderIcon()}
+              {/* Icon + Title (inline on mobile, stacked on desktop) */}
+              <div className="flex items-center gap-3 md:block">
+                <div className="shrink-0 max-md:p-2 max-md:rounded-[4px] max-md:bg-white/10 md:mb-3.5">
+                  {item.renderIcon()}
+                </div>
+
+                <h3 className="font-heading font-bold text-[17px] md:text-[22px] text-white leading-[1.28]">
+                  <span className="block">{item.titleLine1}</span>
+                  <span className="block">{item.titleLine2}</span>
+                </h3>
               </div>
 
-              {/* Title (Symmetrical 2-Line Baseline Across All Columns) */}
-              <h3 className="font-heading font-bold text-xl sm:text-[22px] text-white leading-[1.28]">
-                <span className="block">{item.titleLine1}</span>
-                <span className="block">{item.titleLine2}</span>
-              </h3>
-
-              {/* Description (Exact Matched Length, Perfectly Symmetrical) */}
-              <p className="font-sans font-normal text-sm sm:text-[14.5px] text-white/75 leading-[1.65] mt-2.5 text-pretty">
+              {/* Description */}
+              <p className="font-sans font-normal text-[13px] md:text-[14.5px] text-white/75 leading-[1.55] md:leading-[1.65] mt-2 md:mt-2.5 max-md:line-clamp-3 text-pretty">
                 {item.desc}
               </p>
             </Link>

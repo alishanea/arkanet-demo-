@@ -363,6 +363,24 @@ main > section:first-of-type {
   padding-bottom: var(--hero-py) !important;
 }
 main > section#products-catalog { padding-top: 0 !important; }
+main > section#projects { padding-top: clamp(6.5rem, 9vw, 7.5rem) !important; }
+@media (max-width: 1279px) {
+  main > section#home,
+  main > section#contact-hero,
+  main > section#about-hero {
+    padding-top: clamp(6.75rem, 11vw, 9rem) !important;
+    padding-bottom: clamp(3.25rem, 6vw, 5.5rem) !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+@media (max-width: 639px) {
+  main > section#home .hero-sub {
+    font-size: 0.875rem !important;
+    line-height: 1.55 !important;
+    margin-top: 0.875rem !important;
+  }
+}
 /* Full-bleed bands (logo marquees) keep edge-to-edge content */
 main section.full-bleed { padding-left: 0 !important; padding-right: 0 !important; padding-top: calc(var(--section-py) * 0.5) !important; padding-bottom: calc(var(--section-py) * 0.5) !important; }
 

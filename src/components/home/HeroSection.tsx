@@ -10,7 +10,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
   return (
     <section
       id="home"
-      className="relative w-full h-[100vh] h-[100dvh] flex flex-col justify-center items-center bg-[#f6f7fb] text-[#202B61] select-none py-12 sm:py-14 lg:py-16 px-4 sm:px-8 lg:px-12 overflow-hidden font-sans"
+      className="relative w-full xl:h-[100vh] xl:h-[100dvh] flex flex-col justify-center items-center bg-[#f6f7fb] text-[#202B61] select-none py-12 sm:py-16 xl:py-16 px-4 sm:px-8 lg:px-12 overflow-hidden font-sans"
     >
       {/* ── STATIC ZERO-LAG HERO BACKGROUND IMAGE ── */}
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -19,7 +19,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
           alt=""
           loading="eager"
           decoding="sync"
-          className="w-full h-full object-cover object-center pointer-events-none"
+          className="w-full h-full max-xl:object-cover max-xl:object-[56%_bottom] max-xl:scale-[1.08] max-xl:origin-bottom max-xl:translate-y-[4%] xl:object-cover xl:object-center xl:scale-[1.08] xl:origin-top pointer-events-none"
         />
 
         {/* Architectural dot-matrix grid filling left & right sides */}
@@ -126,7 +126,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
       {/* ── PURE EDITORIAL HEADLINE & SUBTITLE (ZERO MICRO-ELEMENTS, ZERO WAVES, ZERO CLUTTER) ── */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto text-center flex flex-col items-center justify-center pointer-events-none px-4 sm:px-8">
         <h1 className="hero-h1 text-[#202B61] text-center max-w-5xl sm:max-w-6xl mx-auto drop-shadow-[0_2px_20px_rgba(32,43,97,0.06)] leading-[1.12]">
-          Architecting Next-Gen<br className="hidden sm:inline" />{" "}
+          Architecting <span className="whitespace-nowrap">Next-Gen</span><br className="hidden sm:inline" />{" "}
           Digital Products &amp;&nbsp;Enterprise&nbsp;AI
         </h1>
 

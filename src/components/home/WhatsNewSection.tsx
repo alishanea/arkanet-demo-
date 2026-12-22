@@ -101,11 +101,11 @@ export const WhatsNewSection: React.FC<WhatsNewSectionProps> = ({ onOpenBooking 
         </div>
 
         {/* ── 2. PROPORTIONAL 4-COLUMN PROJECT GRID WITH HARMONIOUS SIZING & SPACING ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 -mx-3.5 sm:-mx-4 lg:-mx-5 gap-y-10 sm:gap-y-10 lg:gap-y-0 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-sm:gap-y-4 sm:-mx-4 lg:-mx-5 sm:gap-y-10 lg:gap-y-0 items-stretch">
           {FEATURED_PROJECTS.map((project, idx) => (
             <div
               key={project.id}
-              className={`flex flex-col justify-between h-full w-full px-3.5 sm:px-4 lg:px-5 border-b-0 pb-0 ${
+              className={`flex flex-col justify-between h-full w-full max-sm:p-4 max-sm:rounded-[4px] max-sm:border max-sm:border-slate-200/90 max-sm:bg-slate-50/60 sm:px-4 lg:px-5 sm:border-b-0 sm:pb-0 ${
                 /* Desktop (4-cols): pure centered vertical divider lines between columns */
                 idx < 3 ? "lg:border-r lg:border-slate-200/80" : "lg:border-r-0"
               } ${

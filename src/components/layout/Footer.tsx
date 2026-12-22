@@ -52,14 +52,14 @@ export const Footer: React.FC<FooterProps> = ({
                   href="https://prostack.arkanet.ae/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-heading font-semibold transition-all group"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-white hover:bg-slate-100 border border-white/20 text-[#202B61] text-xs font-heading font-semibold transition-all group"
                 >
                   <img
                     src="/assets/images/prostack-logo-navy.png"
                     alt="Prostack"
-                    className="h-3 w-auto object-contain brightness-0 invert opacity-90"
+                    className="h-3 w-auto object-contain"
                   />
-                  <ArrowUpRight className="w-3 h-3 text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-3 h-3 text-[#202B61] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               </div>
             </div>
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({
               <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-white">
                 Capabilities
               </h4>
-              <ul className="space-y-2 text-xs sm:text-sm font-medium text-slate-300">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:block md:space-y-2 text-xs sm:text-sm font-medium text-slate-300">
                 <li>
                   <Link href="/capabilities/website-development" className="hover:text-white transition-colors">
                     Web &amp; SaaS Platforms
@@ -114,44 +114,46 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             {/* Column 3: India & Dubai Offices (Span 3) */}
-            <div className="lg:col-span-3 space-y-4">
+            <div className="lg:col-span-3 space-y-3 md:space-y-4">
               <h4 className="font-heading font-bold text-sm uppercase tracking-wider text-white">
                 Offices
               </h4>
 
-              {/* India Office */}
-              <div className="space-y-1 text-xs sm:text-sm text-slate-300">
-                <p className="leading-relaxed text-xs sm:text-sm text-slate-300">
-                  Room No. 227K, Benny Complex,<br />
-                  Kelakam, Kannur, Kerala 670674, India
-                </p>
-                <div className="space-y-0.5 pt-0.5">
-                  <a href="tel:+919074104372" className="text-slate-300 hover:text-white block font-semibold transition-colors">
-                    +91 90741 04372
-                  </a>
-                  <a href="mailto:info@arkanet.in" className="text-xs font-semibold text-slate-200 hover:text-white hover:underline block pt-0.5 transition-colors">
-                    info@arkanet.in
-                  </a>
+              <div className="grid grid-cols-2 gap-4 md:block md:space-y-4">
+                {/* India Office */}
+                <div className="space-y-1 text-xs sm:text-sm text-slate-300">
+                  <p className="leading-relaxed text-xs sm:text-sm text-slate-300">
+                    Room No. 227K, Benny Complex,<br />
+                    Kelakam, Kannur, Kerala 670674, India
+                  </p>
+                  <div className="space-y-0.5 pt-0.5">
+                    <a href="tel:+919074104372" className="text-slate-300 hover:text-white block font-semibold transition-colors">
+                      +91 90741 04372
+                    </a>
+                    <a href="mailto:info@arkanet.in" className="text-xs font-semibold text-slate-200 hover:text-white hover:underline block pt-0.5 transition-colors">
+                      info@arkanet.in
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              {/* Dubai Office */}
-              <div className="space-y-1 text-xs sm:text-sm text-slate-300 pt-2 border-t border-white/10">
-                <p className="leading-relaxed text-xs sm:text-sm text-slate-300">
-                  Arkanet Technologies LLC<br />
-                  Suite 308, Capital Golden Tower,<br />
-                  Business Bay, Dubai, UAE
-                </p>
-                <div className="space-y-0.5 pt-0.5">
-                  <a href="tel:+97145572716" className="text-slate-300 hover:text-white block font-semibold transition-colors">
-                    +971 4 557 2716
-                  </a>
-                  <a href="tel:+971509338430" className="text-slate-300 hover:text-white block font-semibold transition-colors">
-                    +971 50 933 8430
-                  </a>
-                  <a href="mailto:sales@arkanet.ae" className="text-xs font-semibold text-slate-200 hover:text-white hover:underline block pt-0.5 transition-colors">
-                    sales@arkanet.ae
-                  </a>
+                {/* Dubai Office */}
+                <div className="space-y-1 text-xs sm:text-sm text-slate-300 md:pt-2 md:border-t md:border-white/10">
+                  <p className="leading-relaxed text-xs sm:text-sm text-slate-300">
+                    Arkanet Technologies LLC<br />
+                    Suite 308, Capital Golden Tower,<br />
+                    Business Bay, Dubai, UAE
+                  </p>
+                  <div className="space-y-0.5 pt-0.5">
+                    <a href="tel:+97145572716" className="text-slate-300 hover:text-white block font-semibold transition-colors">
+                      +971 4 557 2716
+                    </a>
+                    <a href="tel:+971509338430" className="text-slate-300 hover:text-white block font-semibold transition-colors">
+                      +971 50 933 8430
+                    </a>
+                    <a href="mailto:sales@arkanet.ae" className="text-xs font-semibold text-slate-200 hover:text-white hover:underline block pt-0.5 transition-colors">
+                      sales@arkanet.ae
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -165,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({
                 Ready to engineer your next digital solution?
               </p>
               
-              <div className="space-y-2 pt-1">
+              <div className="grid grid-cols-2 gap-2.5 md:block md:space-y-2 pt-1">
                 <button
                   type="button"
                   onClick={onOpenBooking}
@@ -203,10 +205,10 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="w-full border-t border-[#253272] my-4" />
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-400 pt-2">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-400 pt-2">
           
           {/* Left: Brand, Copyright, Blog & Privacy */}
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs">
             <span>© {currentYear} Arkanet Technologies. All rights reserved.</span>
             <Link href="/blog" className="text-slate-300 hover:text-white font-semibold transition-colors">
               Blog &amp; Insights
