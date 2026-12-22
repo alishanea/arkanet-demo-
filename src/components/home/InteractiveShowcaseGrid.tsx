@@ -32,7 +32,7 @@ const CAPABILITY_CARDS: CapabilityCard[] = [
     titleLine1: "UI/UX Product Design",
     titleLine2: "& Rapid Prototyping",
     description:
-      "Human-centric user research, high-fidelity design systems, and rapid interactive prototypes engineered to maximize conversion and user\u00A0engagement.",
+      "User research, high-fidelity design systems, and interactive prototypes built to maximize conversion.",
     href: "/capabilities/graphic-design",
     icon: Layout,
   },
@@ -42,7 +42,7 @@ const CAPABILITY_CARDS: CapabilityCard[] = [
     titleLine1: "High-Performance Web",
     titleLine2: "& Mobile Engineering",
     description:
-      "Modern Next.js web applications, client portals, and native iOS & Android apps engineered for enterprise scale, speed, and 99.9%\u00A0uptime.",
+      "Modern Next.js web apps, client portals, and native iOS & Android apps built for speed and 99.9% uptime.",
     href: "/capabilities/website-development",
     icon: Smartphone,
   },
@@ -52,7 +52,7 @@ const CAPABILITY_CARDS: CapabilityCard[] = [
     titleLine1: "Applied Machine",
     titleLine2: "Learning & AI Systems",
     description:
-      "Custom predictive intelligence models, fine-tuned LLMs, and real-time inference pipelines trained on private enterprise data to automate decision\u00A0making.",
+      "Custom predictive models, fine-tuned LLMs, and real-time inference pipelines for enterprise automation.",
     href: "/capabilities/applied-ai-ml",
     icon: Cpu,
   },
@@ -62,7 +62,7 @@ const CAPABILITY_CARDS: CapabilityCard[] = [
     titleLine1: "Cloud Infrastructure",
     titleLine2: "& Enterprise Security",
     description:
-      "Resilient multi-region cloud architectures, automated CI/CD deployment pipelines, and zero-trust security postures guaranteeing high\u00A0availability.",
+      "Resilient multi-region cloud architectures, automated CI/CD pipelines, and zero-trust enterprise security.",
     href: "/capabilities/cloud-devops-hosting",
     icon: Cloud,
   },
@@ -132,7 +132,7 @@ export const InteractiveShowcaseGrid: React.FC<InteractiveShowcaseGridProps> = (
 
                   {/* Description */}
                   <div className="md:min-h-[5.85rem] flex items-start max-md:mt-2">
-                    <p className="font-sans text-[13px] sm:text-[13.5px] xl:text-[14px] text-[#202B61]/80 md:text-[#202B61]/85 leading-[1.55] md:leading-[1.62] font-normal text-pretty max-md:line-clamp-3">
+                    <p className="font-sans text-[13px] sm:text-[13.5px] xl:text-[14px] text-[#202B61]/80 md:text-[#202B61]/85 leading-[1.55] md:leading-[1.62] font-normal text-pretty">
                       {card.description}
                     </p>
                   </div>
