@@ -26,19 +26,19 @@ const PILLARS: PillarItem[] = [
     icon: Layout,
     title: "Build with freedom.",
     description:
-      "Assemble modern editorial pages with drag-and-drop ease, revision history, and Shopify-compatible Liquid themes that grant your engineering team code autonomy and rapid deployment.",
+      "Assemble modern pages with drag-and-drop ease, revision history, and Liquid themes for rapid deployment.",
   },
   {
     icon: ShoppingBag,
     title: "Transact without limits.",
     description:
-      "Manage expansive product catalogs, live warehouse inventory sync, and high-concurrency global checkouts with multi-currency processing, clear tax compliance, and zero arbitrary revenue penalties.",
+      "Manage product catalogs, live warehouse sync, and global checkouts with multi-currency and tax compliance.",
   },
   {
     icon: Zap,
     title: "Scale at the edge.",
     description:
-      "Deliver fast sub-second content distribution, automated 95+ Core Web Vitals speed, automated dynamic search indexation, and robust role-based security without third-party plugin conflicts.",
+      "Deliver sub-second global distribution, 95+ Core Web Vitals speed, dynamic SEO, and role-based security.",
   },
 ];
 
@@ -98,7 +98,7 @@ export const HomeProstackSection: React.FC<HomeProstackSectionProps> = () => {
 
                   {/* Editorial Narrative Paragraph */}
                   <div className="max-md:mt-2 md:mt-5 md:min-h-[5.85rem] flex items-start">
-                    <p className="font-sans text-[13px] sm:text-[14px] xl:text-[14.5px] text-[#202B61]/80 md:text-[#202B61]/85 leading-[1.55] md:leading-[1.65] font-normal text-pretty max-md:line-clamp-3 md:line-clamp-4">
+                    <p className="font-sans text-[13px] sm:text-[14px] xl:text-[14.5px] text-[#202B61]/80 md:text-[#202B61]/85 leading-[1.55] md:leading-[1.65] font-normal text-pretty">
                       {pillar.description}
                     </p>
                   </div>
