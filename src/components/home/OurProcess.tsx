@@ -21,7 +21,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     key: "understand",
     stepNumber: "01",
     title: "Understand",
-    body: "We listen closely to your commercial objectives, technical constraints, and key user outcomes before writing code.",
+    body: "We align on your business goals, technical constraints, and user outcomes before writing code.",
     image: "/assets/images/process-understand.jpg",
     deliverables: [
       "Goals & Scope Baseline",
@@ -33,7 +33,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     key: "architect",
     stepNumber: "02",
     title: "Architect",
-    body: "We translate your goals into a clear technical roadmap with scope, component hierarchy, and architecture decided upfront.",
+    body: "We map your goals into a clear technical roadmap with scope and architecture decided upfront.",
     image: "/assets/images/process-architect.jpg",
     deliverables: [
       "Interactive Wireframes",
@@ -45,7 +45,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     key: "deliver",
     stepNumber: "03",
     title: "Deliver",
-    body: "Our engineering team executes with transparent two-week sprints, continuous integration, and automated quality assurance.",
+    body: "Our engineers ship in two-week sprints with continuous integration and automated QA testing.",
     image: "/assets/images/process-deliver.jpg",
     deliverables: [
       "Live Preview Builds",
@@ -57,7 +57,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     key: "sustain",
     stepNumber: "04",
     title: "Sustain",
-    body: "Delivery begins the partnership through continuous monitoring, proactive maintenance, and ongoing optimization.",
+    body: "Delivery starts our partnership with live monitoring, proactive maintenance, and optimization.",
     image: "/assets/images/process-sustain.jpg",
     deliverables: [
       "24/7 Live Monitoring",
