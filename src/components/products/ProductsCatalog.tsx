@@ -109,7 +109,7 @@ export function ProductsCatalog() {
     <section id="products-catalog" className="w-full bg-white text-left font-sans">
       <div className="mx-auto w-full max-w-[1440px] space-y-6 sm:space-y-8">
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 pt-1 lg:flex-row lg:items-center">
-          <div className="inline-flex w-fit flex-wrap items-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/80 p-1" role="group" aria-label="Product type">
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-fit flex-nowrap items-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/80 p-1" role="group" aria-label="Product type">
             {FILTERS_WITH_COUNTS.map(({ id, title, count, icon: Icon }) => {
               const isActive = activeCategory === id;
               return (
@@ -118,7 +118,7 @@ export function ProductsCatalog() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveCategory(id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${isActive
+                  className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all sm:text-sm ${isActive
                     ? "bg-[#202B61] text-white shadow-sm"
                     : "text-[#202B61]/80 hover:bg-white/70 hover:text-[#202B61]"
                     }`}
