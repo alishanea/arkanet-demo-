@@ -23,12 +23,12 @@ export function AboutHero() {
           className="absolute max-sm:left-1/2 max-sm:-translate-x-1/2 max-sm:bottom-0 max-sm:h-[82%] max-sm:w-[78vw] max-sm:object-contain max-sm:object-bottom sm:inset-y-0 sm:right-[2vw] sm:h-full sm:w-[72vw] sm:object-contain sm:object-right opacity-[0.09] lg:w-auto lg:max-w-[70vw]"
         />
 
-        {/* Left: dotted map linking Dubai and Kerala (xl+ only to avoid colliding with subtitle on iPad) */}
+        {/* Left: dotted map linking Dubai and Kerala (2xl+ only to avoid colliding with subtitle at 1280px) */}
         <img
           src="/assets/images/bg/about-map-dubai-kerala.svg"
           alt=""
           aria-hidden="true"
-          className="hidden xl:block absolute left-[1vw] top-1/2 -translate-y-1/2 w-[22vw] max-w-[420px]"
+          className="hidden 2xl:block absolute left-[1vw] top-1/2 -translate-y-1/2 w-[22vw] max-w-[420px]"
         />
 
         {/* very faint fine grid, fading out at the edges */}
