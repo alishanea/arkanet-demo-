@@ -11,7 +11,7 @@ export default function ContactPage() {
   const [contactModalOpen, setContactModalOpen] = useState(false);
 
   return (
-    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white font-sans overflow-x-hidden">
+    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white font-sans overflow-x-hidden pt-20 sm:pt-24 lg:pt-28">
       <ContactFormModal isOpen={contactModalOpen} onClose={() => setContactModalOpen(false)} />
 
       {/* Hero Header */}
