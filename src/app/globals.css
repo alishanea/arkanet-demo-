@@ -365,7 +365,6 @@ main > section:first-of-type {
 main > section#products-catalog { padding-top: 0 !important; }
 main > section#projects { padding-top: clamp(6.5rem, 9vw, 7.5rem) !important; }
 @media (max-width: 1279px) {
-  main > section#home,
   main > section#contact-hero,
   main > section#about-hero {
     padding-top: clamp(7.5rem, 12vw, 9.5rem) !important;

@@ -10,7 +10,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
   return (
     <section
       id="home"
-      className="relative w-full xl:h-[100vh] xl:h-[100dvh] flex flex-col justify-center items-center bg-[#f6f7fb] text-[#202B61] select-none py-12 sm:py-16 xl:py-16 px-4 sm:px-8 lg:px-12 overflow-hidden font-sans"
+      className="relative w-full h-[100vh] h-[100dvh] flex flex-col justify-center items-center bg-[#f6f7fb] text-[#202B61] select-none py-12 sm:py-16 xl:py-16 px-4 sm:px-8 lg:px-12 overflow-hidden font-sans"
     >
       {/* ── STATIC ZERO-LAG HERO BACKGROUND IMAGE ── */}
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
