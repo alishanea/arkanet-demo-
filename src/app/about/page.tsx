@@ -16,7 +16,7 @@ export default function AboutPage() {
   const openContact = () => setContactOpen(true);
 
   return (
-    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white overflow-x-hidden font-sans pt-20 sm:pt-24 lg:pt-28">
+    <main className="min-h-screen bg-white text-[#202B61] selection:bg-[#202B61] selection:text-white overflow-x-hidden font-sans">
 
       <ContactFormModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
 

@@ -366,10 +366,10 @@ main > section#products-catalog { padding-top: 0 !important; }
 main > section#projects { padding-top: clamp(6.5rem, 9vw, 7.5rem) !important; }
 main > section#contact-hero,
 main > section#about-hero {
-  padding-top: clamp(3.5rem, 6vw, 5rem) !important;
-  padding-bottom: clamp(3.5rem, 6vw, 5rem) !important;
+  padding-top: clamp(7rem, 10vw, 8.5rem) !important;
+  padding-bottom: clamp(3rem, 5vw, 4.5rem) !important;
   height: auto !important;
-  min-height: 68svh !important;
+  min-height: 58svh !important;
 }
 @media (max-width: 639px) {
   main > section#home .hero-sub {
