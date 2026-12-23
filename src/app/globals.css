@@ -369,7 +369,7 @@ main > section#about-hero {
   padding-top: clamp(7rem, 10vw, 8.5rem) !important;
   padding-bottom: clamp(3rem, 5vw, 4.5rem) !important;
   height: auto !important;
-  min-height: 58svh !important;
+  min-height: 75svh !important;
 }
 @media (max-width: 639px) {
   main > section#home .hero-sub {
