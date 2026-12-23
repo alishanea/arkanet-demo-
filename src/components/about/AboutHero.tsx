@@ -20,7 +20,7 @@ export function AboutHero() {
           src="/assets/images/arkanet-mark.svg"
           alt=""
           aria-hidden="true"
-          className="absolute max-sm:left-1/2 max-sm:-translate-x-1/2 max-sm:bottom-0 max-sm:h-[82%] max-sm:w-[78vw] max-sm:object-contain max-sm:object-bottom sm:inset-y-0 sm:right-[2vw] sm:h-full sm:w-[72vw] sm:object-contain sm:object-right opacity-[0.09] lg:w-auto lg:max-w-[70vw]"
+          className="absolute max-lg:left-1/2 max-lg:-translate-x-1/2 max-lg:bottom-0 max-lg:h-[82%] max-lg:w-[78vw] max-lg:object-contain max-lg:object-bottom lg:inset-y-0 lg:right-[2vw] lg:h-full lg:w-[72vw] lg:object-contain lg:object-right opacity-[0.09] lg:max-w-[70vw]"
         />
 
         {/* Left: dotted map linking Dubai and Kerala (2xl+ only to avoid colliding with subtitle at 1280px) */}
