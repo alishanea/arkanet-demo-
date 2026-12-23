@@ -6,7 +6,7 @@ export function ContactHero() {
   return (
     <section
       id="contact-hero"
-      className="relative w-full xl:h-[100vh] xl:h-[100dvh] flex flex-col justify-center items-center bg-white text-[#202B61] select-none py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 overflow-hidden"
+      className="relative w-full flex flex-col justify-center items-center bg-white text-[#202B61] select-none py-16 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12 border-b border-slate-200/80 overflow-hidden"
     >
       
       {/* -- CINEMATIC AMBIENT BACKGROUND -- */}
