@@ -77,7 +77,7 @@ const STATEMENTS: CapabilityItem[] = [
     id: "cloud-devops",
     titleLine1: "Cloud Solutions &",
     titleLine2: "Infrastructure",
-    desc: "Deploy resilient cloud architectures, CI/CD pipelines, and robust cybersecurity built for high availability.",
+    desc: "Deploy resilient cloud architectures, automated CI/CD pipelines, and enterprise cybersecurity built for high availability.",
     href: "/capabilities/cloud-devops-hosting",
     renderIcon: () => (
       <svg
