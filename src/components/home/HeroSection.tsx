@@ -19,7 +19,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
           alt=""
           loading="eager"
           decoding="sync"
-          className="w-full h-full max-xl:object-cover max-xl:object-[62%_bottom] max-xl:scale-[1.08] max-xl:origin-bottom max-xl:translate-y-[4%] xl:object-cover xl:object-bottom xl:translate-y-[2.5%] pointer-events-none"
+          className="w-full h-full max-xl:object-cover max-xl:object-[68%_bottom] max-xl:scale-[1.08] max-xl:origin-bottom max-xl:translate-y-[4%] xl:object-cover xl:object-bottom xl:translate-y-[2.5%] pointer-events-none"
         />
 
         {/* Architectural dot-matrix grid filling left & right sides */}
