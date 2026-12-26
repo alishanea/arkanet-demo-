@@ -813,7 +813,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     innerImage: "/assets/images/works/mount-meru.jpg",
     gallery: ["/assets/images/works/mount-meru.jpg"],
     year: "2026",
-    services: ["Corporate Website", "MEP Engineering", "Dubai, UAE"],
+    services: ["Prostack", "Corporate Website", "MEP Engineering", "Dubai, UAE"],
     liveUrl: "https://mount-meru.2-24-130-10.sslip.io",
   },
   {
