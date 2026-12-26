@@ -11,19 +11,30 @@ interface ClientLogo {
   src: string;
   alt: string;
   compact?: boolean;
+  small?: boolean;
 }
 
 const CLIENT_LOGOS: ClientLogo[] = [
   { id: "2", src: "/assets/clinet-logo/2.png", alt: "Arbitralis" },
+  { id: "sillage", src: "/assets/clinet-logo/sillage.webp", alt: "Sillage d'Orient", compact: true },
   { id: "3", src: "/assets/clinet-logo/3.png", alt: "B&G Store" },
+  { id: "elixir", src: "/assets/clinet-logo/elixir.png", alt: "Elixir Beauty", small: true },
   { id: "4", src: "/assets/clinet-logo/4.png", alt: "Decorpoint International" },
+  { id: "zaria", src: "/assets/clinet-logo/zaria.png", alt: "Zaria Fine Fabrics", small: true },
   { id: "5", src: "/assets/clinet-logo/5.png", alt: "Dual Investments" },
+  { id: "cbox", src: "/assets/clinet-logo/cbox.png", alt: "C-Box App", small: true },
   { id: "6", src: "/assets/clinet-logo/6.png", alt: "Cronite" },
+  { id: "pipette", src: "/assets/clinet-logo/pipette.svg", alt: "Pipette Baby UAE", small: true },
   { id: "7", src: "/assets/clinet-logo/7.png", alt: "Emirates National Holdings" },
+  { id: "ramon-bejar", src: "/assets/clinet-logo/ramon-bejar.png", alt: "Ramón Béjar", compact: true },
   { id: "8", src: "/assets/clinet-logo/8.png", alt: "MCH Global" },
+  { id: "the-woods", src: "/assets/clinet-logo/the-woods.webp", alt: "The Woods Collection", compact: true },
   { id: "9", src: "/assets/clinet-logo/9.png", alt: "Filipino Institute" },
+  { id: "artisto", src: "/assets/clinet-logo/artisto.png", alt: "Artisto Perfumes" },
   { id: "10", src: "/assets/clinet-logo/10.png", alt: "GDS Prestige" },
+  { id: "extravaganza", src: "/assets/clinet-logo/extravaganza.svg", alt: "Extravaganza Beauté", compact: true },
   { id: "11", src: "/assets/clinet-logo/11.png", alt: "Ikon Petroleum" },
+  { id: "pioneer-rm", src: "/assets/clinet-logo/pioneer-rm.png", alt: "Pioneer Ready Mix", compact: true },
   { id: "12", src: "/assets/clinet-logo/12.png", alt: "International Gemological Institute" },
   { id: "1", src: "/assets/clinet-logo/1.png", alt: "Al Ras" },
   { id: "13", src: "/assets/clinet-logo/13.png", alt: "Prime Logistics" },
@@ -36,16 +47,6 @@ const CLIENT_LOGOS: ClientLogo[] = [
   { id: "5-1", src: "/assets/clinet-logo/5-1.png", alt: "Falcon Energy" },
   { id: "6-1", src: "/assets/clinet-logo/6-1.png", alt: "Regal Holdings" },
   { id: "7-1", src: "/assets/clinet-logo/7-1.png", alt: "Atlas Enterprise" },
-  { id: "sillage", src: "/assets/clinet-logo/sillage.webp", alt: "Sillage d'Orient", compact: true },
-  { id: "elixir", src: "/assets/clinet-logo/elixir.png", alt: "Elixir Beauty", compact: true },
-  { id: "zaria", src: "/assets/clinet-logo/zaria.png", alt: "Zaria Fine Fabrics", compact: true },
-  { id: "cbox", src: "/assets/clinet-logo/cbox.png", alt: "C-Box App", compact: true },
-  { id: "pipette", src: "/assets/clinet-logo/pipette.svg", alt: "Pipette Baby UAE", compact: true },
-  { id: "ramon-bejar", src: "/assets/clinet-logo/ramon-bejar.png", alt: "Ramón Béjar", compact: true },
-  { id: "the-woods", src: "/assets/clinet-logo/the-woods.webp", alt: "The Woods Collection", compact: true },
-  { id: "artisto", src: "/assets/clinet-logo/artisto.png", alt: "Artisto Perfumes" },
-  { id: "extravaganza", src: "/assets/clinet-logo/extravaganza.svg", alt: "Extravaganza Beauté", compact: true },
-  { id: "pioneer-rm", src: "/assets/clinet-logo/pioneer-rm.png", alt: "Pioneer Ready Mix", compact: true },
 ];
 
 export const ClientLogosSection: React.FC<ClientLogosSectionProps> = () => {
@@ -86,9 +87,11 @@ export const ClientLogosSection: React.FC<ClientLogosSectionProps> = () => {
                   alt={logo.alt}
                   loading="eager"
                   className={`${
-                    logo.compact
-                      ? "h-6 sm:h-7 lg:h-8 max-w-[120px] sm:max-w-[135px]"
-                      : "h-14 sm:h-16 lg:h-20 max-w-[200px]"
+                    logo.small
+                      ? "h-5 sm:h-6 lg:h-7 max-w-[105px] sm:max-w-[115px]"
+                      : logo.compact
+                        ? "h-6 sm:h-7 lg:h-8 max-w-[120px] sm:max-w-[135px]"
+                        : "h-14 sm:h-16 lg:h-20 max-w-[200px]"
                   } w-auto object-contain opacity-95 hover:opacity-100 transition-opacity duration-300`}
                 />
               </div>
