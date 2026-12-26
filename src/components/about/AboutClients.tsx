@@ -6,6 +6,7 @@ interface ClientLogo {
   id: string;
   src: string;
   alt: string;
+  compact?: boolean;
 }
 
 const CLIENT_LOGOS: ClientLogo[] = [
@@ -31,6 +32,16 @@ const CLIENT_LOGOS: ClientLogo[] = [
   { id: "5-1", src: "/assets/clinet-logo/5-1.png", alt: "Falcon Energy" },
   { id: "6-1", src: "/assets/clinet-logo/6-1.png", alt: "Regal Holdings" },
   { id: "7-1", src: "/assets/clinet-logo/7-1.png", alt: "Atlas Enterprise" },
+  { id: "sillage", src: "/assets/clinet-logo/sillage.webp", alt: "Sillage d'Orient", compact: true },
+  { id: "elixir", src: "/assets/clinet-logo/elixir.png", alt: "Elixir Beauty", compact: true },
+  { id: "zaria", src: "/assets/clinet-logo/zaria.png", alt: "Zaria Fine Fabrics", compact: true },
+  { id: "cbox", src: "/assets/clinet-logo/cbox.png", alt: "C-Box App", compact: true },
+  { id: "pipette", src: "/assets/clinet-logo/pipette.svg", alt: "Pipette Baby UAE", compact: true },
+  { id: "ramon-bejar", src: "/assets/clinet-logo/ramon-bejar.png", alt: "Ramón Béjar", compact: true },
+  { id: "the-woods", src: "/assets/clinet-logo/the-woods.webp", alt: "The Woods Collection", compact: true },
+  { id: "artisto", src: "/assets/clinet-logo/artisto.png", alt: "Artisto Perfumes" },
+  { id: "extravaganza", src: "/assets/clinet-logo/extravaganza.svg", alt: "Extravaganza Beauté", compact: true },
+  { id: "pioneer-rm", src: "/assets/clinet-logo/pioneer-rm.png", alt: "Pioneer Ready Mix", compact: true },
 ];
 
 export function AboutClients() {
@@ -63,14 +74,17 @@ export function AboutClients() {
             {trailingLogos.map((logo, idx) => (
               <div
                 key={`${logo.id}-${idx}`}
-                className="mx-5 sm:mx-7 lg:mx-9 shrink-0 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105"
+                className="mx-3 sm:mx-4 lg:mx-5 shrink-0 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-105"
                 title={logo.alt}
               >
                 <img
                   src={logo.src}
                   alt={logo.alt}
                   loading="eager"
-                  className="h-10 sm:h-12 lg:h-14 max-h-14 max-w-[180px] sm:max-w-[220px] w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300"
+                  className={`${logo.compact
+                      ? "h-6 sm:h-7 lg:h-8 max-w-[120px] sm:max-w-[135px]"
+                      : "h-14 sm:h-16 lg:h-20 max-w-[200px]"
+                    } w-auto object-contain opacity-95 hover:opacity-100 transition-opacity duration-300`}
                 />
               </div>
             ))}
