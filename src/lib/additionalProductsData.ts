@@ -5,6 +5,7 @@ type Extension = {
   description: string;
   access?: Exclude<ProductAccess, "contact">;
   comingSoon?: boolean;
+  isNew?: boolean;
   platforms?: ProductItem["platforms"];
 };
 
@@ -122,6 +123,7 @@ const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> =
       { name: "SMS", description: "Send text messages for order and delivery updates." },
       { name: "Email Sending", description: "Send branded order, shipping and account emails through your own SMTP service or Microsoft 365." },
       { name: "WhatsApp", description: "Send order and dispatch updates, support COD verification and add a WhatsApp chat button." },
+      { name: "Prostack Mail", description: "Email addresses on your own domain, like info@yourshop.com, read in Prostack Mail, Outlook, Gmail or on your phone.", isNew: true },
     ],
   },
   {
@@ -156,6 +158,20 @@ const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> =
     category: "Operations",
     items: [
       { name: "Orbit Task Capture", description: "Turn a site issue into an Orbit task with the page, issue and next step already included." },
+      { name: "CRM", description: "Manage leads, customer pipelines, and follow-ups directly inside your Prostack workspace.", isNew: true },
+    ],
+  },
+  {
+    category: "Marketing",
+    items: [
+      { name: "Services and projects", description: "Your services, your projects and the pictures on your home page, kept as simple entries you fill in, like blog posts.", isNew: true },
+      { name: "Website editor", description: "Your own team updates the site from /manage on your site: services, projects, pictures, blog, page text and enquiries.", isNew: true },
+    ],
+  },
+  {
+    category: "Selling",
+    items: [
+      { name: "Venues and vendors", description: "A list of venues, photographers, florists and the rest, and an enquiry that reaches them.", isNew: true },
     ],
   },
 ];
@@ -165,7 +181,7 @@ export function prostackExtensionUrl(slug: string) {
 }
 
 const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, items }) =>
-  items.map(({ name, description, access = "included", comingSoon, platforms }) => {
+  items.map(({ name, description, access = "included", comingSoon, isNew, platforms }) => {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
     return {
@@ -175,6 +191,7 @@ const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, i
       pricingType: access === "included" ? "free" : "premium",
       access,
       comingSoon,
+      isNew,
       platforms,
       category,
       description,
@@ -187,6 +204,29 @@ const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, i
 );
 
 const standaloneProducts: ProductItem[] = [
+  {
+    id: "arkanet-crm",
+    name: "Arkanet CRM",
+    type: "app",
+    pricingType: "inquiry",
+    access: "contact",
+    isNew: true,
+    category: "CRM & Sales",
+    platforms: ["Web app"],
+    tagline: "One inbox for WhatsApp, email, and website enquiries",
+    description: "One inbox for WhatsApp, email and website forms, with contacts, deals, follow-ups, campaigns and automations.",
+    overview: "Arkanet CRM brings every customer conversation—WhatsApp, email, and website enquiry forms—into a single organized workspace. Track contacts, manage deal pipelines, schedule follow-ups, and run automated campaigns without switching tools.",
+    idealFor: ["Sales & account teams", "Service businesses", "Growing agencies"],
+    logo: "/assets/images/arkanet-mark.svg",
+    previewImage: "/assets/images/products/crm-card.jpg",
+    features: [
+      "Unified inbox for WhatsApp, email, and website forms.",
+      "Contact management and visual deal pipelines.",
+      "Automated follow-up reminders and task tracking.",
+      "Targeted campaigns and workflow automations.",
+    ],
+    liveUrl: "https://prostack.arkanet.ae/s/alishan/extensions/crm",
+  },
   {
     id: "haulix",
     name: "Haulix",

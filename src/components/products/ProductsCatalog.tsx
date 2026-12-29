@@ -218,8 +218,13 @@ export function ProductsCatalog() {
                     >
                       <ExtensionIcon name={product.name} className="mt-0.5 h-10 w-10 scale-[0.9025]" />
                       <div className="flex min-w-0 flex-1 flex-col gap-2 self-stretch">
-                        <h4 className="font-heading text-sm font-bold text-[#202B61]">
-                          {product.name}
+                        <h4 className="flex items-center gap-2 font-heading text-sm font-bold text-[#202B61]">
+                          <span>{product.name}</span>
+                          {product.isNew && (
+                            <span className="rounded-full bg-[#202B61] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                              New
+                            </span>
+                          )}
                         </h4>
                         <p className="line-clamp-2 text-sm text-slate-700">{product.description}</p>
                         <div className="mt-auto flex flex-wrap items-center gap-1.5">

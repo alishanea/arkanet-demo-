@@ -12,6 +12,7 @@ export interface ProductItem {
   pricingType: ProductPricingType;
   access?: ProductAccess;
   comingSoon?: boolean;
+  isNew?: boolean;
   category: string;
   tags?: string[];
   platforms?: ("PC app" | "Mobile app" | "Web app")[];
