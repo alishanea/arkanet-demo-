@@ -50,7 +50,7 @@ const EXISTING_PRODUCTS: ProductItem[] = [
     platforms: ["Web app"],
     badge: "FLAGSHIP PLATFORM",
     pricingType: "premium",
-    category: "E-Commerce",
+    category: "Web Development Platform",
     tags: ["COMMERCE", "HEADLESS CMS", "INFRASTRUCTURE"],
     tagline: "Build a website and run an online store",
     description: "Prostack is an all-in-one platform to build your business website and run an online store from a single place. You can design pages, list products, accept payments, and track customer orders without needing technical skills or extra plugins.",

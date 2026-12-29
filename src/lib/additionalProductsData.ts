@@ -162,13 +162,6 @@ const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> =
     ],
   },
   {
-    category: "Marketing",
-    items: [
-      { name: "Services and projects", description: "Your services, your projects and the pictures on your home page, kept as simple entries you fill in, like blog posts.", isNew: true },
-      { name: "Website editor", description: "Your own team updates the site from /manage on your site: services, projects, pictures, blog, page text and enquiries.", isNew: true },
-    ],
-  },
-  {
     category: "Selling",
     items: [
       { name: "Venues and vendors", description: "A list of venues, photographers, florists and the rest, and an enquiry that reaches them.", isNew: true },
@@ -177,7 +170,7 @@ const extensionGroups: ReadonlyArray<{ category: string; items: Extension[] }> =
 ];
 
 export function prostackExtensionUrl(slug: string) {
-  return `https://prostack.arkanet.ae/s/mount-meru/extensions/${slug}`;
+  return `https://prostack.arkanet.ae/extensions/${slug}`;
 }
 
 const prostackExtensions: ProductItem[] = extensionGroups.flatMap(({ category, items }) =>
@@ -225,7 +218,7 @@ const standaloneProducts: ProductItem[] = [
       "Automated follow-up reminders and task tracking.",
       "Targeted campaigns and workflow automations.",
     ],
-    liveUrl: "https://prostack.arkanet.ae/s/alishan/extensions/crm",
+    liveUrl: "https://prostack.arkanet.ae/extensions/crm",
   },
   {
     id: "haulix",
